@@ -1,173 +1,415 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#090711">
+<meta name="theme-color" content="#111820">
 <title>НЕУКЗАПИСИ</title>
+
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 :root {
-  --bg:#090711; --panel:#151020; --panel2:#1d152b;
-  --purple:#a855f7; --pink:#e879f9; --text:#f7f0ff;
-  --muted:#9d91ad; --line:#30223f;
+  --bg:#17212b;
+  --panel:#101820;
+  --panel2:#1b2632;
+  --purple:#a855f7;
+  --pink:#d946ef;
+  --blue:#398bdc;
+  --text:#f4f6ff;
+  --muted:#aebbd0;
+  --line:#283746;
+  --yellow:#ffc83d;
 }
 * {box-sizing:border-box}
 body {
-  margin:0;background:var(--bg);color:var(--text);
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh;padding-bottom:95px;
+  min-height:100vh;
+  padding-bottom:95px;
 }
 button,input,textarea {font:inherit}
 button {cursor:pointer}
-.app {max-width:650px;margin:auto;padding:20px 17px}
-.top {display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.app {max-width:650px;margin:auto;padding:20px 16px}
+.top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:25px;
+}
 .logo {font-size:21px;font-weight:900;letter-spacing:1px}
-.logo span {color:var(--pink)}
-.top-label {color:var(--muted);font-size:11px;letter-spacing:2px}
-.screen {display:none;animation:appear .22s ease}
+.logo span {color:#c56aff}
+.top-label {color:var(--muted);font-size:10px;letter-spacing:2px}
+
+.screen {display:none;animation:appear .2s ease}
 .screen.active {display:block}
 @keyframes appear {
-  from {opacity:0;transform:translateY(7px)}
+  from {opacity:0;transform:translateY(6px)}
   to {opacity:1;transform:translateY(0)}
 }
 h1 {font-size:29px;margin:5px 0 8px}
 h2 {font-size:20px;margin:0 0 15px}
 .subtitle {color:var(--muted);font-size:13px;margin-bottom:23px}
+
+/* Главная */
 .hero {
-  background:linear-gradient(135deg,#30134b,#171026 65%,#24102e);
-  border:1px solid #66318a;border-radius:23px;padding:22px;
-  position:relative;overflow:hidden;box-shadow:0 10px 40px #9b35d51b;
-}
-.hero:after {
-  content:"✦";position:absolute;right:18px;top:10px;
-  font-size:90px;color:#ffffff0b;
+  background:linear-gradient(135deg,#291443,#171c31 65%,#251039);
+  border:1px solid #66318a;
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 10px 35px #9b35d51b;
+  margin-bottom:27px;
 }
 .tag {
-  display:inline-block;background:#a855f72b;color:#e5b7ff;
-  padding:6px 10px;border-radius:20px;font-size:10px;
-  letter-spacing:1px;margin-bottom:17px;
+  display:inline-block;
+  background:#a855f72b;
+  color:#e5b7ff;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:10px;
+  letter-spacing:1px;
+  margin-bottom:15px;
 }
-.hero h2 {font-size:25px;line-height:1.2;max-width:260px}
+.hero h2 {font-size:25px;line-height:1.2}
 .hero p {color:#c3b4d2;font-size:13px}
 .primary {
-  background:linear-gradient(100deg,#9333ea,#c026d3);
-  border:0;border-radius:13px;color:white;padding:13px 18px;
-  font-weight:800;box-shadow:0 5px 20px #a855f744;
+  background:linear-gradient(100deg,#398bdc,#2366b5);
+  border:1px solid #69b4ff;
+  border-radius:13px;
+  color:white;
+  padding:13px 18px;
+  font-weight:800;
+  box-shadow:0 5px 20px #398bdc44;
 }
-.section-head {display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}
-.section-head span {color:var(--muted);font-size:12px}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:27px 0 14px;
+}
+.section-head span {color:var(--muted);font-size:11px}
+
+/* Карточки записей */
 .stream {
-  background:var(--panel);border:1px solid var(--line);
-  padding:14px;border-radius:17px;margin-bottom:12px;
+  background:var(--panel);
+  border:1px solid #202d3a;
+  border-radius:25px;
+  padding:13px;
+  margin-bottom:17px;
+  overflow:hidden;
+  box-shadow:0 8px 25px #00000020;
 }
-.stream-top {display:flex;gap:12px;align-items:center}
-.cover {
-  width:67px;height:67px;flex-shrink:0;border-radius:13px;
-  background:linear-gradient(145deg,#7026a2,#251435);
-  display:grid;place-items:center;font-size:26px;
+.cover-wrap {
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  border-radius:19px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 20% 30%,#174b85 0%,transparent 42%),
+    radial-gradient(ellipse at 80% 30%,#69228e 0%,transparent 45%),
+    linear-gradient(135deg,#10182a,#241034);
 }
-.stream-info {flex:1;min-width:0}
-.stream-info h3 {font-size:15px;margin:0 0 6px}
-.stream-info p {font-size:11px;color:var(--muted);margin:0}
-.stream-actions {display:flex;gap:9px;margin-top:13px}
-.small-btn {
-  flex:1;border:1px solid var(--line);border-radius:10px;
-  padding:10px;background:var(--panel2);color:white;font-size:12px;
+.cover-wrap img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
 }
-.small-btn.play {background:#9d36d6;border-color:#9d36d6}
+.cover-placeholder {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:10px;
+  color:#e8d8ff;
+  text-align:center;
+}
+.cover-placeholder .play-symbol {
+  font-size:48px;
+  text-shadow:0 0 25px #b64cff;
+}
+.cover-placeholder strong {
+  font-size:17px;
+  letter-spacing:2px;
+  text-shadow:0 0 15px #a855f7;
+}
+.duration {
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  background:#080b12e8;
+  color:white;
+  padding:5px 9px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:800;
+}
+.favorite-mark {
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:37px;
+  height:37px;
+  border:1px solid #ffffff50;
+  border-radius:50%;
+  background:#080b12b8;
+  color:white;
+  font-size:19px;
+}
+.favorite-mark.selected {color:#ff75c8}
+.stream-title {
+  font-size:22px;
+  line-height:1.3;
+  font-weight:850;
+  margin:18px 4px 17px;
+  overflow-wrap:anywhere;
+}
+.stream-date {
+  color:var(--muted);
+  font-size:14px;
+  margin:0 4px 19px;
+}
+.stream-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px;
+  flex-wrap:wrap;
+}
+.reactions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.reaction {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  border:0;
+  padding:7px 3px;
+  background:transparent;
+  color:#bdcbe0;
+  font-size:15px;
+}
+.reaction .symbol {font-size:23px}
+.reaction.selected {color:#78baff}
+.reaction.dislike-selected {color:#ff8a9a}
+.reaction:active {transform:scale(.94)}
+.comment-count {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:#bdcbe0;
+  font-size:15px;
+  padding-left:10px;
+  border-left:1px solid #526174;
+}
+.watch-button {
+  background:linear-gradient(110deg,#398bdc,#2469b8);
+  border:1px solid #69b4ff;
+  border-radius:16px;
+  color:white;
+  padding:13px 17px;
+  font-weight:800;
+  font-size:15px;
+  box-shadow:0 4px 15px #398bdc35;
+}
+.watch-button:active {transform:scale(.97)}
+
+/* Остальные экраны */
 .search {
-  width:100%;background:var(--panel);border:1px solid var(--line);
-  border-radius:13px;padding:15px;color:white;outline:none;margin-bottom:17px;
+  width:100%;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  color:white;
+  outline:none;
+  margin-bottom:17px;
 }
 .search:focus {border-color:var(--purple)}
 .empty {
-  text-align:center;padding:25px 15px;color:var(--muted);
-  background:var(--panel);border:1px dashed var(--line);
-  border-radius:18px;font-size:13px;
+  text-align:center;
+  padding:25px 15px;
+  color:var(--muted);
+  background:var(--panel);
+  border:1px dashed var(--line);
+  border-radius:18px;
+  font-size:13px;
 }
 .stat-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat {background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}
-.stat strong {display:block;font-size:25px;color:var(--pink)}
+.stat {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:17px;
+}
+.stat strong {
+  display:block;
+  font-size:25px;
+  color:#d88aff;
+}
 .stat span {font-size:11px;color:var(--muted)}
 .profile-card {
-  background:linear-gradient(140deg,#29133c,#151020);
-  border:1px solid #53306c;border-radius:20px;padding:22px;margin-bottom:16px;
+  background:linear-gradient(140deg,#29133c,#151c29);
+  border:1px solid #53306c;
+  border-radius:20px;
+  padding:22px;
+  margin-bottom:16px;
 }
 .avatar {
-  width:65px;height:65px;border-radius:50%;display:grid;place-items:center;
-  font-size:28px;background:linear-gradient(135deg,#9333ea,#db2777);margin-bottom:14px;
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+  background:linear-gradient(135deg,#9333ea,#db2777);
+  margin-bottom:14px;
 }
 .profile-card h2 {margin-bottom:5px}
 .profile-card p {color:var(--muted);font-size:12px}
-.progress {height:8px;background:#30223f;border-radius:20px;overflow:hidden;margin:13px 0 7px}
-.progress div {height:100%;width:0%;background:linear-gradient(90deg,#9333ea,#e879f9)}
+.progress {
+  height:8px;
+  background:#30223f;
+  border-radius:20px;
+  overflow:hidden;
+  margin:13px 0 7px;
+}
+.progress div {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#9333ea,#e879f9);
+}
 .nav {
-  position:fixed;bottom:0;left:0;right:0;z-index:10;
-  background:#100b19f2;backdrop-filter:blur(20px);
-  border-top:1px solid var(--line);display:flex;justify-content:space-around;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:10;
+  background:#101820f5;
+  backdrop-filter:blur(20px);
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-around;
   padding:10px 5px calc(10px + env(safe-area-inset-bottom));
 }
 .nav button {
-  background:none;border:0;color:#83768f;display:flex;flex-direction:column;
-  align-items:center;gap:5px;font-size:10px;min-width:55px;
+  background:none;
+  border:0;
+  color:#8796a8;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  min-width:55px;
 }
 .nav button .ico {font-size:21px}
 .nav button.active {color:#d88aff}
-.player-wrap {background:#000;border-radius:17px;overflow:hidden;margin-bottom:15px}
+
+/* Плеер и комментарии */
+.back {
+  border:0;
+  background:none;
+  color:#d9a5ff;
+  padding:8px 0 17px;
+  font-size:13px;
+}
+.player-wrap {
+  background:#000;
+  border-radius:17px;
+  overflow:hidden;
+  margin-bottom:15px;
+}
 video {width:100%;display:block;max-height:55vh}
-.back {border:0;background:none;color:#d9a5ff;padding:8px 0 17px;font-size:13px}
 .player-note {font-size:12px;color:var(--muted);line-height:1.5}
 .comments {
-  margin-top:25px;padding-top:20px;border-top:1px solid var(--line);
+  margin-top:25px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
 }
 .comment {
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:13px;padding:13px;margin-bottom:10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:13px;
+  margin-bottom:10px;
 }
-.comment-head {display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.comment-head {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
 .comment-author {font-size:13px;font-weight:700;color:#e5b7ff}
 .comment-date {font-size:10px;color:var(--muted)}
-.comment-message {font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.comment-message {
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
 .comment-form {margin-top:14px}
 .comment-form textarea {
-  width:100%;min-height:90px;resize:vertical;
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:13px;padding:13px;color:white;outline:none;
+  width:100%;
+  min-height:90px;
+  resize:vertical;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:13px;
+  color:white;
+  outline:none;
 }
 .comment-form textarea:focus {border-color:var(--purple)}
 .comment-form button {margin-top:10px;width:100%}
 .comment-form button:disabled {opacity:.5;cursor:default}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header class="top">
   <div class="logo">НЕУК<span>ЗАПИСИ</span></div>
   <div class="top-label">STREAM ARCHIVE</div>
 </header>
 
 <main>
+
 <section class="screen active" id="home">
   <div class="tag">✦ АРХИВ NEUKWEB</div>
   <h1>Снова в эфире.</h1>
   <p class="subtitle">Любимые стримы всегда под рукой.</p>
+
   <div class="hero">
-    <div class="tag">ПОСЛЕДНЯЯ ЗАПИСЬ</div>
+    <div class="tag">АРХИВ NEUKWEB</div>
     <h2>Смотри любимые стримы</h2>
     <p>Все интересные моменты в одном месте.</p>
-    <button class="primary" onclick="showScreen('catalog')">Открыть каталог →</button>
+    <button class="primary" onclick="showScreen('catalog')">
+      Открыть каталог →
+    </button>
   </div>
-  <div class="section-head"><h2>Последняя запись</h2><span>01 / ARCHIVE</span></div>
+
+  <div class="section-head">
+    <h2>Последние записи</h2>
+    <span>ARCHIVE</span>
+  </div>
   <div id="homeLatest"></div>
 </section>
 
 <section class="screen" id="catalog">
   <h1>Каталог</h1>
   <p class="subtitle">Все доступные записи в одном месте.</p>
-  <input class="search" id="search" placeholder="⌕  Поиск стримов..." oninput="renderCatalog()">
+  <input class="search" id="search"
+    placeholder="⌕  Поиск стримов..." oninput="renderCatalog()">
   <div id="catalogList"></div>
 </section>
 
@@ -186,6 +428,7 @@ video {width:100%;display:block;max-height:55vh}
 <section class="screen" id="profile">
   <h1>Профиль</h1>
   <p class="subtitle">Твоя статистика в архиве.</p>
+
   <div class="profile-card">
     <div class="avatar">👾</div>
     <h2 id="profileName">Зритель NEUKWEB</h2>
@@ -193,10 +436,18 @@ video {width:100%;display:block;max-height:55vh}
     <div class="progress"><div id="xpBar"></div></div>
     <small id="xpText">0 XP · Начальный уровень</small>
   </div>
+
   <div class="stat-grid">
-    <div class="stat"><strong id="watchedCount">0</strong><span>Просмотрено записей</span></div>
-    <div class="stat"><strong id="favoriteCount">0</strong><span>В избранном</span></div>
+    <div class="stat">
+      <strong id="watchedCount">0</strong>
+      <span>Просмотрено записей</span>
+    </div>
+    <div class="stat">
+      <strong id="favoriteCount">0</strong>
+      <span>В избранном</span>
+    </div>
   </div>
+
   <p class="player-note" style="margin-top:17px">
     Статистика хранится на этом устройстве.
   </p>
@@ -206,47 +457,76 @@ video {width:100%;display:block;max-height:55vh}
   <button class="back" onclick="showScreen('catalog')">← Назад</button>
   <h1 id="playerTitle">Просмотр</h1>
   <p class="subtitle">Архив NEUKWEB</p>
+
   <div class="player-wrap">
     <video id="video" controls playsinline webkit-playsinline></video>
   </div>
+
   <p class="player-note" id="playerNote">
-    Если видео не запускается, возможно, ссылка недоступна или срок её действия закончился.
+    Если видео не запускается, возможно, ссылка недоступна.
   </p>
 
   <div class="comments">
     <h2>Комментарии</h2>
-    <div id="commentsList" class="empty">Открой запись в Telegram, чтобы загрузить комментарии.</div>
+    <div id="commentsList" class="empty">
+      Загружаем комментарии...
+    </div>
+
     <form id="commentForm" class="comment-form">
       <textarea id="commentInput" maxlength="1000"
         placeholder="Напиши комментарий..." required></textarea>
-      <button class="primary" id="commentSend" type="submit">Отправить</button>
+      <button class="primary" id="commentSend" type="submit">
+        Отправить
+      </button>
       <p id="commentStatus" class="player-note"></p>
     </form>
   </div>
 </section>
+
 </main>
 </div>
 
 <nav class="nav">
-  <button class="active" data-screen="home" onclick="showScreen('home')"><span class="ico">⌂</span>Главная</button>
-  <button data-screen="catalog" onclick="showScreen('catalog')"><span class="ico">▤</span>Каталог</button>
-  <button data-screen="favorites" onclick="showScreen('favorites')"><span class="ico">♡</span>Избранное</button>
-  <button data-screen="rating" onclick="showScreen('rating')"><span class="ico">♛</span>Рейтинг</button>
-  <button data-screen="profile" onclick="showScreen('profile')"><span class="ico">♙</span>Профиль</button>
+  <button class="active" data-screen="home" onclick="showScreen('home')">
+    <span class="ico">⌂</span>Главная
+  </button>
+  <button data-screen="catalog" onclick="showScreen('catalog')">
+    <span class="ico">▤</span>Каталог
+  </button>
+  <button data-screen="favorites" onclick="showScreen('favorites')">
+    <span class="ico">♡</span>Избранное
+  </button>
+  <button data-screen="rating" onclick="showScreen('rating')">
+    <span class="ico">♛</span>Рейтинг
+  </button>
+  <button data-screen="profile" onclick="showScreen('profile')">
+    <span class="ico">♙</span>Профиль
+  </button>
 </nav>
 
 <script>
-// Адрес серверной функции Supabase
-const COMMENTS_URL = "https://rhtuaabexrddhmzcvpij.supabase.co/functions/v1/comments";
+const COMMENTS_URL =
+  "https://rhtuaabexrddhmzcvpij.supabase.co/functions/v1/comments";
 
-// Добавляй сюда записи, на которые разрешено давать публичные ссылки.
+/*
+  ДОБАВЛЯЙ ЗАПИСИ В ЭТОТ СПИСОК.
+
+  thumbnail — ссылка на картинку-превью.
+  duration — длительность записи.
+  url — ссылка на видео.
+  likes/dislikes — начальное количество реакций.
+*/
+
 const videos = [
   {
     id: 1,
     title: "Первая запись NEUKWEB",
-    date: "Запись №1",
-    category: "Стрим",
-    url: ""
+    date: "Дата записи",
+    duration: "1:55:05",
+    thumbnail: "",
+    url: "",
+    likes: 0,
+    dislikes: 0
   }
 ];
 
@@ -258,16 +538,22 @@ if (tg) {
 
 let favorites = JSON.parse(localStorage.getItem("neukFavorites") || "[]");
 let watched = JSON.parse(localStorage.getItem("neukWatched") || "[]");
+let votes = JSON.parse(localStorage.getItem("neukVotes") || "{}");
+let commentCounts = {};
 let hls = null;
 let currentVideoId = null;
 
 function saveData() {
   localStorage.setItem("neukFavorites", JSON.stringify(favorites));
   localStorage.setItem("neukWatched", JSON.stringify(watched));
+  localStorage.setItem("neukVotes", JSON.stringify(votes));
 }
 
 function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.remove("active")
+  );
+
   const target = document.getElementById(id);
   if (target) target.classList.add("active");
 
@@ -280,76 +566,186 @@ function showScreen(id) {
   if (id === "favorites") renderFavorites();
   if (id === "rating") renderRating();
   if (id === "profile") renderProfile();
+
   window.scrollTo(0, 0);
 }
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
+}
+
+function getVote(id) {
+  return votes[String(id)] || "";
+}
+
+function getLikeCount(v) {
+  const vote = getVote(v.id);
+  return Number(v.likes || 0) +
+    (vote === "like" ? 1 : 0);
+}
+
+function getDislikeCount(v) {
+  const vote = getVote(v.id);
+  return Number(v.dislikes || 0) +
+    (vote === "dislike" ? 1 : 0);
 }
 
 function card(v) {
   const fav = favorites.includes(v.id);
+  const vote = getVote(v.id);
+  const image = v.thumbnail
+    ? `<img src="${escapeHTML(v.thumbnail)}"
+         alt="Превью записи"
+         onerror="this.style.display='none'">`
+    : "";
+
   return `
     <article class="stream">
-      <div class="stream-top">
-        <div class="cover">▶</div>
-        <div class="stream-info">
-          <h3>${escapeHTML(v.title)}</h3>
-          <p>${escapeHTML(v.date)} · ${escapeHTML(v.category)}</p>
+      <div class="cover-wrap">
+        ${image}
+        <div class="cover-placeholder">
+          <div class="play-symbol">▶</div>
+          <strong>NEUK ARCHIVE</strong>
         </div>
+
+        <span class="duration">${escapeHTML(v.duration || "—:—")}</span>
+
+        <button class="favorite-mark ${fav ? "selected" : ""}"
+          onclick="toggleFavorite(${v.id})"
+          aria-label="Добавить в избранное">
+          ${fav ? "♥" : "♡"}
+        </button>
       </div>
-      <div class="stream-actions">
-        <button class="small-btn play" onclick="playVideo(${v.id})">▶ Смотреть</button>
-        <button class="small-btn" onclick="toggleFavorite(${v.id})">${fav ? "♥ В избранном" : "♡ В избранное"}</button>
+
+      <div class="stream-title">${escapeHTML(v.title)}</div>
+      <div class="stream-date">
+        Стрим был: ${escapeHTML(v.date)}
       </div>
-    </article>`;
+
+      <div class="stream-bottom">
+        <div class="reactions">
+          <button class="reaction ${vote === "like" ? "selected" : ""}"
+            onclick="voteVideo(${v.id}, 'like')">
+            <span class="symbol">👍</span>
+            <span>${getLikeCount(v)}</span>
+          </button>
+
+          <button class="reaction ${vote === "dislike" ? "dislike-selected" : ""}"
+            onclick="voteVideo(${v.id}, 'dislike')">
+            <span class="symbol">👎</span>
+            <span>${getDislikeCount(v)}</span>
+          </button>
+
+          <div class="comment-count">
+            <span>💬</span>
+            <span>${commentCounts[String(v.id)] ?? 0}</span>
+          </div>
+        </div>
+
+        <button class="watch-button" onclick="playVideo(${v.id})">
+          ▶ Смотреть
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function renderHome() {
+  document.getElementById("homeLatest").innerHTML =
+    videos.length
+      ? videos.map(card).join("")
+      : '<div class="empty">Записей пока нет.</div>';
 }
 
 function renderCatalog() {
-  const q = (document.getElementById("search")?.value || "").toLowerCase();
-  const list = videos.filter(v => v.title.toLowerCase().includes(q));
+  const q = (
+    document.getElementById("search")?.value || ""
+  ).toLowerCase();
+
+  const list = videos.filter(v =>
+    v.title.toLowerCase().includes(q)
+  );
+
   document.getElementById("catalogList").innerHTML =
-    list.length ? list.map(card).join("") :
-    '<div class="empty">Ничего не найдено.</div>';
+    list.length
+      ? list.map(card).join("")
+      : '<div class="empty">Ничего не найдено.</div>';
 }
 
 function renderFavorites() {
   const list = videos.filter(v => favorites.includes(v.id));
+
   document.getElementById("favoriteList").innerHTML =
-    list.length ? list.map(card).join("") :
-    '<div class="empty">♡<br><br>Здесь пока пусто.<br>Добавь любимую запись в избранное.</div>';
+    list.length
+      ? list.map(card).join("")
+      : '<div class="empty">♡<br><br>Здесь пока пусто.<br>Добавь любимую запись в избранное.</div>';
 }
 
 function renderRating() {
+  const sorted = [...videos].sort((a, b) =>
+    getLikeCount(b) - getLikeCount(a)
+  );
+
   document.getElementById("ratingList").innerHTML =
-    videos.length ? videos.map((v,i) =>
-      `<div class="stream"><div class="stream-top">
-      <div class="cover">#${i+1}</div>
-      <div class="stream-info"><h3>${escapeHTML(v.title)}</h3>
-      <p>${escapeHTML(v.date)}</p></div></div></div>`
-    ).join("") : '<div class="empty">Записей пока нет.</div>';
+    sorted.length
+      ? sorted.map(card).join("")
+      : '<div class="empty">Записей пока нет.</div>';
+}
+
+function renderAllCards() {
+  renderHome();
+  renderCatalog();
+  renderFavorites();
+  renderRating();
 }
 
 function toggleFavorite(id) {
   favorites = favorites.includes(id)
     ? favorites.filter(x => x !== id)
     : [...favorites, id];
+
   saveData();
-  renderCatalog();
-  renderFavorites();
+  renderAllCards();
   renderProfile();
+}
+
+function voteVideo(id, type) {
+  const key = String(id);
+  const previous = votes[key];
+
+  if (previous === type) {
+    delete votes[key];
+  } else {
+    votes[key] = type;
+  }
+
+  saveData();
+  renderAllCards();
 }
 
 function renderProfile() {
   const xp = watched.length * 50;
-  document.getElementById("watchedCount").textContent = watched.length;
-  document.getElementById("favoriteCount").textContent = favorites.length;
-  document.getElementById("xpText").textContent = xp + " XP · Начальный уровень";
-  document.getElementById("xpBar").style.width = (xp % 500) / 5 + "%";
+
+  document.getElementById("watchedCount").textContent =
+    watched.length;
+
+  document.getElementById("favoriteCount").textContent =
+    favorites.length;
+
+  document.getElementById("xpText").textContent =
+    xp + " XP · Начальный уровень";
+
+  document.getElementById("xpBar").style.width =
+    (xp % 500) / 5 + "%";
 
   const user = tg?.initDataUnsafe?.user;
+
   if (user) {
     document.getElementById("profileName").textContent =
       user.first_name || "Зритель NEUKWEB";
@@ -358,121 +754,202 @@ function renderProfile() {
 
 function telegramAuthHeaders(extra = {}) {
   const initData = tg?.initData;
-  if (!initData) throw new Error("Открой мини-приложение через Telegram.");
-  return { ...extra, "x-telegram-init-data": initData };
+
+  if (!initData) {
+    throw new Error("Открой мини-приложение через Telegram.");
+  }
+
+  return {
+    ...extra,
+    "x-telegram-init-data": initData
+  };
+}
+
+async function refreshCommentCounts() {
+  if (!tg?.initData) return;
+
+  for (const v of videos) {
+    try {
+      const response = await fetch(
+        COMMENTS_URL + "?video_id=" +
+        encodeURIComponent(String(v.id)),
+        {headers: telegramAuthHeaders()}
+      );
+
+      if (!response.ok) continue;
+
+      const comments = await response.json();
+
+      if (Array.isArray(comments)) {
+        commentCounts[String(v.id)] = comments.length;
+      }
+    } catch (error) {
+      console.log("Не удалось обновить число комментариев.");
+    }
+  }
+
+  renderAllCards();
 }
 
 async function loadComments(videoId) {
   const list = document.getElementById("commentsList");
   const status = document.getElementById("commentStatus");
+
+  list.className = "empty";
   list.textContent = "Загружаем комментарии...";
   status.textContent = "";
 
   try {
     const headers = telegramAuthHeaders();
+
     const response = await fetch(
-      COMMENTS_URL + "?video_id=" + encodeURIComponent(String(videoId)),
-      { headers }
+      COMMENTS_URL + "?video_id=" +
+      encodeURIComponent(String(videoId)),
+      {headers}
     );
-    if (!response.ok) throw new Error("Не удалось загрузить комментарии.");
+
+    if (!response.ok) {
+      throw new Error("Не удалось загрузить комментарии.");
+    }
+
     const comments = await response.json();
 
     if (!Array.isArray(comments) || comments.length === 0) {
       list.className = "empty";
       list.textContent = "Комментариев пока нет. Будь первым!";
+      commentCounts[String(videoId)] = 0;
+      renderAllCards();
       return;
     }
 
+    commentCounts[String(videoId)] = comments.length;
     list.className = "";
+
     list.innerHTML = comments.map(comment => {
       const date = new Date(comment.created_at);
       const dateText = Number.isNaN(date.getTime())
-        ? "" : date.toLocaleString("ru-RU");
+        ? ""
+        : date.toLocaleString("ru-RU");
+
       return `
         <article class="comment">
           <div class="comment-head">
-            <span class="comment-author">${escapeHTML(comment.username || "Зритель")}</span>
-            <span class="comment-date">${escapeHTML(dateText)}</span>
+            <span class="comment-author">
+              ${escapeHTML(comment.username || "Зритель")}
+            </span>
+            <span class="comment-date">
+              ${escapeHTML(dateText)}
+            </span>
           </div>
-          <div class="comment-message">${escapeHTML(comment.message || "")}</div>
-        </article>`;
+          <div class="comment-message">
+            ${escapeHTML(comment.message || "")}
+          </div>
+        </article>
+      `;
     }).join("");
+
+    renderAllCards();
+
   } catch (error) {
     list.className = "empty";
-    list.textContent = error.message || "Ошибка загрузки комментариев.";
+    list.textContent =
+      error.message || "Ошибка загрузки комментариев.";
   }
 }
 
-document.getElementById("commentForm").addEventListener("submit", async event => {
-  event.preventDefault();
+document.getElementById("commentForm").addEventListener(
+  "submit",
+  async event => {
+    event.preventDefault();
 
-  const input = document.getElementById("commentInput");
-  const button = document.getElementById("commentSend");
-  const status = document.getElementById("commentStatus");
-  const message = input.value.trim();
+    const input = document.getElementById("commentInput");
+    const button = document.getElementById("commentSend");
+    const status = document.getElementById("commentStatus");
+    const message = input.value.trim();
 
-  if (!currentVideoId || !message) return;
+    if (!currentVideoId || !message) return;
 
-  button.disabled = true;
-  status.textContent = "Отправляем...";
+    button.disabled = true;
+    status.textContent = "Отправляем...";
 
-  try {
-    const headers = telegramAuthHeaders({ "Content-Type": "application/json" });
-    const response = await fetch(COMMENTS_URL, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        video_id: String(currentVideoId),
-        message
-      })
-    });
+    try {
+      const headers = telegramAuthHeaders({
+        "Content-Type": "application/json"
+      });
 
-    if (!response.ok) {
-      const result = await response.json().catch(() => ({}));
-      throw new Error(result.error || "Не удалось отправить комментарий.");
+      const response = await fetch(COMMENTS_URL, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          video_id: String(currentVideoId),
+          message
+        })
+      });
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(
+          result.error || "Не удалось отправить комментарий."
+        );
+      }
+
+      input.value = "";
+      status.textContent = "Комментарий опубликован!";
+
+      await loadComments(currentVideoId);
+
+    } catch (error) {
+      status.textContent =
+        error.message || "Ошибка отправки.";
+    } finally {
+      button.disabled = false;
     }
-
-    input.value = "";
-    status.textContent = "Комментарий опубликован!";
-    await loadComments(currentVideoId);
-  } catch (error) {
-    status.textContent = error.message || "Ошибка отправки.";
-  } finally {
-    button.disabled = false;
   }
-});
+);
 
 function playVideo(id) {
   const v = videos.find(x => x.id === id);
   if (!v) return;
 
   currentVideoId = String(v.id);
+
   document.getElementById("playerTitle").textContent = v.title;
+  document.getElementById("playerNote").textContent =
+    v.url
+      ? "Если видео не запускается, проверь доступность ссылки."
+      : "Ссылка на видео пока не добавлена.";
+
   showScreen("player");
+  stopPlayer();
   loadComments(currentVideoId);
 
   const video = document.getElementById("video");
-  stopPlayer();
 
   if (!v.url) {
-    document.getElementById("playerNote").textContent =
-      "Ссылка на видео пока не добавлена.";
+    video.removeAttribute("src");
+    video.load();
   } else if (Hls.isSupported()) {
     hls = new Hls();
     hls.loadSource(v.url);
     hls.attachMedia(video);
+
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
       video.play().catch(() => {});
     });
+
     hls.on(Hls.Events.ERROR, (event, data) => {
       if (data.fatal) {
         document.getElementById("playerNote").textContent =
           "Не удалось загрузить видео. Проверь доступность ссылки.";
       }
     });
-  } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+
+  } else if (
+    video.canPlayType("application/vnd.apple.mpegurl")
+  ) {
     video.src = v.url;
     video.play().catch(() => {});
+
   } else {
     document.getElementById("playerNote").textContent =
       "Этот браузер не поддерживает воспроизведение данного формата.";
@@ -482,26 +959,27 @@ function playVideo(id) {
     watched.push(id);
     saveData();
   }
+
   renderProfile();
 }
 
 function stopPlayer() {
   const video = document.getElementById("video");
+
   if (hls) {
     hls.destroy();
     hls = null;
   }
+
   video.pause();
   video.removeAttribute("src");
   video.load();
 }
 
-document.getElementById("homeLatest").innerHTML =
-  videos.length ? card(videos[0]) :
-  '<div class="empty">Записей пока нет.</div>';
-
-renderCatalog();
+/* Первоначальная загрузка */
+renderAllCards();
 renderProfile();
+refreshCommentCounts();
 </script>
 </body>
 </html>

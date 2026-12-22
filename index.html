@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -207,9 +208,13 @@ h2 {font-size:20px;margin:0 0 15px}
   gap:6px;
   color:#bdcbe0;
   font-size:15px;
-  padding-left:10px;
+  padding:7px 3px 7px 10px;
+  border:0;
   border-left:1px solid #526174;
+  background:transparent;
+  cursor:pointer;
 }
+.comment-count:active {transform:scale(.94)}
 .watch-button {
   background:linear-gradient(110deg,#398bdc,#2469b8);
   border:1px solid #69b4ff;
@@ -314,7 +319,7 @@ h2 {font-size:20px;margin:0 0 15px}
 .nav button .ico {font-size:21px}
 .nav button.active {color:#d88aff}
 
-/* Плеер и комментарии */
+/* Плеер */
 .back {
   border:0;
   background:none;
@@ -330,10 +335,13 @@ h2 {font-size:20px;margin:0 0 15px}
 }
 video {width:100%;display:block;max-height:55vh}
 .player-note {font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Отдельный экран комментариев */
 .comments {
-  margin-top:25px;
-  padding-top:20px;
-  border-top:1px solid var(--line);
+  margin-top:10px;
+}
+.comments-heading {
+  margin-bottom:8px;
 }
 .comment {
   background:var(--panel);
@@ -453,8 +461,9 @@ video {width:100%;display:block;max-height:55vh}
   </p>
 </section>
 
+<!-- Отдельный экран видеоплеера -->
 <section class="screen" id="player">
-  <button class="back" onclick="showScreen('catalog')">← Назад</button>
+  <button class="back" onclick="backFromPlayer()">← Назад</button>
   <h1 id="playerTitle">Просмотр</h1>
   <p class="subtitle">Архив NEUKWEB</p>
 
@@ -465,9 +474,16 @@ video {width:100%;display:block;max-height:55vh}
   <p class="player-note" id="playerNote">
     Если видео не запускается, возможно, ссылка недоступна.
   </p>
+</section>
+
+<!-- Отдельный экран комментариев -->
+<section class="screen" id="commentsScreen">
+  <button class="back" onclick="backFromComments()">← Назад</button>
 
   <div class="comments">
-    <h2>Комментарии</h2>
+    <h1 class="comments-heading">Комментарии</h1>
+    <p class="subtitle" id="commentsVideoTitle"></p>
+
     <div id="commentsList" class="empty">
       Загружаем комментарии...
     </div>
@@ -524,7 +540,7 @@ const videos = [
     date: "21.12.2026",
     duration: "5:02:04",
     thumbnail: "",
-    url: "https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/c7c5e8ac-5714-41d1-9928-e7aa05dad417/0.m3u8",
+    url: "ВСТАВЬ_СВОЮ_ССЫЛКУ_НА_ВИДЕО",
     likes: 0,
     dislikes: 0
   }
@@ -542,13 +558,16 @@ let votes = JSON.parse(localStorage.getItem("neukVotes") || "{}");
 let commentCounts = {};
 let hls = null;
 let currentVideoId = null;
+let previousScreen = "catalog";
 
+/* Сохранение данных */
 function saveData() {
   localStorage.setItem("neukFavorites", JSON.stringify(favorites));
   localStorage.setItem("neukWatched", JSON.stringify(watched));
   localStorage.setItem("neukVotes", JSON.stringify(votes));
 }
 
+/* Переключение экранов */
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s =>
     s.classList.remove("active")
@@ -570,6 +589,7 @@ function showScreen(id) {
   window.scrollTo(0, 0);
 }
 
+/* Безопасный вывод текста */
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({
     "&":"&amp;",
@@ -580,6 +600,7 @@ function escapeHTML(value) {
   })[c]);
 }
 
+/* Реакции */
 function getVote(id) {
   return votes[String(id)] || "";
 }
@@ -596,6 +617,7 @@ function getDislikeCount(v) {
     (vote === "dislike" ? 1 : 0);
 }
 
+/* Карточка записи */
 function card(v) {
   const fav = favorites.includes(v.id);
   const vote = getVote(v.id);
@@ -642,10 +664,12 @@ function card(v) {
             <span>${getDislikeCount(v)}</span>
           </button>
 
-          <div class="comment-count">
+          <button class="comment-count" type="button"
+            onclick="openComments(${v.id})"
+            aria-label="Открыть комментарии">
             <span>💬</span>
             <span>${commentCounts[String(v.id)] ?? 0}</span>
-          </div>
+          </button>
         </div>
 
         <button class="watch-button" onclick="playVideo(${v.id})">
@@ -656,6 +680,7 @@ function card(v) {
   `;
 }
 
+/* Отрисовка списков */
 function renderHome() {
   document.getElementById("homeLatest").innerHTML =
     videos.length
@@ -705,6 +730,7 @@ function renderAllCards() {
   renderRating();
 }
 
+/* Избранное */
 function toggleFavorite(id) {
   favorites = favorites.includes(id)
     ? favorites.filter(x => x !== id)
@@ -715,6 +741,7 @@ function toggleFavorite(id) {
   renderProfile();
 }
 
+/* Голосование */
 function voteVideo(id, type) {
   const key = String(id);
   const previous = votes[key];
@@ -729,6 +756,7 @@ function voteVideo(id, type) {
   renderAllCards();
 }
 
+/* Профиль */
 function renderProfile() {
   const xp = watched.length * 50;
 
@@ -752,6 +780,7 @@ function renderProfile() {
   }
 }
 
+/* Авторизация Telegram */
 function telegramAuthHeaders(extra = {}) {
   const initData = tg?.initData;
 
@@ -765,6 +794,7 @@ function telegramAuthHeaders(extra = {}) {
   };
 }
 
+/* Количество комментариев на карточках */
 async function refreshCommentCounts() {
   if (!tg?.initData) return;
 
@@ -791,6 +821,40 @@ async function refreshCommentCounts() {
   renderAllCards();
 }
 
+/* Открытие отдельного экрана комментариев */
+function openComments(id) {
+  const v = videos.find(x => x.id === id);
+  if (!v) return;
+
+  const activeScreen = document.querySelector(".screen.active");
+
+  if (activeScreen && activeScreen.id !== "commentsScreen") {
+    previousScreen = activeScreen.id;
+  }
+
+  currentVideoId = String(v.id);
+
+  document.getElementById("commentsVideoTitle").textContent =
+    v.title;
+
+  document.getElementById("commentInput").value = "";
+  document.getElementById("commentStatus").textContent = "";
+
+  showScreen("commentsScreen");
+  loadComments(currentVideoId);
+}
+
+/* Возвращение с комментариев */
+function backFromComments() {
+  showScreen(previousScreen || "catalog");
+}
+
+/* Возвращение из плеера */
+function backFromPlayer() {
+  showScreen(previousScreen || "catalog");
+}
+
+/* Загрузка комментариев выбранной записи */
 async function loadComments(videoId) {
   const list = document.getElementById("commentsList");
   const status = document.getElementById("commentStatus");
@@ -857,6 +921,7 @@ async function loadComments(videoId) {
   }
 }
 
+/* Отправка комментария */
 document.getElementById("commentForm").addEventListener(
   "submit",
   async event => {
@@ -907,25 +972,28 @@ document.getElementById("commentForm").addEventListener(
   }
 );
 
+/* Воспроизведение видео */
 function playVideo(id) {
   const v = videos.find(x => x.id === id);
   if (!v) return;
 
-  currentVideoId = String(v.id);
+  const activeScreen = document.querySelector(".screen.active");
+  if (activeScreen && activeScreen.id !== "player") {
+    previousScreen = activeScreen.id;
+  }
 
   document.getElementById("playerTitle").textContent = v.title;
   document.getElementById("playerNote").textContent =
-    v.url
+    v.url && !v.url.startsWith("ВСТАВЬ_")
       ? "Если видео не запускается, проверь доступность ссылки."
       : "Ссылка на видео пока не добавлена.";
 
   showScreen("player");
   stopPlayer();
-  loadComments(currentVideoId);
 
   const video = document.getElementById("video");
 
-  if (!v.url) {
+  if (!v.url || v.url.startsWith("ВСТАВЬ_")) {
     video.removeAttribute("src");
     video.load();
   } else if (Hls.isSupported()) {
@@ -963,6 +1031,7 @@ function playVideo(id) {
   renderProfile();
 }
 
+/* Остановка плеера */
 function stopPlayer() {
   const video = document.getElementById("video");
 

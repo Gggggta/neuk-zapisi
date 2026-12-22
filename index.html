@@ -3,357 +3,431 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08060d">
-<title>НЕУКЗАПИСИ | NEUKWEB</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090711">
+<title>НЕУКЗАПИСИ</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
-:root{
- --bg:#08060d;--surface:#110d19;--surface2:#191126;
- --purple:#a855f7;--pink:#d946ef;--text:#fff;
- --muted:#9c91aa;--line:#30213f;
+:root {
+  --bg:#090711;
+  --panel:#151020;
+  --panel2:#1d152b;
+  --purple:#a855f7;
+  --pink:#e879f9;
+  --text:#f7f0ff;
+  --muted:#9d91ad;
+  --line:#30223f;
 }
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- min-height:100vh;
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
+  padding-bottom:95px;
 }
-button,input{font:inherit}
-button{cursor:pointer}
-.app{max-width:760px;margin:auto;padding:17px 16px 110px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
-.brand{display:flex;align-items:center;gap:11px}
-.brand-icon{
- width:43px;height:43px;border-radius:13px;
- background:linear-gradient(135deg,#d946ef,#7627db);
- display:grid;place-items:center;font-size:21px;
- box-shadow:0 0 25px #a855f766;
+button,input {font:inherit}
+button {cursor:pointer}
+.app {max-width:650px;margin:auto;padding:20px 17px}
+.top {
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:26px;
 }
-.brand-name{font-size:16px;font-weight:950;letter-spacing:1px}
-.brand-sub{font-size:9px;color:#b9a2d0;letter-spacing:2px;margin-top:4px}
-.header-btn{
- width:42px;height:42px;background:var(--surface);
- border:1px solid var(--line);border-radius:13px;color:white;font-size:19px
+.logo {font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span {color:var(--pink)}
+.top-label {
+  color:var(--muted);font-size:11px;letter-spacing:2px;
 }
-.hero{
- position:relative;overflow:hidden;padding:26px 21px;
- border:1px solid #6f38a8;border-radius:23px;
- background:linear-gradient(125deg,#251137,#110b1c 60%,#1c1030);
- box-shadow:0 12px 50px #7919b522;
+.screen {display:none;animation:appear .22s ease}
+.screen.active {display:block}
+@keyframes appear {
+  from {opacity:0;transform:translateY(7px)}
+  to {opacity:1;transform:translateY(0)}
 }
-.hero:before{
- content:"";position:absolute;width:240px;height:240px;
- right:-110px;top:-100px;border-radius:50%;
- background:#b34cff33;filter:blur(35px);
+h1 {font-size:29px;margin:5px 0 8px}
+h2 {font-size:20px;margin:0 0 15px}
+.subtitle {color:var(--muted);font-size:13px;margin-bottom:23px}
+.hero {
+  background:linear-gradient(135deg,#30134b,#171026 65%,#24102e);
+  border:1px solid #66318a;
+  border-radius:23px;padding:22px;
+  position:relative;overflow:hidden;
+  box-shadow:0 10px 40px #9b35d51b;
 }
-.hero-label{
- color:#d9a8ff;font-size:10px;font-weight:900;
- letter-spacing:2px;position:relative
+.hero:after {
+  content:"✦";position:absolute;right:18px;top:10px;
+  font-size:90px;color:#ffffff0b;
 }
-.hero h1{
- position:relative;font-size:34px;line-height:1.08;
- margin:19px 0 11px;font-weight:950;letter-spacing:-1px
+.tag {
+  display:inline-block;background:#a855f72b;color:#e5b7ff;
+  padding:6px 10px;border-radius:20px;font-size:10px;
+  letter-spacing:1px;margin-bottom:17px;
 }
-.hero h1 span{
- background:linear-gradient(90deg,#d9a0ff,#a855f7,#f0abfc);
- background-clip:text;-webkit-background-clip:text;color:transparent
+.hero h2 {font-size:25px;line-height:1.2;max-width:260px}
+.hero p {color:#c3b4d2;font-size:13px}
+.primary {
+  background:linear-gradient(100deg,#9333ea,#c026d3);
+  border:0;border-radius:13px;color:white;
+  padding:13px 18px;font-weight:800;
+  box-shadow:0 5px 20px #a855f744;
 }
-.hero p{position:relative;color:#b9a9c8;font-size:13px;line-height:1.65;max-width:320px}
-.main-btn{
- position:relative;margin-top:15px;border:0;border-radius:11px;
- padding:13px 18px;color:white;font-size:12px;font-weight:900;
- background:linear-gradient(100deg,#a855f7,#7026c5);
- box-shadow:0 0 23px #a855f755;
+.section-head {
+  display:flex;justify-content:space-between;align-items:center;
+  margin:27px 0 13px;
 }
-.glow-line{
- height:1px;margin:25px 0;
- background:linear-gradient(90deg,transparent,#a855f7,transparent)
+.section-head span {color:var(--muted);font-size:12px}
+.stream {
+  background:var(--panel);border:1px solid var(--line);
+  padding:14px;border-radius:17px;margin-bottom:12px;
 }
-.section-title{
- display:flex;align-items:center;justify-content:space-between;
- margin:24px 0 14px
+.stream-top {display:flex;gap:12px;align-items:center}
+.cover {
+  width:67px;height:67px;flex-shrink:0;border-radius:13px;
+  background:linear-gradient(145deg,#7026a2,#251435);
+  display:grid;place-items:center;font-size:26px;
 }
-.section-title h2{font-size:19px;margin:0;font-weight:900}
-.section-title small{color:var(--muted);font-size:10px}
-.search-wrap{position:relative;margin-bottom:13px}
-.search{
- width:100%;padding:15px 15px 15px 42px;
- background:var(--surface);border:1px solid var(--line);
- border-radius:13px;color:white;outline:none;font-size:13px
+.stream-info {flex:1;min-width:0}
+.stream-info h3 {font-size:15px;margin:0 0 6px}
+.stream-info p {font-size:11px;color:var(--muted);margin:0}
+.stream-actions {display:flex;gap:9px;margin-top:13px}
+.small-btn {
+  flex:1;border:1px solid var(--line);border-radius:10px;
+  padding:10px;background:var(--panel2);color:white;font-size:12px;
 }
-.search:focus{border-color:var(--purple);box-shadow:0 0 15px #a855f722}
-.search-icon{position:absolute;left:15px;top:13px;color:#b98cdb}
-.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:7px}
-.filters::-webkit-scrollbar{display:none}
-.filter{
- flex-shrink:0;background:var(--surface);border:1px solid var(--line);
- color:#b9a9c8;border-radius:9px;padding:9px 13px;font-size:11px
+.small-btn.play {background:#9d36d6;border-color:#9d36d6}
+.search {
+  width:100%;background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;padding:15px;color:white;outline:none;
+  margin-bottom:17px;
 }
-.filter.active{
- color:white;background:#52247d;border-color:#a855f7;
- box-shadow:0 0 15px #a855f733
+.search:focus {border-color:var(--purple)}
+.empty {
+  text-align:center;padding:35px 15px;color:var(--muted);
+  background:var(--panel);border:1px dashed var(--line);
+  border-radius:18px;font-size:13px;
 }
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{
- background:linear-gradient(145deg,#191126,#100c17);
- border:1px solid #352346;border-radius:15px;overflow:hidden;
- transition:.2s;animation:enter .5s both
+.stat-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat {
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:17px;padding:17px;
 }
-.card:active{transform:scale(.97)}
-.cover{
- aspect-ratio:16/10;position:relative;display:grid;place-items:center;
- background:
- radial-gradient(ellipse at 50% 50%,#983ce866,transparent 58%),
- linear-gradient(140deg,#301444,#100a18 75%);
+.stat strong {display:block;font-size:25px;color:var(--pink)}
+.stat span {font-size:11px;color:var(--muted)}
+.profile-card {
+  background:linear-gradient(140deg,#29133c,#151020);
+  border:1px solid #53306c;border-radius:20px;padding:22px;
+  margin-bottom:16px;
 }
-.cover:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#09060dcc,transparent 60%)
+.avatar {
+  width:65px;height:65px;border-radius:50%;
+  display:grid;place-items:center;font-size:28px;
+  background:linear-gradient(135deg,#9333ea,#db2777);
+  margin-bottom:14px;
 }
-.cover-symbol{
- position:relative;z-index:1;width:47px;height:47px;
- display:grid;place-items:center;border-radius:50%;
- border:1px solid #e5b7ff99;background:#9c42e855;
- box-shadow:0 0 25px #b14bff66;font-size:18px
+.profile-card h2 {margin-bottom:5px}
+.profile-card p {color:var(--muted);font-size:12px}
+.progress {
+  height:8px;background:#30223f;border-radius:20px;overflow:hidden;
+  margin:13px 0 7px;
 }
-.cover-tag{
- position:absolute;z-index:2;bottom:9px;left:9px;
- color:#e4c5ff;font-size:9px;letter-spacing:1px;font-weight:800
+.progress div {
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#9333ea,#e879f9);
 }
-.card-content{padding:12px}
-.card-title{font-size:12px;font-weight:850;line-height:1.45}
-.card-date{color:var(--muted);font-size:10px;margin-top:6px}
-.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.watch{
- border:0;border-radius:8px;background:linear-gradient(100deg,#983fe0,#6d30b4);
- color:white;padding:9px 12px;font-size:10px;font-weight:900
+.nav {
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  background:#100b19f2;backdrop-filter:blur(20px);
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
 }
-.heart{
- background:#21162e;border:1px solid #49315d;border-radius:8px;
- color:#c8a9e3;padding:7px 10px
+.nav button {
+  background:none;border:0;color:#83768f;
+  display:flex;flex-direction:column;align-items:center;
+  gap:5px;font-size:10px;min-width:55px;
 }
-.heart.active{color:#ff78c6;border-color:#ff78c6}
-.empty{grid-column:1/-1;text-align:center;padding:35px 10px;color:var(--muted);font-size:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:26px}
-.stat{
- border:1px solid var(--line);border-radius:14px;
- background:linear-gradient(135deg,#1b1228,#100b17);padding:17px
+.nav button .ico {font-size:21px}
+.nav button.active {color:#d88aff}
+.player-wrap {
+  background:#000;border-radius:17px;overflow:hidden;
+  margin-bottom:15px;
 }
-.stat strong{font-size:22px;color:#d09aff}
-.stat p{font-size:10px;color:var(--muted);margin:6px 0 0}
-.footer{text-align:center;color:#71647e;font-size:10px;margin-top:31px}
-.nav{
- position:fixed;bottom:0;left:0;right:0;z-index:5;
- display:flex;justify-content:space-around;
- padding:12px 8px calc(12px + env(safe-area-inset-bottom));
- background:#100b17ed;backdrop-filter:blur(20px);
- border-top:1px solid #392448
+video {width:100%;display:block;max-height:55vh}
+.back {
+  border:0;background:none;color:#d9a5ff;
+  padding:8px 0 17px;font-size:13px;
 }
-.nav button{
- border:0;background:none;color:#83748f;font-size:9px;
- display:grid;justify-items:center;gap:5px
-}
-.nav b{font-size:20px}
-.nav button.active{color:#d39aff}
-.modal{
- display:none;position:fixed;inset:0;z-index:10;
- background:#08060d;padding:18px;overflow:auto
-}
-.modal.open{display:block;animation:enter .25s ease}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.close{
- color:white;background:#21162e;border:1px solid var(--line);
- padding:10px 13px;border-radius:10px
-}
-video{width:100%;background:black;border-radius:14px;aspect-ratio:16/9}
-.player-title{font-size:19px;margin:18px 0 7px}
-.status{color:var(--muted);font-size:12px;line-height:1.6}
-.retry{border:0;background:#762bc0;color:white;padding:12px 16px;border-radius:10px;margin-top:14px}
-@keyframes enter{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
-}
-@media(min-width:600px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .hero h1{font-size:43px}
-}
+.player-note {font-size:12px;color:var(--muted);line-height:1.5}
 </style>
 </head>
 <body>
+
 <div class="app">
-<header>
- <div class="brand">
-  <div class="brand-icon">▶</div>
-  <div>
-   <div class="brand-name">НЕУКЗАПИСИ</div>
-   <div class="brand-sub">NEUKWEB ARCHIVE</div>
-  </div>
- </div>
- <button class="header-btn" onclick="scrollCatalog()">☰</button>
-</header>
+  <header class="top">
+    <div class="logo">НЕУК<span>ЗАПИСИ</span></div>
+    <div class="top-label">STREAM ARCHIVE</div>
+  </header>
 
-<section class="hero">
- <div class="hero-label">✦ OFFICIAL FAN ARCHIVE</div>
- <h1>NEUKWEB<br><span>STREAM ARCHIVE</span></h1>
- <p>Твои любимые эфиры. Все записи в одном месте. Возвращайся к лучшим моментам.</p>
- <button class="main-btn" onclick="scrollCatalog()">ОТКРЫТЬ АРХИВ ↗</button>
-</section>
+  <main>
+    <section class="screen active" id="home">
+      <div class="tag">✦ АРХИВ NEUKWEB</div>
+      <h1>Снова в эфире.</h1>
+      <p class="subtitle">Любимые стримы всегда под рукой.</p>
 
-<div class="glow-line"></div>
+      <div class="hero">
+        <div class="tag">ПОСЛЕДНЯЯ ЗАПИСЬ</div>
+        <h2>Смотри любимые стримы</h2>
+        <p>Все интересные моменты в одном месте.</p>
+        <button class="primary" onclick="showScreen('catalog')">
+          Открыть каталог →
+        </button>
+      </div>
 
-<div class="section-title" id="catalog">
- <h2>Записи стримов</h2>
- <small id="count">0 записей</small>
-</div>
+      <div class="section-head">
+        <h2>Последняя запись</h2>
+        <span>01 / ARCHIVE</span>
+      </div>
+      <div id="homeLatest"></div>
+    </section>
 
-<div class="search-wrap">
- <span class="search-icon">⌕</span>
- <input id="search" class="search" placeholder="Поиск по архиву..." oninput="render()">
-</div>
+    <section class="screen" id="catalog">
+      <h1>Каталог</h1>
+      <p class="subtitle">Все доступные записи в одном месте.</p>
+      <input class="search" id="search" placeholder="⌕  Поиск стримов..." oninput="renderCatalog()">
+      <div id="catalogList"></div>
+    </section>
 
-<div class="filters">
- <button class="filter active" onclick="setFilter('all',this)">Все записи</button>
- <button class="filter" onclick="setFilter('favorites',this)">♥ Избранное</button>
-</div>
+    <section class="screen" id="favorites">
+      <h1>Избранное</h1>
+      <p class="subtitle">Записи, которые ты сохранил.</p>
+      <div id="favoriteList"></div>
+    </section>
 
-<div class="grid" id="grid"></div>
+    <section class="screen" id="rating">
+      <h1>Рейтинг</h1>
+      <p class="subtitle">Популярные записи архива.</p>
+      <div id="ratingList"></div>
+    </section>
 
-<div class="stats">
- <div class="stat"><strong id="total">0</strong><p>Записей в архиве</p></div>
- <div class="stat"><strong>NEUKWEB</strong><p>История эфиров</p></div>
-</div>
-<div class="footer">НЕУКЗАПИСИ © 2026 · FAN ARCHIVE</div>
+    <section class="screen" id="profile">
+      <h1>Профиль</h1>
+      <p class="subtitle">Твоя статистика в архиве.</p>
+      <div class="profile-card">
+        <div class="avatar">👾</div>
+        <h2>Зритель NEUKWEB</h2>
+        <p>Участник НЕУКЗАПИСИ</p>
+        <div class="progress"><div id="xpBar"></div></div>
+        <small id="xpText">0 XP · Начальный уровень</small>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><strong id="watchedCount">0</strong><span>Просмотрено записей</span></div>
+        <div class="stat"><strong id="favoriteCount">0</strong><span>В избранном</span></div>
+      </div>
+      <p class="player-note" style="margin-top:17px">
+        Статистика хранится на этом устройстве. Для общих профилей и рейтинга между пользователями понадобится сервер.
+      </p>
+    </section>
+
+    <section class="screen" id="player">
+      <button class="back" onclick="showScreen('catalog')">← Назад</button>
+      <h1 id="playerTitle">Просмотр</h1>
+      <p class="subtitle">Архив NEUKWEB</p>
+      <div class="player-wrap">
+        <video id="video" controls playsinline webkit-playsinline></video>
+      </div>
+      <p class="player-note" id="playerNote">
+        Если видео не запускается, возможно, ссылка недоступна или срок её действия закончился.
+      </p>
+    </section>
+  </main>
 </div>
 
 <nav class="nav">
- <button class="active" onclick="topPage()"><b>⌂</b>Главная</button>
- <button onclick="scrollCatalog()"><b>▤</b>Архив</button>
- <button onclick="showFavorites()"><b>♡</b>Избранное</button>
+  <button class="active" data-screen="home" onclick="showScreen('home')">
+    <span class="ico">⌂</span>Главная
+  </button>
+  <button data-screen="catalog" onclick="showScreen('catalog')">
+    <span class="ico">▤</span>Каталог
+  </button>
+  <button data-screen="favorites" onclick="showScreen('favorites')">
+    <span class="ico">♡</span>Избранное
+  </button>
+  <button data-screen="rating" onclick="showScreen('rating')">
+    <span class="ico">♛</span>Рейтинг
+  </button>
+  <button data-screen="profile" onclick="showScreen('profile')">
+    <span class="ico">♙</span>Профиль
+  </button>
 </nav>
 
-<div class="modal" id="modal">
- <div class="modal-head">
-  <b>НЕУКЗАПИСИ</b>
-  <button class="close" onclick="closePlayer()">✕ Закрыть</button>
- </div>
- <video id="player" controls playsinline></video>
- <h2 class="player-title" id="playerTitle"></h2>
- <div class="status" id="status">Подключение...</div>
- <button class="retry" onclick="retryVideo()">↻ Повторить загрузку</button>
-</div>
-
 <script>
-const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
-
-const videos=[
- {
-  title:"NEUKWEB — Тестовая запись",
-  date:"Архив",
-  url:"https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/c7c5e8ac-5714-41d1-9928-e7aa05dad417/0.m3u8"
- }
+// ДОБАВЛЯЙ ЗАПИСИ В ЭТОТ МАССИВ
+// Ссылку на запись вставь между кавычками в поле url.
+const videos = [
+  {
+    id: 1,
+    title: "Первая запись NEUKWEB",
+    date: "Запись №1",
+    category: "Стрим",
+    url: "https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/c7c5e8ac-5714-41d1-9928-e7aa05dad417/0.m3u8"
+  }
 ];
 
-let filter="all",current=null,hls=null;
-let favorites=JSON.parse(localStorage.getItem("neukFavs")||"[]");
+let favorites = JSON.parse(localStorage.getItem("neukFavorites") || "[]");
+let watched = JSON.parse(localStorage.getItem("neukWatched") || "[]");
+let hls = null;
 
-function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=videos.map((v,i)=>({...v,i})).filter(v=>
- v.title.toLowerCase().includes(q)&&
- (filter!=="favorites"||favorites.includes(v.i))
- );
- document.getElementById("count").textContent=videos.length+" записей";
- document.getElementById("total").textContent=videos.length;
- const grid=document.getElementById("grid");
- if(!list.length){
-  grid.innerHTML='<div class="empty">Пока ничего не найдено</div>';
-  return;
- }
- grid.innerHTML=list.map(v=>`
- <article class="card">
-  <div class="cover" onclick="openPlayer(${v.i})">
-   <div class="cover-symbol">▶</div>
-   <div class="cover-tag">NEUKWEB • ARCHIVE</div>
-  </div>
-  <div class="card-content">
-   <div class="card-title">${safe(v.title)}</div>
-   <div class="card-date">${safe(v.date)}</div>
-   <div class="card-bottom">
-    <button class="watch" onclick="openPlayer(${v.i})">СМОТРЕТЬ ↗</button>
-    <button class="heart ${favorites.includes(v.i)?"active":""}" onclick="toggleFav(${v.i})">${favorites.includes(v.i)?"♥":"♡"}</button>
-   </div>
-  </div>
- </article>`).join("");
+function saveData() {
+  localStorage.setItem("neukFavorites", JSON.stringify(favorites));
+  localStorage.setItem("neukWatched", JSON.stringify(watched));
 }
 
-function toggleFav(i){
- favorites=favorites.includes(i)?favorites.filter(x=>x!==i):[...favorites,i];
- localStorage.setItem("neukFavs",JSON.stringify(favorites));
- render();
-}
-function setFilter(f,b){
- filter=f;
- document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
- if(b)b.classList.add("active");
- render();
-}
-function showFavorites(){
- setFilter("favorites",document.querySelectorAll(".filter")[1]);
- scrollCatalog();
-}
-function scrollCatalog(){
- document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
-}
-function topPage(){window.scrollTo({top:0,behavior:"smooth"});}
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
 
-function openPlayer(i){
- current=videos[i];
- document.getElementById("modal").classList.add("open");
- document.getElementById("playerTitle").textContent=current.title;
- retryVideo();
-}
-function retryVideo(){
- const v=document.getElementById("player");
- const s=document.getElementById("status");
- if(!current)return;
- if(hls){hls.destroy();hls=null;}
- v.pause();v.removeAttribute("src");v.load();
- if(!current.url||current.url.startsWith("ВСТАВЬ_")){
-  s.textContent="Для этой записи ещё не добавлена ссылка на видео.";
-  return;
- }
- s.textContent="Подключаем запись...";
- if(v.canPlayType("application/vnd.apple.mpegurl")){
-  v.src=current.url;v.load();
-  s.textContent="Видео подключено. Нажми ▶ для просмотра.";
- }else if(window.Hls&&Hls.isSupported()){
-  hls=new Hls();
-  hls.loadSource(current.url);
-  hls.attachMedia(v);
-  hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-   s.textContent="Видео готово к просмотру.";
+  document.querySelectorAll(".nav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.screen === id);
   });
-  hls.on(Hls.Events.ERROR,(e,d)=>{
-   if(d.fatal)s.textContent="Ошибка загрузки. Проверь доступность записи.";
-  });
- }else{s.textContent="Браузер не поддерживает воспроизведение.";}
+
+  if (id !== "player") stopPlayer();
+  if (id === "catalog") renderCatalog();
+  if (id === "favorites") renderFavorites();
+  if (id === "rating") renderRating();
+  if (id === "profile") renderProfile();
+
+  window.scrollTo(0, 0);
 }
-function closePlayer(){
- const v=document.getElementById("player");
- v.pause();v.removeAttribute("src");v.load();
- if(hls){hls.destroy();hls=null;}
- document.getElementById("modal").classList.remove("open");
+
+function card(v) {
+  const fav = favorites.includes(v.id);
+  return `
+    <article class="stream">
+      <div class="stream-top">
+        <div class="cover">▶</div>
+        <div class="stream-info">
+          <h3>${escapeHTML(v.title)}</h3>
+          <p>${escapeHTML(v.date)} · ${escapeHTML(v.category)}</p>
+        </div>
+      </div>
+      <div class="stream-actions">
+        <button class="small-btn play" onclick="playVideo(${v.id})">▶ Смотреть</button>
+        <button class="small-btn" onclick="toggleFavorite(${v.id})">${fav ? "♥ В избранном" : "♡ В избранное"}</button>
+      </div>
+    </article>`;
 }
-render();
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function renderCatalog() {
+  const q = (document.getElementById("search")?.value || "").toLowerCase();
+  const list = videos.filter(v => v.title.toLowerCase().includes(q));
+  document.getElementById("catalogList").innerHTML =
+    list.length ? list.map(card).join("") :
+    '<div class="empty">Ничего не найдено.</div>';
+}
+
+function renderFavorites() {
+  const list = videos.filter(v => favorites.includes(v.id));
+  document.getElementById("favoriteList").innerHTML =
+    list.length ? list.map(card).join("") :
+    '<div class="empty">♡<br><br>Здесь пока пусто.<br>Добавь любимую запись в избранное.</div>';
+}
+
+function renderRating() {
+  document.getElementById("ratingList").innerHTML =
+    videos.length ? videos.map((v,i) =>
+      `<div class="stream"><div class="stream-top">
+      <div class="cover">#${i+1}</div>
+      <div class="stream-info"><h3>${escapeHTML(v.title)}</h3>
+      <p>${escapeHTML(v.date)}</p></div></div></div>`
+    ).join("") : '<div class="empty">Записей пока нет.</div>';
+}
+
+function toggleFavorite(id) {
+  favorites = favorites.includes(id)
+    ? favorites.filter(x => x !== id)
+    : [...favorites, id];
+  saveData();
+  renderCatalog();
+  renderFavorites();
+  renderProfile();
+}
+
+function renderProfile() {
+  const xp = watched.length * 50;
+  document.getElementById("watchedCount").textContent = watched.length;
+  document.getElementById("favoriteCount").textContent = favorites.length;
+  document.getElementById("xpText").textContent = xp + " XP · Начальный уровень";
+  document.getElementById("xpBar").style.width = (xp % 500) / 5 + "%";
+}
+
+function playVideo(id) {
+  const v = videos.find(x => x.id === id);
+  if (!v) return;
+
+  if (!v.url || v.url.startsWith("ВСТАВЬ_")) {
+    alert("Сначала добавь M3U8-ссылку в массив videos в коде.");
+    return;
+  }
+
+  document.getElementById("playerTitle").textContent = v.title;
+  showScreen("player");
+
+  const video = document.getElementById("video");
+  stopPlayer();
+
+  if (Hls.isSupported()) {
+    hls = new Hls();
+    hls.loadSource(v.url);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      video.play().catch(() => {});
+    });
+    hls.on(Hls.Events.ERROR, (event, data) => {
+      if (data.fatal) {
+        document.getElementById("playerNote").textContent =
+          "Не удалось загрузить видео. Проверь доступность ссылки.";
+      }
+    });
+  } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.src = v.url;
+    video.play().catch(() => {});
+  } else {
+    document.getElementById("playerNote").textContent =
+      "Этот браузер не поддерживает воспроизведение данного формата.";
+  }
+
+  if (!watched.includes(id)) {
+    watched.push(id);
+    saveData();
+  }
+  renderProfile();
+}
+
+function stopPlayer() {
+  const video = document.getElementById("video");
+  if (hls) {
+    hls.destroy();
+    hls = null;
+  }
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+}
+
+document.getElementById("homeLatest").innerHTML =
+  videos.length ? card(videos[0]) :
+  '<div class="empty">Записей пока нет.</div>';
+
+renderCatalog();
+renderProfile();
 </script>
 </body>
 </html>

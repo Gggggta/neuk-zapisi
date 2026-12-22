@@ -10,44 +10,91 @@
 <style>
 :root{--bg:#11101a;--panel:#191624;--purple:#a855f7;--text:#f4f6ff;--muted:#aaa0bd;--line:#342843;--yellow:#ffc83d;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#392052 0%,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:110px}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#392052 0%,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:110px;overflow-x:hidden}
 button,input,textarea{font:inherit}button{cursor:pointer}
-.app{max-width:650px;margin:auto;padding:17px 16px 25px}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.app{max-width:650px;margin:auto;padding:17px 16px 25px;position:relative;z-index:2}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 .logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:#c56aff}
 .top-label{color:var(--muted);font-size:10px;letter-spacing:2px}
 .screen{display:none}.screen.active{display:block}
 h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 .subtitle{color:var(--muted);font-size:13px;margin-bottom:23px}
-.home-intro{margin:4px 2px 21px}
-.home-kicker{color:#c58aff;font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
-.home-title{font-size:32px;line-height:1.08;letter-spacing:-1px;font-weight:900;margin:0}
-.home-title span{color:#c17aff}
-.home-caption{color:#a99db8;font-size:12px;margin:9px 0 0}
-.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 5%,#8d3bc94a 0%,transparent 38%),linear-gradient(135deg,#2c1742,#1b1729 60%,#251333);border:1px solid #633b7e;border-radius:24px;padding:22px;box-shadow:0 12px 35px #9b35d51b;margin-bottom:27px}
-.tag{display:inline-flex;background:#a855f72b;color:#e5b7ff;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:15px}
-.hero h2{font-size:25px;line-height:1.2;margin:0 0 9px;max-width:280px}
-.hero p{color:#c3b4d2;font-size:13px;line-height:1.5;margin:0 0 19px;max-width:300px}
-.primary{background:linear-gradient(110deg,#a855f7,#8037c5);border:1px solid #c58aff;border-radius:14px;color:white;padding:13px 18px;font-weight:800;box-shadow:0 5px 20px #a855f744}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
-.section-head h2{margin:0}.section-head span{color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;color:white;outline:none;margin-bottom:17px}
+.search:focus{border-color:var(--purple)}
+.empty{text-align:center;padding:25px 15px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:18px;font-size:13px;line-height:1.6}
+svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
+
+/* ============ ГЛАВНАЯ ============ */
+.home-hero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px;box-shadow:0 20px 50px #00000070}
+.home-hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 25% 15%,#5d2b9a 0%,transparent 55%),radial-gradient(circle at 85% 85%,#7a1f5c 0%,transparent 50%),linear-gradient(160deg,#1a0f2e 0%,#0d0a1a 100%);z-index:0}
+.home-hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85) 100%)}
+.home-hero-glow{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#a855f788 0%,transparent 70%);top:-60px;right:-40px;filter:blur(30px);z-index:1;animation:heroGlow 6s ease-in-out infinite}
+@keyframes heroGlow{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+.home-hero-content{position:relative;z-index:2}
+.home-hero-kicker{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(110deg,#ffc83d,#ffb020);color:#1a1327;padding:5px 11px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:14px}
+.home-hero-title{font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-1.2px;margin:0 0 10px;max-width:280px}
+.home-hero-title span{background:linear-gradient(110deg,#a855f7,#d946ef,#ffc83d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-hero-sub{color:#c9c2d6;font-size:13px;line-height:1.5;margin:0 0 20px;max-width:300px}
+.home-hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(110deg,#a855f7,#d946ef);border:1px solid #e5b7ff;border-radius:16px;color:#fff;padding:14px 22px;font-weight:900;font-size:14px;box-shadow:0 10px 28px #a855f755;text-decoration:none}
+.hero-btn-primary:active{transform:scale(.96)}
+.hero-btn-secondary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;color:#fff;padding:14px 22px;font-weight:700;font-size:14px;backdrop-filter:blur(10px);text-decoration:none}
+.hero-btn-secondary:active{transform:scale(.96)}
+
+/* Плитки */
+.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.tile{position:relative;border-radius:20px;padding:18px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid #30253d;background:var(--panel);transition:all .22s ease;cursor:pointer}
+.tile:active{transform:scale(.97)}
+.tile-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.06);color:#e5b7ff}
+.tile-icon svg{width:20px;height:20px}
+.tile-title{font-size:15px;font-weight:850;line-height:1.2}
+.tile-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.tile::after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;filter:blur(30px);opacity:.55;bottom:-30px;right:-20px;pointer-events:none}
+.tile.irl::after{background:#ef4444}
+.tile.priv::after{background:#a855f7}
+.tile.profile::after{background:#d946ef}
+.tile.new::after{background:#ffc83d}
+.tile-arrow{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#d9a5ff}
+.tile-arrow svg{width:13px;height:13px}
+
+/* Лента */
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}
+.section-head h2{font-size:18px;margin:0;font-weight:850;display:inline-flex;align-items:center;gap:7px}
+.section-head h2 svg{width:18px;height:18px;color:#d9a5ff}
+.section-head .see-all{color:#d9a5ff;font-size:12px;font-weight:700;background:none;border:0;padding:4px 0}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scroll-snap-type:x mandatory}
+.hscroll::-webkit-scrollbar{display:none}
+.hcard{flex:0 0 240px;scroll-snap-align:start;background:var(--panel);border:1px solid #30253d;border-radius:20px;padding:10px;overflow:hidden;box-shadow:0 8px 25px #00000025;transition:transform .2s ease}
+.hcard:active{transform:scale(.97)}
+.hcover{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,#493078 0%,transparent 42%),linear-gradient(135deg,#10182a,#241034);margin-bottom:10px}
+.hcover img{width:100%;height:100%;display:block;object-fit:cover}
+.hcover-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 0 25px #b64cff}
+.hcover-play svg{width:44px;height:44px;filter:drop-shadow(0 0 15px #b64cff)}
+.htitle{font-size:14px;font-weight:800;line-height:1.3;margin:0 4px 6px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hdate{font-size:11px;color:var(--muted);margin:0 4px 8px;display:flex;align-items:center;gap:5px}
+.hdate svg{width:12px;height:12px}
+.hplay{width:100%;background:linear-gradient(110deg,#a855f7,#7935bd);border:1px solid #c58aff;border-radius:11px;color:#fff;padding:9px 12px;font-weight:800;font-size:12px;margin-top:4px}
+
+/* Карточки */
 .stream{background:var(--panel);border:1px solid #30253d;border-radius:23px;padding:12px;margin-bottom:16px;overflow:hidden;box-shadow:0 8px 25px #00000025}
 .cover-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,#493078 0%,transparent 42%),radial-gradient(ellipse at 80% 30%,#69228e 0%,transparent 45%),linear-gradient(135deg,#10182a,#241034)}
 .cover-wrap img{width:100%;height:100%;display:block;object-fit:cover}
 .cover-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#e8d8ff;text-align:center}
 .cover-placeholder .play-symbol{font-size:45px;text-shadow:0 0 25px #b64cff}
 .cover-placeholder strong{font-size:16px;letter-spacing:2px;text-shadow:0 0 15px #a855f7}
-.duration{position:absolute;right:11px;bottom:11px;background:#080b12e8;color:white;padding:5px 9px;border-radius:8px;font-size:13px;font-weight:800}
 .stream-title{font-size:20px;line-height:1.3;font-weight:850;margin:16px 4px 8px;overflow-wrap:anywhere}
 .stream-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 4px 12px}
 .stream-tag{background:#a855f71f;color:#c58aff;font-size:11px;padding:4px 9px;border-radius:8px;border:1px solid #a855f733}
-.stream-meta{color:var(--muted);font-size:12px;margin:0 4px 14px;display:flex;gap:12px;flex-wrap:wrap}
+.stream-meta{color:var(--muted);font-size:12px;margin:0 4px 14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stream-meta svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
 .stream-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
-.watch-button{background:linear-gradient(110deg,#a855f7,#7935bd);border:1px solid #c58aff;border-radius:14px;color:white;padding:12px 16px;font-weight:800;font-size:14px;box-shadow:0 4px 15px #8e3bd535}
-.lock-badge{display:inline-block;background:#ffc83d;color:#1a1327;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
-.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;color:white;outline:none;margin-bottom:17px}
-.search:focus{border-color:var(--purple)}
-.empty{text-align:center;padding:25px 15px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:18px;font-size:13px;line-height:1.6}
+.watch-button{background:linear-gradient(110deg,#a855f7,#7935bd);border:1px solid #c58aff;border-radius:14px;color:white;padding:12px 18px;font-weight:800;font-size:14px;box-shadow:0 4px 15px #8e3bd535;display:inline-flex;align-items:center;gap:7px}
+.watch-button svg{width:14px;height:14px}
+.watch-button:active{transform:scale(.96)}
+.lock-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(110deg,#ffc83d,#ffb020);color:#1a1327;font-size:10px;font-weight:900;padding:4px 9px;border-radius:8px;margin-left:8px;vertical-align:middle;letter-spacing:.3px}
+.lock-badge svg{width:11px;height:11px}
+
+/* Профиль */
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}
 .stat strong{display:block;font-size:25px;color:#d88aff}
@@ -58,49 +105,60 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 .profile-card h2{margin-bottom:5px}.profile-card p{color:var(--muted);font-size:12px}
 .progress{height:8px;background:#30223f;border-radius:20px;overflow:hidden;margin:13px 0 7px}
 .progress div{height:100%;width:0%;background:linear-gradient(90deg,#9333ea,#e879f9);transition:width .4s ease}
-.rank-badge{display:inline-block;background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;margin-bottom:8px}
+.rank-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;margin-bottom:8px}
+.rank-badge svg{width:12px;height:12px}
+
+/* Навигация */
 .nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:100;max-width:626px;margin:0 auto;display:flex;align-items:center;justify-content:space-around;gap:5px;padding:8px 7px;background:rgba(24,19,32,.92);border:1px solid rgba(183,117,255,.25);border-radius:24px;box-shadow:0 8px 35px rgba(0,0,0,.45)}
 .nav button{flex:1;min-width:0;height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:17px;background:transparent;color:#93899f;font-size:10px;font-weight:650}
 .nav button .ico{width:21px;height:21px;display:block}
 .nav button .ico svg{width:100%;height:100%;display:block}
 .nav button.active{color:#e6c6ff;background:linear-gradient(145deg,rgba(168,85,247,.30),rgba(126,34,206,.16));border-color:rgba(192,132,252,.35)}
-.back{border:0;background:none;color:#d9a5ff;padding:8px 0 17px;font-size:13px}
+.back{border:0;background:none;color:#d9a5ff;padding:8px 0 17px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.back svg{width:14px;height:14px}
 
-/* === ЭКРАН ПРОСМОТРА === */
+/* Просмотр */
 .watch-player{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:14px}
 .watch-player iframe,.watch-player video{width:100%;height:100%;display:block;border:0}
 .watch-title{font-size:19px;line-height:1.3;font-weight:800;margin:0 0 8px;overflow-wrap:anywhere}
-.watch-channel{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.channel-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#d946ef);display:grid;place-items:center;font-weight:900;font-size:16px;flex-shrink:0}
-.channel-info{flex:1;min-width:0}
-.channel-name{font-size:14px;font-weight:700;line-height:1.2}
-.channel-subs{font-size:11px;color:var(--muted);margin-top:2px}
-.watch-stats{color:var(--muted);font-size:12px;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap}
-.watch-actions{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
+.watch-date{color:var(--muted);font-size:12px;margin-bottom:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.watch-date svg{width:13px;height:13px}
+.watch-actions{display:flex;gap:10px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
 .watch-actions::-webkit-scrollbar{display:none}
-.action-chip{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:22px;color:#e6e2f0;padding:9px 15px;font-size:13px;font-weight:600;white-space:nowrap;flex-shrink:0;transition:all .2s ease}
-.action-chip .sym{font-size:17px}
+.action-chip{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:22px;color:#e6e2f0;padding:10px 16px;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;transition:all .2s ease;position:relative;overflow:hidden}
+.action-chip svg{width:18px;height:18px;transition:transform .3s ease}
 .action-chip.selected{background:#a855f72b;border-color:#a855f7;color:#e5b7ff}
 .action-chip.dislike.selected{background:#ef44442b;border-color:#ef4444;color:#ff8a9a}
-.action-chip:active{transform:scale(.95)}
-.watch-description{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
-.watch-description p{margin:0;font-size:13px;line-height:1.55;color:#c9c2d6}
+.action-chip:active{transform:scale(.94)}
+.action-chip.burst::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#a855f788 0%,transparent 60%);animation:burstAnim .55s ease-out}
+@keyframes burstAnim{0%{transform:scale(0);opacity:1}100%{transform:scale(2.5);opacity:0}}
+.action-chip.liked svg{animation:likeBounce .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes likeBounce{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.5) rotate(-15deg)}60%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.action-chip.dislike.selected svg{animation:dislikeShake .5s ease}
+@keyframes dislikeShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-8deg)}50%{transform:translateX(4px) rotate(8deg)}75%{transform:translateX(-3px) rotate(-4deg)}}
+.floating-heart{position:absolute;font-size:20px;pointer-events:none;animation:floatUp .9s ease-out forwards;z-index:10}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-70px) scale(1.8)}}
 .open-comments-btn{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font-size:14px;font-weight:700;margin-bottom:10px}
-.open-comments-btn .arrow{color:#d9a5ff;font-size:18px}
+.open-comments-btn .left{display:inline-flex;align-items:center;gap:8px}
+.open-comments-btn svg{width:16px;height:16px}
+.open-comments-btn .arrow{color:#d9a5ff}
 .player-note{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0 14px}
 
-/* === ЭКРАН "ДОСТУП ЗАКРЫТ" === */
+/* Экран "Доступ закрыт" */
 .locked-screen{text-align:center;padding:60px 24px 40px;display:flex;flex-direction:column;align-items:center}
-.locked-icon{font-size:72px;margin-bottom:20px;animation:lockPulse 2s ease-in-out infinite}
-@keyframes lockPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 20px #a855f766)}50%{transform:scale(1.06);filter:drop-shadow(0 0 35px #a855f7cc)}}
-.locked-screen h1{font-size:26px;margin:0 0 12px;font-weight:900;letter-spacing:-0.5px}
+.locked-emblem{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#d946ef,#7a1f5c);display:grid;place-items:center;margin-bottom:24px;position:relative;box-shadow:0 0 60px #a855f766,0 0 0 1px #ffffff22 inset;animation:emblemFloat 3s ease-in-out infinite}
+@keyframes emblemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.locked-emblem::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,#a855f7,#d946ef,#ffc83d,#a855f7);opacity:.35;filter:blur(14px);z-index:-1;animation:emblemSpin 8s linear infinite}
+@keyframes emblemSpin{to{transform:rotate(360deg)}}
+.locked-emblem svg{width:54px;height:54px;color:#fff;filter:drop-shadow(0 4px 10px #00000066)}
+.locked-screen h1{font-size:26px;margin:0 0 12px;font-weight:900}
 .locked-screen p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 28px;max-width:340px}
-.buy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(110deg,#a855f7,#d946ef);border:1px solid #e5b7ff;border-radius:18px;color:#fff;padding:16px 28px;font-weight:900;font-size:16px;letter-spacing:0.3px;box-shadow:0 10px 30px #a855f755,0 0 0 1px #ffffff14 inset;transition:all .2s ease;text-decoration:none}
+.buy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(110deg,#a855f7,#d946ef);border:1px solid #e5b7ff;border-radius:18px;color:#fff;padding:16px 28px;font-weight:900;font-size:16px;box-shadow:0 10px 30px #a855f755;text-decoration:none}
+.buy-btn svg{width:18px;height:18px}
 .buy-btn:active{transform:scale(.96)}
-.buy-btn .emoji{font-size:20px}
 .locked-hint{margin-top:20px;font-size:12px;color:#7d7191}
 
-/* === BOTTOM SHEET КОММЕНТАРИЕВ === */
+/* Bottom sheet */
 .sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:200}
 .sheet-overlay.open{opacity:1;pointer-events:auto}
 .bottom-sheet{position:fixed;left:0;right:0;bottom:0;max-width:650px;margin:0 auto;background:var(--panel);border-radius:24px 24px 0 0;border-top:1px solid rgba(183,117,255,.35);box-shadow:0 -10px 40px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .32s cubic-bezier(.22,1,.36,1);z-index:201;display:flex;flex-direction:column;max-height:85vh}
@@ -108,8 +166,10 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 .sheet-handle{padding:10px 0 6px;display:flex;justify-content:center;flex-shrink:0;cursor:grab}
 .sheet-handle::after{content:"";width:42px;height:5px;border-radius:3px;background:#4a3a5f}
 .sheet-header{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 14px;flex-shrink:0;border-bottom:1px solid var(--line)}
-.sheet-header h3{margin:0;font-size:17px;font-weight:800}
-.sheet-close{background:transparent;border:0;color:#d9a5ff;font-size:24px;line-height:1;padding:4px 8px;border-radius:10px}
+.sheet-header h3{margin:0;font-size:17px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.sheet-header h3 svg{width:16px;height:16px;color:#d9a5ff}
+.sheet-close{background:transparent;border:0;color:#d9a5ff;font-size:22px;line-height:1;padding:4px 10px;border-radius:10px;display:grid;place-items:center}
+.sheet-close svg{width:18px;height:18px}
 .sheet-body{flex:1;overflow-y:auto;padding:16px 20px 20px;overscroll-behavior:contain}
 .comment{background:#211b30;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px;animation:commentIn .28s ease}
 @keyframes commentIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -120,12 +180,46 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 .comment-input-row{display:flex;gap:8px;padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel);flex-shrink:0;align-items:flex-end}
 .comment-input-row textarea{flex:1;min-height:44px;max-height:120px;resize:none;background:#211b30;border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:white;outline:none;font-size:14px;line-height:1.4}
 .comment-input-row textarea:focus{border-color:var(--purple)}
-.comment-send-btn{background:linear-gradient(110deg,#a855f7,#8037c5);border:1px solid #c58aff;border-radius:14px;color:white;padding:0 18px;height:44px;font-weight:800;font-size:14px;flex-shrink:0}
+.comment-send-btn{background:linear-gradient(110deg,#a855f7,#8037c5);border:1px solid #c58aff;border-radius:14px;color:white;padding:0 16px;height:44px;font-weight:800;font-size:14px;flex-shrink:0;display:grid;place-items:center}
+.comment-send-btn svg{width:18px;height:18px}
 .comment-send-btn:disabled{opacity:.5}
 .sheet-empty{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}
+
+/* Снег */
+.snow-container{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snowflake{position:absolute;top:-10px;color:#fff;user-select:none;pointer-events:none;opacity:.85;text-shadow:0 0 6px rgba(200,220,255,.7);animation:snowFall linear infinite}
+@keyframes snowFall{0%{transform:translateY(-10px) translateX(0) rotate(0deg);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translateY(105vh) translateX(var(--drift,20px)) rotate(360deg);opacity:0}}
 </style>
 </head>
 <body>
+<div class="snow-container" id="snowContainer"></div>
+
+<!-- SVG-иконки (определения) -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-play-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-like" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
+  <symbol id="i-like-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10v12H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2zm9.77-4.12L16 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 19.5 22H9V10l4.26-7.99a3.13 3.13 0 0 1 3.51 3.87z"/></symbol>
+  <symbol id="i-dislike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></symbol>
+  <symbol id="i-dislike-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M17 14V2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2zM7.23 18.12 8 14H2.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 4.5 2H15v12l-4.26 7.99a3.13 3.13 0 0 1-3.51-3.87z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-shield-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3zm-2 14-3-3 1.4-1.4L10 13.2l4.6-4.6L16 10l-6 6z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s-2 3-2 6c0-1 1-3 1-3s-1 4 2 6c0-2 1-3 1-3s2 3 2 6c0 4-3 7-6 7s-6-3-6-7c0-2 1-5 3-7 0 0 0 2 1 3 0-3 4-6 4-8z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2zM19 14l.8 2.7L22.5 17.5l-2.7.8L19 21l-.8-2.7L15.5 17.5l2.7-.8L19 14zM5 14l.8 2.7L8.5 17.5l-2.7.8L5 21l-.8-2.7L1.5 17.5l2.7-.8L5 14z"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9l4-6zm.5 2L4 8h4.5L6.5 5zm3 0L7 8h4L9.5 5zm5 0L12 8h4l-1.5-3zm3 0L17 8h4l-2.5-3zM4.7 10l4.8 7.6L7.5 10H4.7zm4.8 0L12 18.5 14.5 10h-5zm6.5 0-2 7.6L19.3 10H16z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-lock-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v4H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2V7a5 5 0 0 0-5-5zm-3 9V7a3 3 0 0 1 6 0v4H9z"/></symbol>
+</svg>
+
 <div class="app">
 <header class="top">
   <div class="logo">НЕУК<span>ЗАПИСИ</span></div>
@@ -134,28 +228,76 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 
 <main>
 <section class="screen active" id="home">
-  <div class="home-intro">
-    <div class="home-kicker">NEUKWEB · VIDEO ARCHIVE</div>
-    <h1 class="home-title">НЕУК<span>ЗАПИСИ</span></h1>
-    <p class="home-caption">Твоя коллекция стримов и лучших моментов.</p>
+  <div class="home-hero">
+    <div class="home-hero-bg"></div>
+    <div class="home-hero-glow"></div>
+    <div class="home-hero-content">
+      <div class="home-hero-kicker"><svg class="ico" width="12" height="12"><use href="#i-sparkles"/></svg> NEUKWEB</div>
+      <h1 class="home-hero-title">Твой <span>кинотеатр</span> со стримами</h1>
+      <p class="home-hero-sub">ИРЛ приколы со стримов. Полные записи — для подписчиков приватки.</p>
+      <div class="home-hero-actions">
+        <button class="hero-btn-primary" onclick="showScreen('youtube')">
+          <svg class="ico" width="16" height="16"><use href="#i-play-fill"/></svg> Смотреть
+        </button>
+        <button class="hero-btn-secondary" onclick="showScreen('full')">
+          <svg class="ico" width="16" height="16"><use href="#i-shield-fill"/></svg> Записи
+        </button>
+      </div>
+    </div>
   </div>
-  <div class="hero">
-    <div class="tag">✦ АРХИВ NEUKWEB</div>
-    <h2>Всё самое интересное — в одном месте.</h2>
-    <p>YouTube-нарезки — бесплатно. Полные записи — для подписчиков приватки.</p>
-    <button class="primary" onclick="showScreen('youtube')">▶ Смотреть YouTube</button>
+
+  <div class="tile-grid">
+    <div class="tile irl" onclick="showScreen('youtube')">
+      <div class="tile-icon"><svg class="ico" width="20" height="20"><use href="#i-video"/></svg></div>
+      <div>
+        <div class="tile-title">ИРЛ приколы</div>
+        <div class="tile-sub">Нарезки со стримов</div>
+      </div>
+      <div class="tile-arrow"><svg class="ico" width="13" height="13"><use href="#i-arrow-right"/></svg></div>
+    </div>
+    <div class="tile priv" onclick="showScreen('full')">
+      <div class="tile-icon"><svg class="ico" width="20" height="20"><use href="#i-shield"/></svg></div>
+      <div>
+        <div class="tile-title">Записи</div>
+        <div class="tile-sub">Полные стримы</div>
+      </div>
+      <div class="tile-arrow"><svg class="ico" width="13" height="13"><use href="#i-arrow-right"/></svg></div>
+    </div>
+    <div class="tile profile" onclick="showScreen('profile')">
+      <div class="tile-icon"><svg class="ico" width="20" height="20"><use href="#i-user"/></svg></div>
+      <div>
+        <div class="tile-title">Профиль</div>
+        <div class="tile-sub">Ранг и XP</div>
+      </div>
+      <div class="tile-arrow"><svg class="ico" width="13" height="13"><use href="#i-arrow-right"/></svg></div>
+    </div>
+    <div class="tile new" onclick="showScreen('youtube')">
+      <div class="tile-icon"><svg class="ico" width="20" height="20"><use href="#i-sparkles"/></svg></div>
+      <div>
+        <div class="tile-title">Новинки</div>
+        <div class="tile-sub">Свежие видео</div>
+      </div>
+      <div class="tile-arrow"><svg class="ico" width="13" height="13"><use href="#i-arrow-right"/></svg></div>
+    </div>
   </div>
+
   <div class="section-head">
-    <h2>YouTube NEUKWEB</h2>
-    <span>FREE</span>
+    <h2><svg class="ico"><use href="#i-fire"/></svg> Сейчас в тренде</h2>
+    <button class="see-all" onclick="showScreen('youtube')">Все →</button>
+  </div>
+  <div class="hscroll" id="homeTrending"></div>
+
+  <div class="section-head">
+    <h2><svg class="ico"><use href="#i-sparkles"/></svg> Последние</h2>
+    <button class="see-all" onclick="showScreen('youtube')">Все →</button>
   </div>
   <div id="homeLatest"></div>
 </section>
 
 <section class="screen" id="youtube">
-  <h1>📺 YouTube</h1>
-  <p class="subtitle">Бесплатные видео и нарезки со стримов.</p>
-  <input class="search" id="searchYT" placeholder="⌕  Поиск..." oninput="renderYouTube()">
+  <h1>ИРЛ приколы</h1>
+  <p class="subtitle">Нарезки и лучшие моменты со стримов.</p>
+  <input class="search" id="searchYT" placeholder="Поиск..." oninput="renderYouTube()">
   <div id="youtubeList"></div>
 </section>
 
@@ -167,9 +309,9 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
   <h1>Профиль</h1>
   <p class="subtitle">Твоя статистика в архиве.</p>
   <div class="profile-card">
-    <div class="avatar" id="profileAvatar">👾</div>
+    <div class="avatar" id="profileAvatar"><svg class="ico" width="30" height="30"><use href="#i-user"/></svg></div>
     <h2 id="profileName">Зритель NEUKWEB</h2>
-    <span class="rank-badge" id="rankBadge">Новичок</span>
+    <span class="rank-badge" id="rankBadge"><svg class="ico"><use href="#i-star"/></svg><span id="rankName">Новичок</span></span>
     <div class="progress"><div id="xpBar"></div></div>
     <small id="xpText">0 XP до следующего ранга</small>
   </div>
@@ -183,44 +325,25 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 </section>
 
 <section class="screen" id="watch">
-  <button class="back" onclick="showScreen(previousScreen || 'youtube')">← Назад</button>
+  <button class="back" onclick="showScreen(previousScreen || 'youtube')"><svg class="ico"><use href="#i-arrow-left"/></svg> Назад</button>
   <div class="watch-player" id="playerWrap"></div>
   <p class="player-note" id="playerNote"></p>
-
   <h1 class="watch-title" id="watchTitle">Просмотр</h1>
-
-  <div class="watch-channel">
-    <div class="channel-avatar">N</div>
-    <div class="channel-info">
-      <div class="channel-name">NEUKWEB</div>
-      <div class="channel-subs">Официальный канал</div>
-    </div>
-  </div>
-
-  <div class="watch-stats" id="watchStats"></div>
-
+  <div class="watch-date" id="watchDate"></div>
   <div class="watch-actions">
-    <button class="action-chip" id="likeBtn" onclick="toggleVote('like')">
-      <span class="sym">👍</span><span id="likeCount">0</span>
+    <button class="action-chip" id="likeBtn" onclick="toggleVote('like', event)">
+      <svg class="ico"><use href="#i-like"/></svg><span id="likeCount">0</span>
     </button>
-    <button class="action-chip dislike" id="dislikeBtn" onclick="toggleVote('dislike')">
-      <span class="sym">👎</span><span id="dislikeCount">0</span>
+    <button class="action-chip dislike" id="dislikeBtn" onclick="toggleVote('dislike', event)">
+      <svg class="ico"><use href="#i-dislike"/></svg><span id="dislikeCount">0</span>
     </button>
     <button class="action-chip" onclick="openComments()">
-      <span class="sym">💬</span><span id="commentCount">0</span>
-    </button>
-    <button class="action-chip" onclick="shareVideo()">
-      <span class="sym">📤</span>Поделиться
+      <svg class="ico"><use href="#i-comment"/></svg><span id="commentCount">0</span>
     </button>
   </div>
-
-  <div class="watch-description">
-    <p>Запись стрима NEUKWEB. Смотри, ставь лайк, комментируй.</p>
-  </div>
-
   <button class="open-comments-btn" onclick="openComments()">
-    <span>💬 Комментарии (<span id="commentCountBtn">0</span>)</span>
-    <span class="arrow">→</span>
+    <span class="left"><svg class="ico"><use href="#i-comment"/></svg> Комментарии (<span id="commentCountBtn">0</span>)</span>
+    <span class="arrow"><svg class="ico" width="18" height="18"><use href="#i-arrow-right"/></svg></span>
   </button>
 </section>
 </main>
@@ -228,20 +351,16 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 
 <nav class="nav">
   <button class="active" data-screen="home" onclick="showScreen('home')">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></span>
-    Главная
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></span>Главная
   </button>
   <button data-screen="youtube" onclick="showScreen('youtube')">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>
-    YouTube
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>ИРЛ
   </button>
   <button data-screen="full" onclick="showScreen('full')">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-    Записи
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>Записи
   </button>
   <button data-screen="profile" onclick="showScreen('profile')">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-    Профиль
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Профиль
   </button>
 </nav>
 
@@ -249,87 +368,45 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 <div class="bottom-sheet" id="commentsSheet">
   <div class="sheet-handle" id="sheetHandle"></div>
   <div class="sheet-header">
-    <h3>Комментарии <span id="sheetCommentCount" style="color:#d9a5ff;font-weight:800"></span></h3>
-    <button class="sheet-close" onclick="closeComments()">✕</button>
+    <h3><svg class="ico"><use href="#i-comment"/></svg> Комментарии <span id="sheetCommentCount" style="color:#d9a5ff;font-weight:800"></span></h3>
+    <button class="sheet-close" onclick="closeComments()"><svg class="ico"><use href="#i-close"/></svg></button>
   </div>
-  <div class="sheet-body" id="commentsList">
-    <div class="sheet-empty">Загружаем...</div>
-  </div>
+  <div class="sheet-body" id="commentsList"><div class="sheet-empty">Загружаем...</div></div>
   <form class="comment-input-row" id="commentForm">
     <textarea id="commentInput" maxlength="1000" placeholder="Написать комментарий..." required></textarea>
-    <button class="comment-send-btn" id="commentSend" type="submit">➤</button>
+    <button class="comment-send-btn" id="commentSend" type="submit"><svg class="ico"><use href="#i-send"/></svg></button>
   </form>
 </div>
 
 <script>
-/* ============================================================
-   НАСТРОЙКА ДОСТУПА
-   ============================================================ */
 const ALLOWED_IDS = [
   8578099058,
 ];
-
-/* ↓↓↓ ВСТАВЬ СВОЮ ССЫЛКУ НА ПОКУПКУ ПРИВАТКИ ↓↓↓ */
 const BUY_PRIVATE_URL = "https://t.me/tribute/app?startapp=sTrV";
-
 const COMMENTS_URL = "https://rhtuaabexrddhmzcvpij.supabase.co/functions/v1/comments";
 
 const youtubeVideos = [
-  {
-    id: "yt-1",
-    title: "NEUKWEB — лучшее за месяц",
-    date: "2026-12-21T18:00:00Z",
-    duration: "12:34",
-    youtubeId: "7BDAjyx44sg?si=a_LLx-qVWo7E92yB",
-    likes: 0, dislikes: 0, views: 0,
-    tags: ["NEUK", "нарезка"]
-  }
+  { id:"yt-1", title:"Ирл Приколы Бывшая 200", date:"2026-12-21T18:00:00Z", youtubeId:"7BDAjyx44sg?si=ZNO5JLv0lS8egKRd", likes:0, dislikes:0, views:0, tags:["NEUK","ирл"] },
+  { id:"yt-2", title:"Ирл Приколы с 4 девчонками", date:"2026-12-16T18:00:00Z", youtubeId:"Ia7Z23C4kNw?si=DMf0FfbzdVyj9Wy4", likes:0, dislikes:0, views:0, tags:["смешное"] },
+  { id:"yt-3", title:"Ирл Пртколы Тарелочник", date:"2026-12-14T18:00:00Z", youtubeId:"g6mBhGJ8D8o?si=5loFbhhduShKQ8IC", likes:0, dislikes:0, views:0, tags:["CS2"] }
 ];
-
 const fullVideos = [
-  {
-    id: "full-1",
-    title: "Полная запись стрима неука",
-    date: "2026-12-21T18:00:00Z",
-    duration: "5:02:04",
-    url: "https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/c7c5e8ac-5714-41d1-9928-e7aa05dad417/0.m3u8",
-    likes: 0, dislikes: 0, views: 0,
-    tags: ["NEUK", "полная"]
-  }
+  { id:"full-1", title:"Полная запись стрима неука", date:"2026-12-21T18:00:00Z", url:"https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/c7c5e8ac-5714-41d1-9928-e7aa05dad417/0.m3u8", likes:0, dislikes:0, views:0, tags:["NEUK","полная"] }
 ];
-
 const RANKS = [
-  { name: "Новичок",      xp: 0 },
-  { name: "Зритель",      xp: 100 },
-  { name: "Фанат",        xp: 300 },
-  { name: "Легенда",      xp: 700 },
-  { name: "NEUK-мастер",  xp: 1500 }
+  { name:"пачан", xp:0 }, { name:"Зритель", xp:100 }, { name:"Фанат", xp:300 },
+  { name:"Легенда", xp:700 }, { name:"NEUK-мастер", xp:1500 }
 ];
 
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) { try{tg.ready();}catch(e){} try{tg.expand();}catch(e){} }
 
-function getMyId() {
-  return tg && tg.initDataUnsafe && tg.initDataUnsafe.user
-    ? tg.initDataUnsafe.user.id : null;
-}
-function hasFullAccess() {
-  const id = getMyId();
-  if (!id) return false;
-  return ALLOWED_IDS.indexOf(id) >= 0;
-}
+function getMyId() { return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null; }
+function hasFullAccess() { const id = getMyId(); if (!id) return false; return ALLOWED_IDS.indexOf(id) >= 0; }
 
-let votes = {};
-let xp = 0;
-let watchedVideos = [];
-let likedVideos = [];
-let commentCount = 0;
-let commentCounts = {};
-let hls = null;
-let currentVideoId = null;
-let currentVideoObj = null;
-let previousScreen = "youtube";
-let sheetOpen = false;
+let votes = {}, xp = 0, watchedVideos = [], likedVideos = [], commentCount = 0;
+let commentCounts = {}, hls = null, currentVideoId = null, currentVideoObj = null;
+let previousScreen = "youtube", sheetOpen = false;
 
 try { votes = JSON.parse(localStorage.getItem("neukVotes") || "{}"); } catch(e) {}
 try { xp = Number(localStorage.getItem("neukXP") || "0") || 0; } catch(e) {}
@@ -346,57 +423,36 @@ function saveData() {
     localStorage.setItem("neukComments", String(commentCount));
   } catch(e) {}
 }
-function addXP(amount) { xp += amount; saveData(); renderProfile(); }
-
-function escapeHTML(v) {
-  return String(v).replace(/[&<>"']/g, function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
-}
-function formatDate(iso) {
-  var d = new Date(iso);
-  if (isNaN(d.getTime())) return iso;
-  return d.toLocaleString("ru-RU", {
-    day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"
-  });
-}
+function addXP(a) { xp += a; saveData(); renderProfile(); }
+function escapeHTML(v) { return String(v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function formatDate(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return iso; return d.toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", year:"numeric" }); }
 function getAuthHeaders(extra) {
-  extra = extra || {};
-  var initData = tg && tg.initData ? tg.initData : "";
+  extra = extra || {}; var initData = tg && tg.initData ? tg.initData : "";
   if (!initData) throw new Error("no_auth");
-  var h = {};
-  for (var k in extra) h[k] = extra[k];
-  h["x-telegram-init-data"] = initData;
-  return h;
+  var h = {}; for (var k in extra) h[k] = extra[k]; h["x-telegram-init-data"] = initData; return h;
 }
 
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active");});
-  var target = document.getElementById(id);
-  if (target) target.classList.add("active");
+  var target = document.getElementById(id); if (target) target.classList.add("active");
   updateNavActive(id);
   if (id !== "watch") stopPlayer();
+  if (id === "home") renderHome();
   if (id === "youtube") renderYouTube();
   if (id === "full") renderFull();
   if (id === "profile") renderProfile();
-  if (tg && tg.BackButton) {
-    if (id === "home") tg.BackButton.hide();
-    else tg.BackButton.show();
-  }
+  if (tg && tg.BackButton) { if (id === "home") tg.BackButton.hide(); else tg.BackButton.show(); }
   window.scrollTo(0, 0);
 }
 function updateNavActive(id) {
-  document.querySelectorAll(".nav button").forEach(function(b){
-    b.classList.toggle("active", b.dataset.screen === id);
-  });
+  document.querySelectorAll(".nav button").forEach(function(b){ b.classList.toggle("active", b.dataset.screen === id); });
 }
 if (tg && tg.BackButton) {
   tg.BackButton.onClick(function() {
     if (sheetOpen) { closeComments(); return; }
     var active = document.querySelector(".screen.active");
     var id = active ? active.id : "home";
-    if (id === "watch") showScreen(previousScreen || "home");
-    else showScreen("home");
+    if (id === "watch") showScreen(previousScreen || "home"); else showScreen("home");
   });
 }
 
@@ -404,295 +460,215 @@ function getVote(id) { return votes[String(id)] || ""; }
 function getLikeCount(v) { return Number(v.likes||0) + (getVote(v.id)==="like"?1:0); }
 function getDislikeCount(v) { return Number(v.dislikes||0) + (getVote(v.id)==="dislike"?1:0); }
 function findVideo(id) {
-  for (var i = 0; i < youtubeVideos.length; i++) if (youtubeVideos[i].id === id) return youtubeVideos[i];
-  for (var j = 0; j < fullVideos.length; j++) if (fullVideos[j].id === id) return fullVideos[j];
+  for (var i=0;i<youtubeVideos.length;i++) if (youtubeVideos[i].id===id) return youtubeVideos[i];
+  for (var j=0;j<fullVideos.length;j++) if (fullVideos[j].id===id) return fullVideos[j];
   return null;
 }
 
-/* ============ КАРТОЧКИ ============ */
+function hcard(v) {
+  var img = v.thumbnail ? '<img src="'+escapeHTML(v.thumbnail)+'" alt="">' : '';
+  return '<div class="hcard" onclick="playVideo(\''+v.id+'\')">'+
+    '<div class="hcover">'+img+'<div class="hcover-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>'+
+    '<div class="htitle">'+escapeHTML(v.title)+'</div>'+
+    '<div class="hdate"><svg class="ico"><use href="#i-calendar"/></svg>'+escapeHTML(formatDate(v.date))+'</div>'+
+    '<button class="hplay">Смотреть</button>'+
+  '</div>';
+}
+
 function card(v, isFull) {
-  var image = v.thumbnail
-    ? '<img src="'+escapeHTML(v.thumbnail)+'" alt="Превью" onerror="this.style.display=\'none\';this.parentElement.querySelector(\'.cover-placeholder\').style.display=\'flex\';">'
-    : "";
+  var image = v.thumbnail ? '<img src="'+escapeHTML(v.thumbnail)+'" alt="Превью">' : "";
   var placeholderStyle = v.thumbnail ? "display:none" : "display:flex";
   var tags = "";
   if (v.tags && v.tags.length) {
     tags = '<div class="stream-tags">';
-    for (var i = 0; i < v.tags.length; i++) tags += '<span class="stream-tag">#'+escapeHTML(v.tags[i])+'</span>';
+    for (var i=0;i<v.tags.length;i++) tags += '<span class="stream-tag">#'+escapeHTML(v.tags[i])+'</span>';
     tags += '</div>';
   }
-  var lockBadge = isFull ? '<span class="lock-badge">🔒 ПОЛНАЯ</span>' : '';
+  var lockBadge = isFull ? '<span class="lock-badge"><svg class="ico"><use href="#i-shield-fill"/></svg>ПРИВАТ</span>' : '';
   return '<article class="stream">'+
-    '<div class="cover-wrap">'+
-      image +
-      '<div class="cover-placeholder" style="'+placeholderStyle+'">'+
-        '<div class="play-symbol">▶</div><strong>NEUK ARCHIVE</strong>'+
-      '</div>'+
-      '<span class="duration">'+escapeHTML(v.duration||"—:—")+'</span>'+
+    '<div class="cover-wrap">'+image+
+      '<div class="cover-placeholder" style="'+placeholderStyle+'"><div class="play-symbol">▶</div><strong>NEUK ARCHIVE</strong></div>'+
     '</div>'+
     '<div class="stream-title">'+escapeHTML(v.title)+lockBadge+'</div>'+
-    tags +
-    '<div class="stream-meta">'+
-      '<span>📅 '+escapeHTML(formatDate(v.date))+'</span>'+
-      '<span>👁 '+(v.views||0)+'</span>'+
-      '<span>👍 '+getLikeCount(v)+'</span>'+
-    '</div>'+
-    '<div class="stream-bottom">'+
-      '<button class="watch-button" onclick="playVideo(\''+v.id+'\')">▶ Смотреть</button>'+
-    '</div>'+
+    tags+
+    '<div class="stream-meta"><span><svg class="ico"><use href="#i-calendar"/></svg>'+escapeHTML(formatDate(v.date))+'</span></div>'+
+    '<div class="stream-bottom"><button class="watch-button" onclick="playVideo(\''+v.id+'\')"><svg class="ico"><use href="#i-play-fill"/></svg> Смотреть</button></div>'+
   '</article>';
 }
 
 function renderHome() {
-  var el = document.getElementById("homeLatest");
-  if (!el) return;
-  el.innerHTML = youtubeVideos.length
-    ? youtubeVideos.slice(0,2).map(function(v){return card(v,false);}).join("")
-    : '<div class="empty">Видео пока нет.</div>';
+  var trendEl = document.getElementById("homeTrending");
+  if (trendEl) {
+    trendEl.innerHTML = youtubeVideos.length
+      ? youtubeVideos.map(hcard).join("")
+      : '<div class="empty">Видео пока нет.</div>';
+  }
+  var latestEl = document.getElementById("homeLatest");
+  if (latestEl) {
+    latestEl.innerHTML = youtubeVideos.length
+      ? youtubeVideos.slice(0,2).map(function(v){return card(v,false);}).join("")
+      : '<div class="empty">Видео пока нет.</div>';
+  }
 }
+
 function renderYouTube() {
-  var el = document.getElementById("youtubeList");
-  if (!el) return;
-  var s = document.getElementById("searchYT");
-  var q = s ? s.value.toLowerCase() : "";
-  var list = youtubeVideos.filter(function(v){
-    return (v.title + " " + (v.tags||[]).join(" ")).toLowerCase().indexOf(q) >= 0;
-  });
+  var el = document.getElementById("youtubeList"); if (!el) return;
+  var s = document.getElementById("searchYT"); var q = s ? s.value.toLowerCase() : "";
+  var list = youtubeVideos.filter(function(v){ return (v.title + " " + (v.tags||[]).join(" ")).toLowerCase().indexOf(q) >= 0; });
   el.innerHTML = list.length ? list.map(function(v){return card(v,false);}).join("") : '<div class="empty">Ничего не найдено.</div>';
 }
 
-/* ============ ВКЛАДКА "ЗАПИСИ" — ДОСТУП ИЛИ ЗАКРЫТО ============ */
 function renderFull() {
-  var el = document.getElementById("fullContent");
-  if (!el) return;
-
+  var el = document.getElementById("fullContent"); if (!el) return;
   if (!hasFullAccess()) {
-    el.innerHTML =
-      '<div class="locked-screen">' +
-        '<div class="locked-icon">🔒</div>' +
-        '<h1>Доступ закрыт</h1>' +
-        '<p>Полные записи доступны только подписчикам приватки.</p>' +
-        '<a class="buy-btn" href="' + escapeHTML(BUY_PRIVATE_URL) + '" target="_blank" rel="noopener">' +
-          '<span class="emoji">💎</span> Купить приватку' +
-        '</a>' +
-        '<div class="locked-hint">После покупки напиши в личку — откроем доступ</div>' +
-      '</div>';
+    el.innerHTML = '<div class="locked-screen">'+
+      '<div class="locked-emblem"><svg class="ico"><use href="#i-shield-fill"/></svg></div>'+
+      '<h1>Доступ закрыт</h1><p>Полные записи доступны только подписчикам приватки.</p>'+
+      '<a class="buy-btn" href="'+escapeHTML(BUY_PRIVATE_URL)+'" target="_blank" rel="noopener"><svg class="ico"><use href="#i-gem"/></svg> Купить приватку</a>'+
+      '<div class="locked-hint">После покупки напиши в личку — откроем доступ</div></div>';
     return;
   }
-
-  var header =
-    '<h1>🔒 Полные записи</h1>' +
-    '<p class="subtitle">Полные версии стримов — доступ открыт.</p>' +
-    '<input class="search" id="searchFull" placeholder="⌕  Поиск..." oninput="renderFullList()">' +
+  el.innerHTML = '<h1>Приватные записи</h1><p class="subtitle">Полные версии стримов — доступ открыт.</p>'+
+    '<input class="search" id="searchFull" placeholder="Поиск..." oninput="renderFullList()">'+
     '<div id="fullList"></div>';
-  el.innerHTML = header;
   renderFullList();
 }
-
 function renderFullList() {
-  var el = document.getElementById("fullList");
-  if (!el) return;
-  var s = document.getElementById("searchFull");
-  var q = s ? s.value.toLowerCase() : "";
-  var list = fullVideos.filter(function(v){
-    return (v.title + " " + (v.tags||[]).join(" ")).toLowerCase().indexOf(q) >= 0;
-  });
+  var el = document.getElementById("fullList"); if (!el) return;
+  var s = document.getElementById("searchFull"); var q = s ? s.value.toLowerCase() : "";
+  var list = fullVideos.filter(function(v){ return (v.title + " " + (v.tags||[]).join(" ")).toLowerCase().indexOf(q) >= 0; });
   el.innerHTML = list.length ? list.map(function(v){return card(v,true);}).join("") : '<div class="empty">Пока нет полных записей.</div>';
 }
 
-/* ============ ПРОФИЛЬ ============ */
-function getRank(xpValue) {
-  var rank = RANKS[0], next = null;
-  for (var i = 0; i < RANKS.length; i++) {
-    if (xpValue >= RANKS[i].xp) rank = RANKS[i];
-    if (xpValue < RANKS[i].xp) { next = RANKS[i]; break; }
-  }
-  return { current: rank, next: next };
+function getRank(x) {
+  var r = RANKS[0], next = null;
+  for (var i=0;i<RANKS.length;i++) { if (x >= RANKS[i].xp) r = RANKS[i]; if (x < RANKS[i].xp) { next = RANKS[i]; break; } }
+  return { current: r, next: next };
 }
 function renderProfile() {
-  var r = getRank(xp);
-  var progressPct = 100, remaining = 0;
-  if (r.next) {
-    progressPct = ((xp - r.current.xp) / (r.next.xp - r.current.xp)) * 100;
-    remaining = r.next.xp - xp;
-  }
+  var r = getRank(xp), pct = 100, rem = 0;
+  if (r.next) { pct = ((xp - r.current.xp) / (r.next.xp - r.current.xp)) * 100; rem = r.next.xp - xp; }
   var map = {
-    watchedCount: watchedVideos.length,
-    xpCount: xp,
-    likesCount: likedVideos.length,
-    commentsCount: commentCount,
-    rankBadge: r.current.name,
-    xpText: r.next ? (remaining + " XP до ранга «" + r.next.name + "»") : "Максимальный ранг!"
+    watchedCount: watchedVideos.length, xpCount: xp, likesCount: likedVideos.length,
+    commentsCount: commentCount, rankName: r.current.name,
+    xpText: r.next ? (rem + " XP до ранга «" + r.next.name + "»") : "Максимальный ранг!"
   };
   for (var id in map) { var el = document.getElementById(id); if (el) el.textContent = map[id]; }
-  var bar = document.getElementById("xpBar"); if (bar) bar.style.width = progressPct + "%";
-
+  var bar = document.getElementById("xpBar"); if (bar) bar.style.width = pct + "%";
   var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-  var nameEl = document.getElementById("profileName");
-  var avatarEl = document.getElementById("profileAvatar");
+  var nameEl = document.getElementById("profileName"), avEl = document.getElementById("profileAvatar");
   if (user) {
-    var fullName = [user.first_name, user.last_name].filter(Boolean).join(" ");
-    if (nameEl) nameEl.textContent = fullName || "Зритель NEUKWEB";
-    if (avatarEl) {
-      if (user.photo_url) avatarEl.innerHTML = '<img src="'+escapeHTML(user.photo_url)+'" alt="Аватар">';
-      else avatarEl.textContent = (user.first_name||"З").trim().charAt(0).toUpperCase();
+    var fn = [user.first_name, user.last_name].filter(Boolean).join(" ");
+    if (nameEl) nameEl.textContent = fn || "Зритель NEUKWEB";
+    if (avEl) {
+      if (user.photo_url) avEl.innerHTML = '<img src="'+escapeHTML(user.photo_url)+'" alt="">';
+      else avEl.innerHTML = '<svg class="ico" width="30" height="30"><use href="#i-user"/></svg>';
     }
   }
 }
 
-/* ============ ПРОСМОТР ============ */
 function playVideo(id) {
-  var v = findVideo(id);
-  if (!v) return;
+  var v = findVideo(id); if (!v) return;
   var isFull = fullVideos.indexOf(v) >= 0;
   if (isFull && !hasFullAccess()) { showScreen("full"); return; }
-
   var active = document.querySelector(".screen.active");
   if (active && active.id !== "watch") previousScreen = active.id;
-
-  stopPlayer();
-  currentVideoId = String(v.id);
-  currentVideoObj = v;
-
-  var titleEl = document.getElementById("watchTitle");
-  if (titleEl) titleEl.textContent = v.title;
-
-  var statsEl = document.getElementById("watchStats");
-  if (statsEl) {
-    var lock = isFull ? '<span class="lock-badge">🔒 ПОЛНАЯ</span>' : '';
-    statsEl.innerHTML =
-      '<span>👁 ' + (v.views || 0) + ' просмотров</span>' +
-      '<span>⏱ ' + escapeHTML(v.duration || "—") + '</span>' +
-      '<span>📅 ' + escapeHTML(formatDate(v.date)) + '</span>' + lock;
+  stopPlayer(); currentVideoId = String(v.id); currentVideoObj = v;
+  document.getElementById("watchTitle").textContent = v.title;
+  var dateEl = document.getElementById("watchDate");
+  if (dateEl) {
+    var lock = isFull ? '<span class="lock-badge"><svg class="ico"><use href="#i-shield-fill"/></svg>ПРИВАТ</span>' : '';
+    dateEl.innerHTML = '<span><svg class="ico"><use href="#i-calendar"/></svg> '+escapeHTML(formatDate(v.date))+'</span>'+lock;
   }
-
   showScreen("watch");
-
-  var wrap = document.getElementById("playerWrap");
-  var noteEl = document.getElementById("playerNote");
+  var wrap = document.getElementById("playerWrap"), noteEl = document.getElementById("playerNote");
   if (!wrap) return;
-
   if (isFull) {
     wrap.innerHTML = '<video id="video" controls playsinline webkit-playsinline></video>';
     var video = document.getElementById("video");
-    if (!v.url) {
-      if (noteEl) noteEl.textContent = "Ссылка на видео не добавлена.";
-    } else if (window.Hls && window.Hls.isSupported()) {
-      hls = new window.Hls();
-      hls.loadSource(v.url);
-      hls.attachMedia(video);
+    if (!v.url) { if (noteEl) noteEl.textContent = "Ссылка не добавлена."; }
+    else if (window.Hls && window.Hls.isSupported()) {
+      hls = new window.Hls(); hls.loadSource(v.url); hls.attachMedia(video);
       hls.on(window.Hls.Events.MANIFEST_PARSED, function(){ video.play().catch(function(){}); });
-      hls.on(window.Hls.Events.ERROR, function(evt, data){
-        if (data && data.fatal && noteEl) noteEl.textContent = "Не удалось загрузить видео.";
-      });
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = v.url;
-      video.play().catch(function(){});
-    } else if (noteEl) {
-      noteEl.textContent = "Браузер не поддерживает этот формат.";
-    }
+      hls.on(window.Hls.Events.ERROR, function(e,d){ if (d && d.fatal && noteEl) noteEl.textContent = "Не удалось загрузить видео."; });
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) { video.src = v.url; video.play().catch(function(){}); }
+    else if (noteEl) noteEl.textContent = "Формат не поддерживается.";
   } else {
     wrap.innerHTML = '<iframe src="https://www.youtube.com/embed/'+escapeHTML(v.youtubeId)+'?rel=0&playsinline=1" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
   }
-
   if (watchedVideos.indexOf(id) < 0) { watchedVideos.push(id); addXP(5); }
-  updateReactions();
-  loadCommentCountForCurrent();
+  updateReactions(); loadCommentCountForCurrent();
 }
 
 function updateReactions() {
   if (!currentVideoObj) return;
   var vote = getVote(currentVideoObj.id);
-  var likeBtn = document.getElementById("likeBtn");
-  var dislikeBtn = document.getElementById("dislikeBtn");
-  var lc = document.getElementById("likeCount");
-  var dc = document.getElementById("dislikeCount");
-  var cc = document.getElementById("commentCount");
-  var ccb = document.getElementById("commentCountBtn");
+  var lc = document.getElementById("likeCount"), dc = document.getElementById("dislikeCount");
+  var cc = document.getElementById("commentCount"), ccb = document.getElementById("commentCountBtn");
+  var lb = document.getElementById("likeBtn"), db = document.getElementById("dislikeBtn");
   if (lc) lc.textContent = getLikeCount(currentVideoObj);
   if (dc) dc.textContent = getDislikeCount(currentVideoObj);
   var cnt = commentCounts[String(currentVideoObj.id)] || 0;
-  if (cc) cc.textContent = cnt;
-  if (ccb) ccb.textContent = cnt;
-  if (likeBtn) likeBtn.classList.toggle("selected", vote === "like");
-  if (dislikeBtn) dislikeBtn.classList.toggle("selected", vote === "dislike");
+  if (cc) cc.textContent = cnt; if (ccb) ccb.textContent = cnt;
+  if (lb) {
+    lb.classList.toggle("selected", vote === "like");
+    lb.querySelector("use").setAttribute("href", vote === "like" ? "#i-like-fill" : "#i-like");
+  }
+  if (db) {
+    db.classList.toggle("selected", vote === "dislike");
+    db.querySelector("use").setAttribute("href", vote === "dislike" ? "#i-dislike-fill" : "#i-dislike");
+  }
 }
 
-function toggleVote(type) {
+function toggleVote(type, event) {
   if (!currentVideoObj) return;
-  var id = currentVideoObj.id, key = String(id);
-  var wasLike = votes[key] === "like";
+  var id = currentVideoObj.id, key = String(id), wasLike = votes[key] === "like";
   if (votes[key] === type) {
     delete votes[key];
-    if (type === "like") {
-      var idx = likedVideos.indexOf(id);
-      if (idx >= 0) likedVideos.splice(idx, 1);
-    }
+    if (type === "like") { var idx = likedVideos.indexOf(id); if (idx >= 0) likedVideos.splice(idx, 1); }
   } else {
     votes[key] = type;
-    if (type === "like" && !wasLike) {
-      if (likedVideos.indexOf(id) < 0) { likedVideos.push(id); addXP(10); }
-    }
+    if (type === "like" && !wasLike) { if (likedVideos.indexOf(id) < 0) { likedVideos.push(id); addXP(10); } }
+    if (type === "like") triggerLikeAnimation(); else triggerDislikeAnimation();
   }
   saveData(); updateReactions();
 }
-
-function shareVideo() {
-  if (!currentVideoObj) return;
-  var url = "https://t.me/neukweb";
-  if (tg && tg.openTelegramLink) {
-    tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(currentVideoObj.title));
-  }
+function triggerLikeAnimation() {
+  var btn = document.getElementById("likeBtn"); if (!btn) return;
+  btn.classList.remove("liked", "burst"); void btn.offsetWidth; btn.classList.add("liked", "burst");
+  setTimeout(function(){ btn.classList.remove("burst"); }, 600);
+  var heart = document.createElement("div"); heart.className = "floating-heart"; heart.textContent = "❤";
+  heart.style.left = "50%"; heart.style.top = "0"; btn.appendChild(heart);
+  setTimeout(function(){ heart.remove(); }, 900);
+}
+function triggerDislikeAnimation() {
+  var btn = document.getElementById("dislikeBtn"); if (!btn) return;
+  btn.classList.remove("burst"); void btn.offsetWidth; btn.classList.add("burst");
+  setTimeout(function(){ btn.classList.remove("burst"); }, 600);
 }
 
-/* ============ BOTTOM SHEET КОММЕНТАРИЕВ ============ */
 function openComments() {
   if (!currentVideoObj) return;
-  var sheet = document.getElementById("commentsSheet");
-  var overlay = document.getElementById("sheetOverlay");
-  if (!sheet || !overlay) return;
-  sheet.classList.add("open");
-  overlay.classList.add("open");
-  sheetOpen = true;
-  document.body.style.overflow = "hidden";
-  loadComments(currentVideoId);
+  var s = document.getElementById("commentsSheet"), o = document.getElementById("sheetOverlay");
+  if (!s || !o) return;
+  s.classList.add("open"); o.classList.add("open"); sheetOpen = true;
+  document.body.style.overflow = "hidden"; loadComments(currentVideoId);
 }
 function closeComments() {
-  var sheet = document.getElementById("commentsSheet");
-  var overlay = document.getElementById("sheetOverlay");
-  if (!sheet || !overlay) return;
-  sheet.classList.remove("open");
-  overlay.classList.remove("open");
-  sheetOpen = false;
+  var s = document.getElementById("commentsSheet"), o = document.getElementById("sheetOverlay");
+  if (!s || !o) return;
+  s.classList.remove("open"); o.classList.remove("open"); sheetOpen = false;
   document.body.style.overflow = "";
 }
-
 (function initSheetSwipe() {
-  var sheet = document.getElementById("commentsSheet");
-  var handle = document.getElementById("sheetHandle");
+  var sheet = document.getElementById("commentsSheet"), handle = document.getElementById("sheetHandle");
   if (!sheet || !handle) return;
-  var startY = 0, currentY = 0, dragging = false;
-  function start(e) {
-    dragging = true;
-    startY = (e.touches ? e.touches[0].clientY : e.clientY);
-    sheet.style.transition = "none";
-  }
-  function move(e) {
-    if (!dragging) return;
-    currentY = (e.touches ? e.touches[0].clientY : e.clientY);
-    var delta = currentY - startY;
-    if (delta > 0) sheet.style.transform = "translateY(" + delta + "px)";
-  }
-  function end() {
-    if (!dragging) return;
-    dragging = false;
-    sheet.style.transition = "";
-    var delta = currentY - startY;
-    if (delta > 100) closeComments();
-    sheet.style.transform = "";
-  }
-  handle.addEventListener("touchstart", start, {passive: true});
-  handle.addEventListener("touchmove", move, {passive: true});
+  var startY=0, currentY=0, dragging=false;
+  function start(e){ dragging=true; startY=(e.touches?e.touches[0].clientY:e.clientY); sheet.style.transition="none"; }
+  function move(e){ if(!dragging)return; currentY=(e.touches?e.touches[0].clientY:e.clientY); var d=currentY-startY; if(d>0) sheet.style.transform="translateY("+d+"px)"; }
+  function end(){ if(!dragging)return; dragging=false; sheet.style.transition=""; var d=currentY-startY; if(d>100) closeComments(); sheet.style.transform=""; }
+  handle.addEventListener("touchstart", start, {passive:true});
+  handle.addEventListener("touchmove", move, {passive:true});
   handle.addEventListener("touchend", end);
   handle.addEventListener("mousedown", start);
   document.addEventListener("mousemove", move);
@@ -702,77 +678,43 @@ function closeComments() {
 async function loadCommentCountForCurrent() {
   if (!currentVideoId) return;
   try {
-    var res = await fetch(COMMENTS_URL + "?video_id=" + encodeURIComponent(String(currentVideoId)), {
-      headers: getAuthHeaders()
-    });
+    var res = await fetch(COMMENTS_URL + "?video_id=" + encodeURIComponent(String(currentVideoId)), { headers: getAuthHeaders() });
     if (!res.ok) return;
     var comments = await res.json();
-    if (Array.isArray(comments)) {
-      commentCounts[String(currentVideoId)] = comments.length;
-      updateReactions();
-    }
+    if (Array.isArray(comments)) { commentCounts[String(currentVideoId)] = comments.length; updateReactions(); }
   } catch(e) {}
 }
-
 async function loadComments(videoId) {
-  var list = document.getElementById("commentsList");
-  if (!list) return;
+  var list = document.getElementById("commentsList"); if (!list) return;
   list.innerHTML = '<div class="sheet-empty">Загружаем...</div>';
   try {
-    var res = await fetch(COMMENTS_URL + "?video_id=" + encodeURIComponent(String(videoId)), {
-      headers: getAuthHeaders()
-    });
+    var res = await fetch(COMMENTS_URL + "?video_id=" + encodeURIComponent(String(videoId)), { headers: getAuthHeaders() });
     if (!res.ok) throw new Error("err");
     var comments = await res.json();
     if (!Array.isArray(comments) || !comments.length) {
       list.innerHTML = '<div class="sheet-empty">Комментариев пока нет. Будь первым!</div>';
-      commentCounts[String(videoId)] = 0;
-      updateReactions();
-      return;
+      commentCounts[String(videoId)] = 0; updateReactions(); return;
     }
     commentCounts[String(videoId)] = comments.length;
     list.innerHTML = comments.map(function(c){
-      var d = new Date(c.created_at);
-      var dt = isNaN(d.getTime()) ? "" : d.toLocaleString("ru-RU");
-      return '<article class="comment">'+
-        '<div class="comment-head">'+
-          '<span class="comment-author">'+escapeHTML(c.username||"Зритель")+'</span>'+
-          '<span class="comment-date">'+escapeHTML(dt)+'</span>'+
-        '</div>'+
-        '<div class="comment-message">'+escapeHTML(c.message||"")+'</div>'+
-      '</article>';
+      var d = new Date(c.created_at); var dt = isNaN(d.getTime()) ? "" : d.toLocaleString("ru-RU");
+      return '<article class="comment"><div class="comment-head"><span class="comment-author">'+escapeHTML(c.username||"Зритель")+'</span><span class="comment-date">'+escapeHTML(dt)+'</span></div><div class="comment-message">'+escapeHTML(c.message||"")+'</div></article>';
     }).join("");
     updateReactions();
-  } catch(e) {
-    list.innerHTML = '<div class="sheet-empty">Не удалось загрузить комментарии.</div>';
-  }
+  } catch(e) { list.innerHTML = '<div class="sheet-empty">Не удалось загрузить.</div>'; }
 }
-
-(function initCommentForm() {
-  var form = document.getElementById("commentForm");
-  if (!form) return;
+(function initCommentForm(){
+  var form = document.getElementById("commentForm"); if (!form) return;
   form.addEventListener("submit", async function(ev){
     ev.preventDefault();
-    var input = document.getElementById("commentInput");
-    var button = document.getElementById("commentSend");
-    var message = input.value.trim();
-    if (!currentVideoId || !message) return;
+    var input = document.getElementById("commentInput"), button = document.getElementById("commentSend");
+    var message = input.value.trim(); if (!currentVideoId || !message) return;
     button.disabled = true;
     try {
-      var res = await fetch(COMMENTS_URL, {
-        method: "POST",
-        headers: getAuthHeaders({"Content-Type":"application/json"}),
-        body: JSON.stringify({ video_id: String(currentVideoId), message: message })
-      });
+      var res = await fetch(COMMENTS_URL, { method:"POST", headers: getAuthHeaders({"Content-Type":"application/json"}), body: JSON.stringify({ video_id: String(currentVideoId), message: message }) });
       if (!res.ok) throw new Error("err");
-      input.value = "";
-      commentCount++;
-      addXP(15);
-      await loadComments(currentVideoId);
-    } catch(e) {
-    } finally {
-      button.disabled = false;
-    }
+      input.value = ""; commentCount++; addXP(15); await loadComments(currentVideoId);
+    } catch(e) {} finally { button.disabled = false; }
   });
 })();
 
@@ -782,11 +724,22 @@ function stopPlayer() {
   if (wrap) wrap.innerHTML = "";
 }
 
-try {
-  renderHome();
-  renderYouTube();
-  renderProfile();
-} catch(e) { console.error("Init error:", e); }
+(function initSnow(){
+  var c = document.getElementById("snowContainer"); if (!c) return;
+  var syms = ["❄","❅","❆","•","❄","✻"]; var count = 35;
+  for (var i=0;i<count;i++){
+    var f = document.createElement("div"); f.className = "snowflake";
+    f.textContent = syms[Math.floor(Math.random()*syms.length)];
+    var size = 6 + Math.random()*14, left = Math.random()*100;
+    var dur = 8 + Math.random()*12, del = -Math.random()*dur, dr = (Math.random()-.5)*120;
+    f.style.left = left+"%"; f.style.fontSize = size+"px";
+    f.style.animationDuration = dur+"s"; f.style.animationDelay = del+"s";
+    f.style.setProperty("--drift", dr+"px"); f.style.opacity = 0.4 + Math.random()*0.5;
+    c.appendChild(f);
+  }
+})();
+
+try { renderHome(); renderYouTube(); renderProfile(); } catch(e) { console.error("Init:", e); }
 </script>
 </body>
 </html>

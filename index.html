@@ -5,19 +5,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>НЕУКЗАПИСИ</title>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10111a;color:white;font-family:Arial}
+body{margin:0;background:#10111a;color:white;font-family:Arial,sans-serif}
 header{padding:25px;background:#191a29}
 .logo{font-size:27px;font-weight:bold;color:#a78bfa}
 main{padding:20px;max-width:650px;margin:auto}
 .stream{background:#1d1e2d;border-radius:15px;padding:17px;margin:12px 0}
 .stream p{color:#aaa;font-size:13px}
-button{background:#8b5cf6;color:white;border:0;padding:13px 20px;border-radius:10px;font-weight:bold}
+button{background:#8b5cf6;color:white;border:0;padding:13px 20px;border-radius:10px;font-weight:bold;margin:5px 3px}
 video{width:100%;border-radius:12px;background:black}
 input{width:100%;padding:14px;background:#202132;color:white;border:1px solid #444;border-radius:10px}
 #player{display:none}
+#status{color:#c4b5fd;font-size:14px}
 </style>
 </head>
 <body>
@@ -25,6 +26,7 @@ input{width:100%;padding:14px;background:#202132;color:white;border:1px solid #4
 <div class="logo">НЕУКЗАПИСИ</div>
 <p>Архив стримов NEUKWEB</p>
 </header>
+
 <main>
 <h2>🎬 Архив</h2>
 <input id="search" placeholder="Поиск записи...">
@@ -32,8 +34,10 @@ input{width:100%;padding:14px;background:#202132;color:white;border:1px solid #4
 
 <section id="player">
 <h2 id="videoTitle"></h2>
-<video id="video" controls playsinline></video>
-<p id="status">Подготовка видео...</p>
+<video id="video" controls playsinline
+webkit-playsinline preload="none"></video>
+<p id="status">Ожидание...</p>
+<button onclick="retryVideo()">↻ Повторить</button>
 <button onclick="closePlayer()">← Назад</button>
 </section>
 </main>
@@ -46,6 +50,10 @@ url:"https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b
 }];
 
 let hls=null;
+let currentVideo=null;
+
+const video=document.getElementById("video");
+const statusText=document.getElementById("status");
 
 function render(){
 const q=document.getElementById("search").value.toLowerCase();
@@ -59,52 +67,76 @@ videos.filter(v=>v.title.toLowerCase().includes(q))
 </div>`).join("");
 }
 
-function openPlayer(i){
-const v=videos[i];
-if(!v.url || v.url.includes("ВСТАВЬ_")){
-alert("Сначала добавь M3U8 ссылку");
-return;
+function setStatus(text){
+statusText.textContent=text;
 }
 
+function stopHls(){
+if(hls){
+hls.destroy();
+hls=null;
+}
+video.pause();
+video.removeAttribute("src");
+video.load();
+}
+
+function openPlayer(i){
+currentVideo=i;
 document.getElementById("streams").style.display="none";
 document.getElementById("player").style.display="block";
-document.getElementById("videoTitle").textContent=v.title;
+document.getElementById("videoTitle").textContent=videos[i].title;
+retryVideo();
+}
 
-const video=document.getElementById("video");
-document.getElementById("status").textContent="Загрузка видео...";
+function retryVideo(){
+if(currentVideo===null)return;
 
-if(hls){hls.destroy();hls=null;}
+stopHls();
+const url=videos[currentVideo].url;
+setStatus("Подключаем запись...");
 
 if(video.canPlayType("application/vnd.apple.mpegurl")){
-video.src=v.url;
-video.play().catch(()=>{});
+video.src=url;
+video.load();
+setStatus("Ссылка подключена. Нажми Play.");
 }else if(Hls.isSupported()){
 hls=new Hls();
-hls.loadSource(v.url);
+hls.loadSource(url);
 hls.attachMedia(video);
+
 hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-document.getElementById("status").textContent="Видео готово";
-video.play().catch(()=>{});
+setStatus("Видео готово. Нажми Play.");
 });
+
 hls.on(Hls.Events.ERROR,(event,data)=>{
 if(data.fatal){
-document.getElementById("status").textContent="Не удалось загрузить видео. Проверь доступ и настройки сервера.";
+setStatus("Ошибка видео: проверь доступность записи и настройки сервера.");
 }
 });
 }else{
-document.getElementById("status").textContent="Этот браузер не поддерживает HLS.";
+setStatus("Браузер не поддерживает воспроизведение HLS.");
 }
 }
 
 function closePlayer(){
-const video=document.getElementById("video");
-video.pause();
-video.removeAttribute("src");
-video.load();
-if(hls){hls.destroy();hls=null;}
+stopHls();
+currentVideo=null;
 document.getElementById("player").style.display="none";
 document.getElementById("streams").style.display="block";
 }
+
+video.addEventListener("playing",()=>{
+setStatus("▶ Видео воспроизводится");
+});
+
+video.addEventListener("waiting",()=>{
+setStatus("Загрузка видео...");
+});
+
+video.addEventListener("error",()=>{
+setStatus("Ошибка воспроизведения. Возможно, сервер ограничивает доступ.");
+});
 
 document.getElementById("search").addEventListener("input",render);
 render();

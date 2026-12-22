@@ -5,53 +5,52 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>НЕУКЗАПИСИ</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10111a;color:white;font-family:Arial,sans-serif}
-header{padding:25px 20px;background:#191a29}
-.logo{font-size:25px;font-weight:900;color:#a78bfa}
-.subtitle{color:#999;margin-top:7px}
+body{margin:0;background:#10111a;color:white;font-family:Arial}
+header{padding:25px;background:#191a29}
+.logo{font-size:27px;font-weight:bold;color:#a78bfa}
 main{padding:20px;max-width:650px;margin:auto}
-h2{font-size:21px}
-.search{width:100%;padding:14px;border:1px solid #34354a;background:#202132;color:white;border-radius:12px}
-.stream{background:#1d1e2d;border:1px solid #303146;border-radius:15px;padding:17px;margin-top:13px}
-.stream h3{margin:0 0 8px}
+.stream{background:#1d1e2d;border-radius:15px;padding:17px;margin:12px 0}
 .stream p{color:#aaa;font-size:13px}
-button{border:0;border-radius:10px;padding:12px 17px;background:#8b5cf6;color:white;font-weight:bold}
-video{width:100%;margin-top:15px;border-radius:12px;background:black}
-.hidden{display:none}
-footer{text-align:center;color:#777;padding:30px}
+button{background:#8b5cf6;color:white;border:0;padding:13px 20px;border-radius:10px;font-weight:bold}
+video{width:100%;border-radius:12px;background:black}
+input{width:100%;padding:14px;background:#202132;color:white;border:1px solid #444;border-radius:10px}
+#player{display:none}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">НЕУКЗАПИСИ</div>
-<div class="subtitle">Архив стримов NEUKWEB</div>
+<p>Архив стримов NEUKWEB</p>
 </header>
 <main>
-<h2>🎬 Архив записей</h2>
-<input class="search" id="search" placeholder="Поиск стримов...">
+<h2>🎬 Архив</h2>
+<input id="search" placeholder="Поиск записи...">
 <div id="streams"></div>
-<div id="player" class="hidden">
+
+<section id="player">
 <h2 id="videoTitle"></h2>
 <video id="video" controls playsinline></video>
-<button onclick="closePlayer()">Закрыть</button>
-</div>
+<p id="status">Подготовка видео...</p>
+<button onclick="closePlayer()">← Назад</button>
+</section>
 </main>
-<footer>НЕУКЗАПИСИ · Fan project</footer>
+
 <script>
-const videos = [
-{
-title:"Тестовая запись NEUKWEB",
-date:"Тест",
-url:""
-}
-];
+const videos=[{
+title:"NEUKWEB — Тестовая запись",
+date:"Архив",
+url:"https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/c7c5e8ac-5714-41d1-9928-e7aa05dad417/0.m3u8"
+}];
+
+let hls=null;
 
 function render(){
 const q=document.getElementById("search").value.toLowerCase();
-document.getElementById("streams").innerHTML=videos
-.filter(v=>v.title.toLowerCase().includes(q))
+document.getElementById("streams").innerHTML=
+videos.filter(v=>v.title.toLowerCase().includes(q))
 .map((v,i)=>`
 <div class="stream">
 <h3>${v.title}</h3>
@@ -59,23 +58,54 @@ document.getElementById("streams").innerHTML=videos
 <button onclick="openPlayer(${i})">▶ Смотреть</button>
 </div>`).join("");
 }
+
 function openPlayer(i){
 const v=videos[i];
-if(!v.url){alert("Запись пока не подключена");return;}
-document.getElementById("streams").classList.add("hidden");
-document.getElementById("player").classList.remove("hidden");
-document.getElementById("videoTitle").textContent=v.title;
-document.getElementById("video").src=v.url;
-document.getElementById("video").play();
+if(!v.url || v.url.includes("ВСТАВЬ_")){
+alert("Сначала добавь M3U8 ссылку");
+return;
 }
+
+document.getElementById("streams").style.display="none";
+document.getElementById("player").style.display="block";
+document.getElementById("videoTitle").textContent=v.title;
+
+const video=document.getElementById("video");
+document.getElementById("status").textContent="Загрузка видео...";
+
+if(hls){hls.destroy();hls=null;}
+
+if(video.canPlayType("application/vnd.apple.mpegurl")){
+video.src=v.url;
+video.play().catch(()=>{});
+}else if(Hls.isSupported()){
+hls=new Hls();
+hls.loadSource(v.url);
+hls.attachMedia(video);
+hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+document.getElementById("status").textContent="Видео готово";
+video.play().catch(()=>{});
+});
+hls.on(Hls.Events.ERROR,(event,data)=>{
+if(data.fatal){
+document.getElementById("status").textContent="Не удалось загрузить видео. Проверь доступ и настройки сервера.";
+}
+});
+}else{
+document.getElementById("status").textContent="Этот браузер не поддерживает HLS.";
+}
+}
+
 function closePlayer(){
 const video=document.getElementById("video");
 video.pause();
 video.removeAttribute("src");
 video.load();
-document.getElementById("player").classList.add("hidden");
-document.getElementById("streams").classList.remove("hidden");
+if(hls){hls.destroy();hls=null;}
+document.getElementById("player").style.display="none";
+document.getElementById("streams").style.display="block";
 }
+
 document.getElementById("search").addEventListener("input",render);
 render();
 </script>

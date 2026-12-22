@@ -56,7 +56,6 @@ h1 {font-size:29px;margin:5px 0 8px}
 h2 {font-size:20px;margin:0 0 15px}
 .subtitle {color:var(--muted);font-size:13px;margin-bottom:23px}
 
-/* Главная */
 .home-intro {margin:4px 2px 21px}
 .home-kicker {
   color:#c58aff;
@@ -150,7 +149,6 @@ h2 {font-size:20px;margin:0 0 15px}
   letter-spacing:1.5px;
 }
 
-/* Карточки записей */
 .stream {
   background:var(--panel);
   border:1px solid #30253d;
@@ -309,7 +307,6 @@ h2 {font-size:20px;margin:0 0 15px}
 }
 .watch-button:active {transform:scale(.97)}
 
-/* Остальные экраны */
 .search {
   width:100%;
   background:var(--panel);
@@ -388,7 +385,6 @@ h2 {font-size:20px;margin:0 0 15px}
   transition:width .4s ease;
 }
 
-/* Плавающая нижняя панель */
 .nav {
   position:fixed;
   bottom:calc(12px + env(safe-area-inset-bottom));
@@ -457,7 +453,6 @@ h2 {font-size:20px;margin:0 0 15px}
 }
 .nav button:active {transform:scale(.94)}
 
-/* Плеер */
 .back {
   border:0;
   background:none;
@@ -478,10 +473,7 @@ video {width:100%;display:block;max-height:55vh}
   line-height:1.5;
 }
 
-/* Таймкоды */
-.timestamps {
-  margin:15px 0;
-}
+.timestamps {margin:15px 0}
 .timestamps h3 {
   font-size:14px;
   margin:0 0 10px;
@@ -515,7 +507,6 @@ video {width:100%;display:block;max-height:55vh}
   flex-shrink:0;
 }
 
-/* Комментарии */
 .comments {margin-top:10px}
 .comments-heading {margin-bottom:8px}
 .comment {
@@ -559,7 +550,6 @@ video {width:100%;display:block;max-height:55vh}
 .comment-form button {margin-top:10px;width:100%}
 .comment-form button:disabled {opacity:.5;cursor:default}
 
-/* Скелетоны */
 .skeleton {
   background:linear-gradient(90deg,#1a1626 0%,#2a1f3a 50%,#1a1626 100%);
   background-size:200% 100%;
@@ -801,9 +791,7 @@ const videos = [
     dislikes: 0,
     views: 0,
     tags: ["NEUK", "стрим"],
-    timestamps: [
-      // { time: "00:12:30", seconds: 750, label: "🔥 Клатч 1v3" }
-    ]
+    timestamps: []
   }
 ];
 
@@ -815,7 +803,6 @@ if (tg) {
   tg.setBackgroundColor?.("#11101a");
 }
 
-/* ---------- Состояние ---------- */
 let watched = JSON.parse(localStorage.getItem("neukWatched") || "[]");
 let votes = JSON.parse(localStorage.getItem("neukVotes") || "{}");
 let favorites = JSON.parse(localStorage.getItem("neukFavorites") || "[]");
@@ -824,7 +811,6 @@ let hls = null;
 let currentVideoId = null;
 let previousScreen = "catalog";
 
-/* ---------- Утилиты ---------- */
 function saveData() {
   localStorage.setItem("neukWatched", JSON.stringify(watched));
   localStorage.setItem("neukVotes", JSON.stringify(votes));
@@ -856,7 +842,6 @@ function formatSeconds(sec) {
   return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
 }
 
-/* ---------- Авторизация Telegram ---------- */
 function getAuthHeaders(extra = {}) {
   const initData = tg?.initData || "";
   if (!initData) {
@@ -877,12 +862,10 @@ function debugAuth() {
   console.log("TG WebApp:", !!tg, "| initData len:", initData.length);
 }
 
-/* ---------- Навигация ---------- */
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s => {
     s.classList.remove("active");
   });
-
   const target = document.getElementById(id);
   if (target) target.classList.add("active");
 
@@ -891,7 +874,6 @@ function showScreen(id) {
   });
 
   if (id !== "player") stopPlayer();
-
   if (id === "catalog") renderCatalog();
   if (id === "favorites") renderFavorites();
   if (id === "profile") renderProfile();
@@ -903,11 +885,8 @@ function showScreen(id) {
 function updateBackButton() {
   if (!tg?.BackButton) return;
   const active = document.querySelector(".screen.active")?.id;
-  if (!active || active === "home") {
-    tg.BackButton.hide();
-  } else {
-    tg.BackButton.show();
-  }
+  if (!active || active === "home") tg.BackButton.hide();
+  else tg.BackButton.show();
 }
 
 tg?.BackButton?.onClick(() => {
@@ -920,7 +899,6 @@ tg?.BackButton?.onClick(() => {
 function backFromComments() { showScreen(previousScreen || "catalog"); }
 function backFromPlayer() { showScreen(previousScreen || "catalog"); }
 
-/* ---------- Голоса и избранное ---------- */
 function getVote(id) { return votes[String(id)] || ""; }
 
 function getLikeCount(v) {
@@ -933,9 +911,7 @@ function getDislikeCount(v) {
   return Number(v.dislikes || 0) + (vote === "dislike" ? 1 : 0);
 }
 
-function isFavorite(id) {
-  return favorites.includes(String(id));
-}
+function isFavorite(id) { return favorites.includes(String(id)); }
 
 function toggleFavorite(id, event) {
   if (event) event.stopPropagation();
@@ -945,9 +921,12 @@ function toggleFavorite(id, event) {
   else favorites.push(key);
   saveData();
   updateCard(id);
+  if (document.querySelector(".screen.active")?.id === "favorites") {
+    renderFavorites();
+  }
+  renderProfile();
 }
 
-/* ---------- Карточка видео ---------- */
 function card(v) {
   const vote = getVote(v.id);
   const fav = isFavorite(v.id);
@@ -971,24 +950,18 @@ function card(v) {
 
   return `
     <article class="stream" data-video-id="${v.id}">
-
       <div class="cover-wrap">
-
         ${image}
-
         <div class="cover-placeholder" style="${placeholderStyle}">
           <div class="play-symbol">▶</div>
           <strong>NEUK ARCHIVE</strong>
         </div>
-
         <span class="duration">${escapeHTML(v.duration || "—:—")}</span>
-
         <button class="fav-btn ${fav ? "active" : ""}"
           onclick="toggleFavorite(${v.id}, event)"
           aria-label="Избранное">
           ${fav ? "★" : "☆"}
         </button>
-
       </div>
 
       <div class="stream-title">${escapeHTML(v.title)}</div>
@@ -1001,9 +974,7 @@ function card(v) {
       </div>
 
       <div class="stream-bottom">
-
         <div class="reactions">
-
           <button class="reaction ${vote === "like" ? "selected" : ""}"
             onclick="voteVideo(${v.id}, 'like')">
             <span class="symbol">👍</span>
@@ -1022,19 +993,16 @@ function card(v) {
             <span>💬</span>
             <span>${commentCounts[String(v.id)] ?? 0}</span>
           </button>
-
         </div>
 
         <button class="watch-button" onclick="playVideo(${v.id})">
           ▶ Смотреть
         </button>
-
       </div>
     </article>
   `;
 }
 
-/* ---------- Рендер списков ---------- */
 function renderHome() {
   document.getElementById("homeLatest").innerHTML =
     videos.length
@@ -1051,4 +1019,333 @@ function renderCatalog() {
   document.getElementById("catalogList").innerHTML =
     list.length
       ? list.map(card).join("")
-      : '<div class="empty">Ничего не найдено.</
+      : '<div class="empty">Ничего не найдено.</div>';
+}
+
+function renderFavorites() {
+  const list = videos.filter(v => isFavorite(v.id));
+  document.getElementById("favoritesList").innerHTML =
+    list.length
+      ? list.map(card).join("")
+      : '<div class="empty">В избранном пока пусто. Нажми ☆ на карточке записи.</div>';
+}
+
+function renderAllCards() {
+  renderHome();
+  renderCatalog();
+  if (document.querySelector(".screen.active")?.id === "favorites") {
+    renderFavorites();
+  }
+}
+
+function updateCard(id) {
+  const v = videos.find(x => x.id === id);
+  if (!v) return;
+  document.querySelectorAll(`[data-video-id="${id}"]`).forEach(el => {
+    el.outerHTML = card(v);
+  });
+}
+
+function voteVideo(id, type) {
+  const key = String(id);
+  const previous = votes[key];
+  if (previous === type) delete votes[key];
+  else votes[key] = type;
+  saveData();
+  updateCard(id);
+}
+
+function renderProfile() {
+  const xp = watched.length * 50;
+  const level = Math.floor(xp / 500) + 1;
+  const levelNames = ["Новичок", "Зритель", "Фанат", "Легенда", "NEUK-мастер"];
+  const levelName = levelNames[Math.min(level - 1, levelNames.length - 1)];
+  const inLevel = xp % 500;
+
+  document.getElementById("watchedCount").textContent = watched.length;
+  document.getElementById("xpCount").textContent = xp;
+  document.getElementById("favCount").textContent = favorites.length;
+  document.getElementById("levelCount").textContent = level;
+  document.getElementById("xpText").textContent =
+    `${xp} XP · Ур. ${level} — ${levelName}`;
+  document.getElementById("xpBar").style.width = (inLevel / 500) * 100 + "%";
+  document.getElementById("profileLevel").textContent =
+    `Ур. ${level} — ${levelName} · участник НЕУКЗАПИСИ`;
+
+  const user = tg?.initDataUnsafe?.user;
+  const nameElement = document.getElementById("profileName");
+  const avatarElement = document.getElementById("profileAvatar");
+
+  if (user) {
+    const fullName = [user.first_name, user.last_name]
+      .filter(Boolean).join(" ");
+    nameElement.textContent = fullName || "Зритель NEUKWEB";
+    if (user.photo_url) {
+      avatarElement.replaceChildren();
+      const img = document.createElement("img");
+      img.src = user.photo_url;
+      img.alt = "Аватар Telegram";
+      img.onerror = () => {
+        avatarElement.textContent =
+          (user.first_name || "З").trim().charAt(0).toUpperCase();
+      };
+      avatarElement.appendChild(img);
+    } else {
+      avatarElement.textContent =
+        (user.first_name || "З").trim().charAt(0).toUpperCase();
+    }
+  } else {
+    nameElement.textContent = "Зритель NEUKWEB";
+    avatarElement.textContent = "👾";
+  }
+}
+
+async function refreshCommentCounts() {
+  if (!tg?.initData || !videos.length) return;
+
+  for (const v of videos) {
+    try {
+      const res = await fetch(
+        COMMENTS_URL + "?video_id=" + encodeURIComponent(String(v.id)),
+        { headers: getAuthHeaders() }
+      );
+      if (!res.ok) continue;
+      const comments = await res.json();
+      if (Array.isArray(comments)) {
+        commentCounts[String(v.id)] = comments.length;
+      }
+    } catch (e) {
+      console.log("counts error:", e);
+    }
+  }
+  renderAllCards();
+}
+
+function openComments(id) {
+  const v = videos.find(x => x.id === id);
+  if (!v) return;
+
+  const active = document.querySelector(".screen.active");
+  if (active && active.id !== "commentsScreen") {
+    previousScreen = active.id;
+  }
+
+  currentVideoId = String(v.id);
+  document.getElementById("commentsVideoTitle").textContent = v.title;
+  document.getElementById("commentInput").value = "";
+  document.getElementById("commentStatus").textContent = "";
+
+  showScreen("commentsScreen");
+  debugAuth();
+  loadComments(currentVideoId);
+}
+
+async function loadComments(videoId) {
+  const list = document.getElementById("commentsList");
+  const status = document.getElementById("commentStatus");
+  list.innerHTML =
+    '<div class="skeleton skeleton-comment"></div>' +
+    '<div class="skeleton skeleton-comment"></div>' +
+    '<div class="skeleton skeleton-comment"></div>';
+  status.textContent = "";
+
+  try {
+    const res = await fetch(
+      COMMENTS_URL + "?video_id=" + encodeURIComponent(String(videoId)),
+      { headers: getAuthHeaders() }
+    );
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || `Ошибка загрузки: ${res.status}`);
+    }
+    const comments = await res.json();
+
+    if (!Array.isArray(comments) || comments.length === 0) {
+      list.innerHTML = '<div class="empty">Комментариев пока нет. Будь первым!</div>';
+      commentCounts[String(videoId)] = 0;
+      renderAllCards();
+      return;
+    }
+
+    commentCounts[String(videoId)] = comments.length;
+    list.innerHTML = comments.map(comment => {
+      const date = new Date(comment.created_at);
+      const dateText = Number.isNaN(date.getTime())
+        ? "" : date.toLocaleString("ru-RU");
+      return `
+        <article class="comment">
+          <div class="comment-head">
+            <span class="comment-author">
+              ${escapeHTML(comment.username || "Зритель")}
+            </span>
+            <span class="comment-date">${escapeHTML(dateText)}</span>
+          </div>
+          <div class="comment-message">
+            ${escapeHTML(comment.message || "")}
+          </div>
+        </article>
+      `;
+    }).join("");
+    renderAllCards();
+  } catch (e) {
+    list.innerHTML = `<div class="empty">${escapeHTML(e.message || "Ошибка загрузки.")}</div>`;
+  }
+}
+
+document.getElementById("commentForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const input = document.getElementById("commentInput");
+  const button = document.getElementById("commentSend");
+  const status = document.getElementById("commentStatus");
+  const message = input.value.trim();
+  if (!currentVideoId || !message) return;
+
+  button.disabled = true;
+  status.textContent = "Отправляем...";
+
+  try {
+    const res = await fetch(COMMENTS_URL, {
+      method: "POST",
+      headers: getAuthHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ video_id: String(currentVideoId), message })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || `Ошибка отправки: ${res.status}`);
+    }
+    input.value = "";
+    status.textContent = "Комментарий опубликован!";
+    await loadComments(currentVideoId);
+  } catch (e) {
+    status.textContent = e.message || "Ошибка отправки.";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function playVideo(id) {
+  const v = videos.find(x => x.id === id);
+  if (!v) return;
+
+  const active = document.querySelector(".screen.active");
+  if (active && active.id !== "player") previousScreen = active.id;
+
+  stopPlayer();
+  currentVideoId = String(v.id);
+
+  document.getElementById("playerTitle").textContent = v.title;
+  document.getElementById("playerMeta").textContent =
+    `${formatDate(v.date)} · ${v.duration || ""}`;
+  document.getElementById("playerNote").textContent =
+    v.url && !v.url.startsWith("ВСТАВЬ_")
+      ? "Если видео не запускается, проверь доступность ссылки."
+      : "Ссылка на видео пока не добавлена.";
+
+  renderTimestamps(v);
+
+  showScreen("player");
+
+  const video = document.getElementById("video");
+
+  if (!v.url || v.url.startsWith("ВСТАВЬ_")) {
+    video.removeAttribute("src");
+    video.load();
+  } else if (window.Hls && Hls.isSupported()) {
+    hls = new Hls();
+    hls.loadSource(v.url);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      video.play().catch(() => {});
+    });
+    hls.on(Hls.Events.ERROR, (event, data) => {
+      if (data.fatal) {
+        document.getElementById("playerNote").textContent =
+          "Не удалось загрузить видео. Проверь доступность ссылки.";
+      }
+    });
+  } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.src = v.url;
+    video.play().catch(() => {});
+  } else {
+    document.getElementById("playerNote").textContent =
+      "Этот браузер не поддерживает воспроизведение данного формата.";
+  }
+
+  restorePlaybackPosition(v.id);
+
+  if (!watched.includes(id)) {
+    watched.push(id);
+    saveData();
+  }
+  renderProfile();
+}
+
+function renderTimestamps(v) {
+  const block = document.getElementById("timestampsBlock");
+  const list = document.getElementById("timestampsList");
+  const ts = v.timestamps || [];
+
+  if (!ts.length) {
+    block.style.display = "none";
+    return;
+  }
+
+  block.style.display = "block";
+  list.innerHTML = ts.map(t => `
+    <button class="timestamp" onclick="seekTo(${t.seconds})">
+      <span class="timestamp-time">${escapeHTML(t.time)}</span>
+      <span>${escapeHTML(t.label)}</span>
+    </button>
+  `).join("");
+}
+
+function seekTo(seconds) {
+  const video = document.getElementById("video");
+  if (!video) return;
+  video.currentTime = seconds;
+  video.play().catch(() => {});
+}
+
+function restorePlaybackPosition(id) {
+  const video = document.getElementById("video");
+  const KEY = `neukPos_${id}`;
+
+  const handler = () => {
+    if (video.duration && video.currentTime > 5) {
+      localStorage.setItem(KEY, String(video.currentTime));
+    }
+  };
+  video.addEventListener("timeupdate", handler);
+
+  const metaHandler = () => {
+    video.removeEventListener("loadedmetadata", metaHandler);
+    const saved = Number(localStorage.getItem(KEY) || 0);
+    if (saved > 10 && video.duration && saved < video.duration - 10) {
+      if (confirm(`Продолжить с ${formatSeconds(saved)}?`)) {
+        video.currentTime = saved;
+      }
+    }
+  };
+  video.addEventListener("loadedmetadata", metaHandler);
+}
+
+function stopPlayer() {
+  const video = document.getElementById("video");
+  if (hls) {
+    hls.destroy();
+    hls = null;
+  }
+  if (video) {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+}
+
+renderAllCards();
+renderProfile();
+refreshCommentCounts();
+updateBackButton();
+</script>
+</body>
+</html>

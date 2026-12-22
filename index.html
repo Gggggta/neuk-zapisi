@@ -386,10 +386,15 @@ const BUY_PRIVATE_URL = "https://t.me/tribute/app?startapp=sTrV";
 const COMMENTS_URL = "https://rhtuaabexrddhmzcvpij.supabase.co/functions/v1/comments";
 
 const youtubeVideos = [
-  { id:"yt-1", title:"Ирл Приколы Бывшая 200", date:"2026-12-21T18:00:00Z", youtubeId:"7BDAjyx44sg?si=ZNO5JLv0lS8egKRd", likes:0, dislikes:0, views:0, tags:["NEUK","ирл"] },
-  { id:"yt-2", title:"Ирл Приколы с 4 девчонками", date:"2026-12-16T18:00:00Z", youtubeId:"Ia7Z23C4kNw?si=DMf0FfbzdVyj9Wy4", likes:0, dislikes:0, views:0, tags:["смешное"] },
-  { id:"yt-3", title:"Ирл Пртколы Тарелочник", date:"2026-12-14T18:00:00Z", youtubeId:"g6mBhGJ8D8o?si=5loFbhhduShKQ8IC", likes:0, dislikes:0, views:0, tags:["CS2"] }
-];
+  { id:"yt-1", title:"Ирл Приколы Бывшая 200", date:"2026-12-21T18:00:00Z", youtubeId:"7BDAjyx44sg", likes:0, dislikes:0, views:0, tags:["NEUK","ирл"] },
+  { id:"yt-2", title:"Ирл Приколы с 4 девчонками", date:"2026-12-16T18:00:00Z", youtubeId:"Ia7Z23C4kNw", likes:0, dislikes:0, views:0, tags:["смешное"] },
+  { id:"yt-3", title:"Ирл Пртколы Тарелочник", date:"2026-12-14T18:00:00Z", youtubeId:"g6mBhGJ8D8o", likes:0, dislikes:0, views:0, tags:["CS2"] }
+].map(function(v) {
+  if (!v.thumbnail && v.youtubeId) {
+    v.thumbnail = "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
+  }
+  return v;
+});
 const fullVideos = [
   { id:"full-1", title:"Полная запись стрима неука", date:"2026-12-21T18:00:00Z", url:"https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/c7c5e8ac-5714-41d1-9928-e7aa05dad417/0.m3u8", likes:0, dislikes:0, views:0, tags:["NEUK","полная"] }
 ];

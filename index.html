@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -793,12 +792,19 @@ function renderProfile() {
   }
 }
 
-/* Авторизация Telegram */
+/* Авторизация Telegram с диагностикой */
 function telegramAuthHeaders(extra = {}) {
-  const initData = tg?.initData;
+  const initData = tg?.initData || "";
+
+  document.getElementById("commentStatus").textContent =
+    `Telegram: ${!!tg} | Данные: ${!!initData} | Длина: ${initData.length}`;
+
+  console.log("Telegram WebApp:", !!tg);
+  console.log("initData получен:", !!initData);
+  console.log("Длина initData:", initData.length);
 
   if (!initData) {
-    throw new Error("Открой мини-приложение через Telegram.");
+    throw new Error("Telegram не передал данные авторизации. Открой приложение через меню бота.");
   }
 
   return {
@@ -881,7 +887,10 @@ async function loadComments(videoId) {
     );
 
     if (!response.ok) {
-      throw new Error("Не удалось загрузить комментарии.");
+      const result = await response.json().catch(() => ({}));
+      throw new Error(
+        result.error || `Ошибка загрузки комментариев: ${response.status}`
+      );
     }
 
     const comments = await response.json();
@@ -961,7 +970,7 @@ document.getElementById("commentForm").addEventListener(
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
         throw new Error(
-          result.error || "Не удалось отправить комментарий."
+          result.error || `Ошибка отправки комментария: ${response.status}`
         );
       }
 

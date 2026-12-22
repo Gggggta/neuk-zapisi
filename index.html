@@ -277,6 +277,14 @@ h2 {font-size:20px;margin:0 0 15px}
   font-size:28px;
   background:linear-gradient(135deg,#9333ea,#db2777);
   margin-bottom:14px;
+  overflow:hidden;
+}
+.avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  border-radius:50%;
 }
 .profile-card h2 {margin-bottom:5px}
 .profile-card p {color:var(--muted);font-size:12px}
@@ -336,13 +344,9 @@ h2 {font-size:20px;margin:0 0 15px}
 video {width:100%;display:block;max-height:55vh}
 .player-note {font-size:12px;color:var(--muted);line-height:1.5}
 
-/* Отдельный экран комментариев */
-.comments {
-  margin-top:10px;
-}
-.comments-heading {
-  margin-bottom:8px;
-}
+/* Комментарии */
+.comments {margin-top:10px}
+.comments-heading {margin-bottom:8px}
 .comment {
   background:var(--panel);
   border:1px solid var(--line);
@@ -438,7 +442,7 @@ video {width:100%;display:block;max-height:55vh}
   <p class="subtitle">Твоя статистика в архиве.</p>
 
   <div class="profile-card">
-    <div class="avatar">👾</div>
+    <div class="avatar" id="profileAvatar">👾</div>
     <h2 id="profileName">Зритель NEUKWEB</h2>
     <p>Участник НЕУКЗАПИСИ</p>
     <div class="progress"><div id="xpBar"></div></div>
@@ -461,7 +465,6 @@ video {width:100%;display:block;max-height:55vh}
   </p>
 </section>
 
-<!-- Отдельный экран видеоплеера -->
 <section class="screen" id="player">
   <button class="back" onclick="backFromPlayer()">← Назад</button>
   <h1 id="playerTitle">Просмотр</h1>
@@ -476,7 +479,6 @@ video {width:100%;display:block;max-height:55vh}
   </p>
 </section>
 
-<!-- Отдельный экран комментариев -->
 <section class="screen" id="commentsScreen">
   <button class="back" onclick="backFromComments()">← Назад</button>
 
@@ -524,15 +526,6 @@ video {width:100%;display:block;max-height:55vh}
 const COMMENTS_URL =
   "https://rhtuaabexrddhmzcvpij.supabase.co/functions/v1/comments";
 
-/*
-  ДОБАВЛЯЙ ЗАПИСИ В ЭТОТ СПИСОК.
-
-  thumbnail — ссылка на картинку-превью.
-  duration — длительность записи.
-  url — ссылка на видео.
-  likes/dislikes — начальное количество реакций.
-*/
-
 const videos = [
   {
     id: 1,
@@ -560,14 +553,12 @@ let hls = null;
 let currentVideoId = null;
 let previousScreen = "catalog";
 
-/* Сохранение данных */
 function saveData() {
   localStorage.setItem("neukFavorites", JSON.stringify(favorites));
   localStorage.setItem("neukWatched", JSON.stringify(watched));
   localStorage.setItem("neukVotes", JSON.stringify(votes));
 }
 
-/* Переключение экранов */
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s =>
     s.classList.remove("active")
@@ -589,7 +580,6 @@ function showScreen(id) {
   window.scrollTo(0, 0);
 }
 
-/* Безопасный вывод текста */
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({
     "&":"&amp;",
@@ -600,7 +590,6 @@ function escapeHTML(value) {
   })[c]);
 }
 
-/* Реакции */
 function getVote(id) {
   return votes[String(id)] || "";
 }
@@ -617,7 +606,6 @@ function getDislikeCount(v) {
     (vote === "dislike" ? 1 : 0);
 }
 
-/* Карточка записи */
 function card(v) {
   const fav = favorites.includes(v.id);
   const vote = getVote(v.id);
@@ -680,7 +668,6 @@ function card(v) {
   `;
 }
 
-/* Отрисовка списков */
 function renderHome() {
   document.getElementById("homeLatest").innerHTML =
     videos.length
@@ -730,7 +717,6 @@ function renderAllCards() {
   renderRating();
 }
 
-/* Избранное */
 function toggleFavorite(id) {
   favorites = favorites.includes(id)
     ? favorites.filter(x => x !== id)
@@ -741,7 +727,6 @@ function toggleFavorite(id) {
   renderProfile();
 }
 
-/* Голосование */
 function voteVideo(id, type) {
   const key = String(id);
   const previous = votes[key];
@@ -756,7 +741,7 @@ function voteVideo(id, type) {
   renderAllCards();
 }
 
-/* Профиль */
+/* Профиль Telegram: имя, фамилия и фотография */
 function renderProfile() {
   const xp = watched.length * 50;
 
@@ -773,10 +758,38 @@ function renderProfile() {
     (xp % 500) / 5 + "%";
 
   const user = tg?.initDataUnsafe?.user;
+  const nameElement = document.getElementById("profileName");
+  const avatarElement = document.getElementById("profileAvatar");
 
   if (user) {
-    document.getElementById("profileName").textContent =
-      user.first_name || "Зритель NEUKWEB";
+    const fullName = [
+      user.first_name,
+      user.last_name
+    ].filter(Boolean).join(" ");
+
+    nameElement.textContent =
+      fullName || "Зритель NEUKWEB";
+
+    if (user.photo_url) {
+      avatarElement.replaceChildren();
+
+      const img = document.createElement("img");
+      img.src = user.photo_url;
+      img.alt = "Аватар Telegram";
+
+      img.onerror = () => {
+        avatarElement.textContent =
+          (user.first_name || "З").trim().charAt(0).toUpperCase();
+      };
+
+      avatarElement.appendChild(img);
+    } else {
+      avatarElement.textContent =
+        (user.first_name || "З").trim().charAt(0).toUpperCase();
+    }
+  } else {
+    nameElement.textContent = "Зритель NEUKWEB";
+    avatarElement.textContent = "👾";
   }
 }
 
@@ -794,7 +807,6 @@ function telegramAuthHeaders(extra = {}) {
   };
 }
 
-/* Количество комментариев на карточках */
 async function refreshCommentCounts() {
   if (!tg?.initData) return;
 
@@ -821,7 +833,6 @@ async function refreshCommentCounts() {
   renderAllCards();
 }
 
-/* Открытие отдельного экрана комментариев */
 function openComments(id) {
   const v = videos.find(x => x.id === id);
   if (!v) return;
@@ -844,17 +855,14 @@ function openComments(id) {
   loadComments(currentVideoId);
 }
 
-/* Возвращение с комментариев */
 function backFromComments() {
   showScreen(previousScreen || "catalog");
 }
 
-/* Возвращение из плеера */
 function backFromPlayer() {
   showScreen(previousScreen || "catalog");
 }
 
-/* Загрузка комментариев выбранной записи */
 async function loadComments(videoId) {
   const list = document.getElementById("commentsList");
   const status = document.getElementById("commentStatus");
@@ -921,7 +929,6 @@ async function loadComments(videoId) {
   }
 }
 
-/* Отправка комментария */
 document.getElementById("commentForm").addEventListener(
   "submit",
   async event => {
@@ -972,7 +979,6 @@ document.getElementById("commentForm").addEventListener(
   }
 );
 
-/* Воспроизведение видео */
 function playVideo(id) {
   const v = videos.find(x => x.id === id);
   if (!v) return;
@@ -1031,7 +1037,6 @@ function playVideo(id) {
   renderProfile();
 }
 
-/* Остановка плеера */
 function stopPlayer() {
   const video = document.getElementById("video");
 

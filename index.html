@@ -279,10 +279,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 
 /* === ЧЕЛОВЕЧЕК НА БАННЕРЕ === */
 .hero-character-wrap{position:relative;height:0;z-index:10;pointer-events:none}
-.hero-character{position:absolute;right:6%;bottom:-15px;height:260px;width:auto;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(0,0,0,.6));transform-origin:50% 18%;animation:charSwing 4s ease-in-out infinite;pointer-events:none;user-select:none;z-index:10}
-@keyframes charSwing{0%,100%{transform:rotate(0deg)}25%{transform:rotate(1.5deg)}75%{transform:rotate(-1.5deg)}}
-#home .home-hero{margin-top:70px;position:relative}
-#home .home-hero::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,transparent,#a855f733 20%,#ffc83d88 50%,#a855f733 80%,transparent);border-radius:28px 28px 0 0;z-index:3;pointer-events:none;box-shadow:0 2px 18px #ffc83d55}
+.hero-character{position:absolute;right:6%;bottom:30px;height:260px;width:auto;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(0,0,0,.6));transform-origin:50% 18%;animation:charSwing 4s ease-in-out infinite;pointer-events:none;user-select:none;z-index:10}
 
 /* === МАЛЕНЬКИЕ ПЛАВАЮЩИЕ NEUKWEB === */
 .hero-bg-text{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none;border-radius:28px}
@@ -291,7 +288,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 
 /* === ИЛЬЯ ЛЕЖИТ НА ПЛЕЕРЕ === */
 .watch-character-wrap{position:relative;height:0;z-index:10;pointer-events:none}
-.watch-character{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:92%;max-width:560px;height:auto;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55));pointer-events:none;user-select:none;z-index:10;animation:charLie 5s ease-in-out infinite;transform-origin:50% 100%}
+.watch-character{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);width:92%;max-width:560px;height:auto;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55));pointer-events:none;user-select:none;z-index:10;animation:charLie 5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes charLie{0%,100%{transform:translateX(-50%) translateY(0) rotate(0deg)}50%{transform:translateX(-50%) translateY(-4px) rotate(-0.4deg)}}
 </style>
 </head>

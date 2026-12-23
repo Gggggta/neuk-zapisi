@@ -24,7 +24,7 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 .empty{text-align:center;padding:25px 15px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:18px;font-size:13px;line-height:1.6}
 svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 
-/* ============ ГЛАВНАЯ ============ */
+/* ГЛАВНАЯ */
 .home-hero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px;box-shadow:0 20px 50px #00000070}
 .home-hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 25% 15%,#5d2b9a 0%,transparent 55%),radial-gradient(circle at 85% 85%,#7a1f5c 0%,transparent 50%),linear-gradient(160deg,#1a0f2e 0%,#0d0a1a 100%);z-index:0}
 .home-hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85) 100%)}
@@ -36,14 +36,12 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .home-hero-title span{background:linear-gradient(110deg,#a855f7,#d946ef,#ffc83d);-webkit-background-clip:text;background-clip:text;color:transparent}
 .home-hero-sub{color:#c9c2d6;font-size:13px;line-height:1.5;margin:0 0 20px;max-width:300px}
 .home-hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-.hero-btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(110deg,#a855f7,#d946ef);border:1px solid #e5b7ff;border-radius:16px;color:#fff;padding:14px 22px;font-weight:900;font-size:14px;box-shadow:0 10px 28px #a855f755;text-decoration:none}
+.hero-btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(110deg,#a855f7,#d946ef);border:1px solid #e5b7ff;border-radius:16px;color:#fff;padding:14px 22px;font-weight:900;font-size:14px;box-shadow:0 10px 28px #a855f755}
 .hero-btn-primary:active{transform:scale(.96)}
-.hero-btn-secondary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;color:#fff;padding:14px 22px;font-weight:700;font-size:14px;backdrop-filter:blur(10px);text-decoration:none}
+.hero-btn-secondary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;color:#fff;padding:14px 22px;font-weight:700;font-size:14px}
 .hero-btn-secondary:active{transform:scale(.96)}
-
-/* Плитки */
 .tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
-.tile{position:relative;border-radius:20px;padding:18px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid #30253d;background:var(--panel);transition:all .22s ease;cursor:pointer}
+.tile{position:relative;border-radius:20px;padding:18px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid #30253d;background:var(--panel);cursor:pointer}
 .tile:active{transform:scale(.97)}
 .tile-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.06);color:#e5b7ff}
 .tile-icon svg{width:20px;height:20px}
@@ -56,15 +54,13 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .tile.new::after{background:#ffc83d}
 .tile-arrow{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#d9a5ff}
 .tile-arrow svg{width:13px;height:13px}
-
-/* Лента */
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}
 .section-head h2{font-size:18px;margin:0;font-weight:850;display:inline-flex;align-items:center;gap:7px}
 .section-head h2 svg{width:18px;height:18px;color:#d9a5ff}
 .section-head .see-all{color:#d9a5ff;font-size:12px;font-weight:700;background:none;border:0;padding:4px 0}
 .hscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scroll-snap-type:x mandatory}
 .hscroll::-webkit-scrollbar{display:none}
-.hcard{flex:0 0 240px;scroll-snap-align:start;background:var(--panel);border:1px solid #30253d;border-radius:20px;padding:10px;overflow:hidden;box-shadow:0 8px 25px #00000025;transition:transform .2s ease}
+.hcard{flex:0 0 240px;scroll-snap-align:start;background:var(--panel);border:1px solid #30253d;border-radius:20px;padding:10px;overflow:hidden;box-shadow:0 8px 25px #00000025}
 .hcard:active{transform:scale(.97)}
 .hcover{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,#493078 0%,transparent 42%),linear-gradient(135deg,#10182a,#241034);margin-bottom:10px}
 .hcover img{width:100%;height:100%;display:block;object-fit:cover}
@@ -75,7 +71,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .hdate svg{width:12px;height:12px}
 .hplay{width:100%;background:linear-gradient(110deg,#a855f7,#7935bd);border:1px solid #c58aff;border-radius:11px;color:#fff;padding:9px 12px;font-weight:800;font-size:12px;margin-top:4px}
 
-/* Карточки */
+/* КАРТОЧКИ */
 .stream{background:var(--panel);border:1px solid #30253d;border-radius:23px;padding:12px;margin-bottom:16px;overflow:hidden;box-shadow:0 8px 25px #00000025}
 .cover-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,#493078 0%,transparent 42%),radial-gradient(ellipse at 80% 30%,#69228e 0%,transparent 45%),linear-gradient(135deg,#10182a,#241034)}
 .cover-wrap img{width:100%;height:100%;display:block;object-fit:cover}
@@ -90,25 +86,47 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .stream-bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 .watch-button{background:linear-gradient(110deg,#a855f7,#7935bd);border:1px solid #c58aff;border-radius:14px;color:white;padding:12px 18px;font-weight:800;font-size:14px;box-shadow:0 4px 15px #8e3bd535;display:inline-flex;align-items:center;gap:7px}
 .watch-button svg{width:14px;height:14px}
-.watch-button:active{transform:scale(.96)}
 .lock-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(110deg,#ffc83d,#ffb020);color:#1a1327;font-size:10px;font-weight:900;padding:4px 9px;border-radius:8px;margin-left:8px;vertical-align:middle;letter-spacing:.3px}
 .lock-badge svg{width:11px;height:11px}
 
-/* Профиль */
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}
-.stat strong{display:block;font-size:25px;color:#d88aff}
-.stat span{font-size:11px;color:var(--muted)}
-.profile-card{background:linear-gradient(140deg,#29133c,#151521);border:1px solid #53306c;border-radius:20px;padding:22px;margin-bottom:16px}
-.avatar{width:65px;height:65px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#9333ea,#db2777);margin-bottom:14px;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
-.profile-card h2{margin-bottom:5px}.profile-card p{color:var(--muted);font-size:12px}
-.progress{height:8px;background:#30223f;border-radius:20px;overflow:hidden;margin:13px 0 7px}
-.progress div{height:100%;width:0%;background:linear-gradient(90deg,#9333ea,#e879f9);transition:width .4s ease}
-.rank-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#a855f7,#d946ef);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;margin-bottom:8px}
-.rank-badge svg{width:12px;height:12px}
+/* ПРОФИЛЬ */
+.prof-wrap{padding:6px 0 20px}
+.prof-card{position:relative;background:linear-gradient(160deg,#17121f 0%,#0e0b16 100%);border:1px solid #3a2145;border-radius:28px;padding:24px 22px 26px;overflow:hidden;box-shadow:0 20px 60px #00000080,0 0 40px #a855f715}
+.prof-glow{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#a855f755 0%,transparent 70%);top:-90px;right:-70px;filter:blur(40px);pointer-events:none}
+.prof-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;position:relative;z-index:1}
+.prof-avatar-wrap{position:relative;flex-shrink:0}
+.prof-avatar{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8b5cf6,#a855f7);overflow:hidden;border:3px solid #ff8a5c;box-shadow:0 0 25px #a855f755}
+.prof-avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.prof-badge{position:absolute;bottom:-2px;left:-2px;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#ff8a5c,#c2410c);display:grid;place-items:center;border:2px solid #17121f;box-shadow:0 4px 10px #00000066}
+.prof-badge svg{width:14px;height:14px;color:#fff}
+.prof-info{flex:1;min-width:0}
+.prof-name{font-size:24px;font-weight:900;margin:0 0 4px;line-height:1.1;overflow-wrap:anywhere}
+.prof-nick{font-size:13px;color:#b8a9cc;margin-bottom:6px}
+.prof-online{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#c9c2d6}
+.prof-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+.prof-level-row{display:flex;align-items:center;gap:16px;margin-bottom:18px;position:relative;z-index:1}
+.prof-level-label{font-size:26px;font-weight:900;letter-spacing:-0.5px}
+.prof-level-num{font-size:30px;font-weight:900;background:linear-gradient(135deg,#3a3a3a,#1f1f1f);color:#fff;padding:6px 18px;border-radius:12px;min-width:60px;text-align:center;box-shadow:0 4px 12px #00000066,0 0 0 1px #ffffff12 inset}
+.prof-rank-row{display:flex;align-items:center;gap:14px;margin-bottom:22px;position:relative;z-index:1}
+.prof-rank-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#64748b,#475569);display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 18px #00000055}
+.prof-rank-icon svg{width:22px;height:22px;color:#fff}
+.prof-rank-body{flex:1;min-width:0}
+.prof-rank-name{font-size:16px;font-weight:800;margin-bottom:6px}
+.prof-rank-bar{height:8px;background:#241a2e;border-radius:20px;overflow:hidden;margin-bottom:6px}
+.prof-rank-bar div{height:100%;width:0%;background:linear-gradient(90deg,#ffc83d,#ff8a5c);border-radius:20px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.prof-rank-sub{font-size:12px;color:#8a7da0}
+.prof-edit-btn{width:100%;background:linear-gradient(110deg,#be123c,#9f1239);border:1px solid #e11d48;border-radius:16px;color:#fff;padding:15px;font-weight:800;font-size:15px;margin-bottom:24px;box-shadow:0 8px 22px #be123c44;position:relative;z-index:1}
+.prof-edit-btn:active{transform:scale(.97)}
+.prof-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;position:relative;z-index:1}
+.prof-stat strong{display:block;font-size:26px;font-weight:900;color:#fff;line-height:1;margin-bottom:5px}
+.prof-stat span{font-size:10px;color:#8a7da0;text-transform:uppercase;letter-spacing:0.6px;font-weight:700}
+.prof-progress-section{position:relative;z-index:1}
+.prof-progress-label{font-size:11px;color:#8a7da0;text-transform:uppercase;letter-spacing:0.8px;font-weight:700;margin-bottom:10px}
+.prof-progress-bar{height:14px;background:#241a2e;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #ffffff08 inset}
+.prof-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#7c3aed 0%,#a855f7 30%,#22c55e 100%);border-radius:20px;transition:width .6s cubic-bezier(.22,1,.36,1);box-shadow:0 0 12px #a855f788}
+.prof-progress-ends{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#8a7da0;font-weight:700}
 
-/* Навигация */
+/* НАВИГАЦИЯ */
 .nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:100;max-width:626px;margin:0 auto;display:flex;align-items:center;justify-content:space-around;gap:5px;padding:8px 7px;background:rgba(24,19,32,.92);border:1px solid rgba(183,117,255,.25);border-radius:24px;box-shadow:0 8px 35px rgba(0,0,0,.45)}
 .nav button{flex:1;min-width:0;height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:17px;background:transparent;color:#93899f;font-size:10px;font-weight:650}
 .nav button .ico{width:21px;height:21px;display:block}
@@ -117,7 +135,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .back{border:0;background:none;color:#d9a5ff;padding:8px 0 17px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .back svg{width:14px;height:14px}
 
-/* Просмотр */
+/* ПРОСМОТР */
 .watch-player{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:14px}
 .watch-player iframe,.watch-player video{width:100%;height:100%;display:block;border:0}
 .watch-title{font-size:19px;line-height:1.3;font-weight:800;margin:0 0 8px;overflow-wrap:anywhere}
@@ -125,17 +143,14 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .watch-date svg{width:13px;height:13px}
 .watch-actions{display:flex;gap:10px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
 .watch-actions::-webkit-scrollbar{display:none}
-.action-chip{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:22px;color:#e6e2f0;padding:10px 16px;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;transition:all .2s ease;position:relative;overflow:hidden}
+.action-chip{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:22px;color:#e6e2f0;padding:10px 16px;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;position:relative;overflow:hidden}
 .action-chip svg{width:18px;height:18px;transition:transform .3s ease}
 .action-chip.selected{background:#a855f72b;border-color:#a855f7;color:#e5b7ff}
 .action-chip.dislike.selected{background:#ef44442b;border-color:#ef4444;color:#ff8a9a}
-.action-chip:active{transform:scale(.94)}
 .action-chip.burst::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#a855f788 0%,transparent 60%);animation:burstAnim .55s ease-out}
 @keyframes burstAnim{0%{transform:scale(0);opacity:1}100%{transform:scale(2.5);opacity:0}}
 .action-chip.liked svg{animation:likeBounce .55s cubic-bezier(.34,1.56,.64,1)}
 @keyframes likeBounce{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.5) rotate(-15deg)}60%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
-.action-chip.dislike.selected svg{animation:dislikeShake .5s ease}
-@keyframes dislikeShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-8deg)}50%{transform:translateX(4px) rotate(8deg)}75%{transform:translateX(-3px) rotate(-4deg)}}
 .floating-heart{position:absolute;font-size:20px;pointer-events:none;animation:floatUp .9s ease-out forwards;z-index:10}
 @keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-70px) scale(1.8)}}
 .open-comments-btn{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font-size:14px;font-weight:700;margin-bottom:10px}
@@ -144,7 +159,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .open-comments-btn .arrow{color:#d9a5ff}
 .player-note{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0 14px}
 
-/* Экран "Доступ закрыт" */
+/* ДОСТУП ЗАКРЫТ */
 .locked-screen{text-align:center;padding:60px 24px 40px;display:flex;flex-direction:column;align-items:center}
 .locked-emblem{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#d946ef,#7a1f5c);display:grid;place-items:center;margin-bottom:24px;position:relative;box-shadow:0 0 60px #a855f766,0 0 0 1px #ffffff22 inset;animation:emblemFloat 3s ease-in-out infinite}
 @keyframes emblemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -155,10 +170,9 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .locked-screen p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 28px;max-width:340px}
 .buy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(110deg,#a855f7,#d946ef);border:1px solid #e5b7ff;border-radius:18px;color:#fff;padding:16px 28px;font-weight:900;font-size:16px;box-shadow:0 10px 30px #a855f755;text-decoration:none}
 .buy-btn svg{width:18px;height:18px}
-.buy-btn:active{transform:scale(.96)}
 .locked-hint{margin-top:20px;font-size:12px;color:#7d7191}
 
-/* Bottom sheet */
+/* BOTTOM SHEET */
 .sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:200}
 .sheet-overlay.open{opacity:1;pointer-events:auto}
 .bottom-sheet{position:fixed;left:0;right:0;bottom:0;max-width:650px;margin:0 auto;background:var(--panel);border-radius:24px 24px 0 0;border-top:1px solid rgba(183,117,255,.35);box-shadow:0 -10px 40px rgba(0,0,0,.5);transform:translateY(100%);transition:transform .32s cubic-bezier(.22,1,.36,1);z-index:201;display:flex;flex-direction:column;max-height:85vh}
@@ -179,13 +193,11 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .comment-message{font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
 .comment-input-row{display:flex;gap:8px;padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel);flex-shrink:0;align-items:flex-end}
 .comment-input-row textarea{flex:1;min-height:44px;max-height:120px;resize:none;background:#211b30;border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:white;outline:none;font-size:14px;line-height:1.4}
-.comment-input-row textarea:focus{border-color:var(--purple)}
 .comment-send-btn{background:linear-gradient(110deg,#a855f7,#8037c5);border:1px solid #c58aff;border-radius:14px;color:white;padding:0 16px;height:44px;font-weight:800;font-size:14px;flex-shrink:0;display:grid;place-items:center}
 .comment-send-btn svg{width:18px;height:18px}
-.comment-send-btn:disabled{opacity:.5}
 .sheet-empty{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}
 
-/* Снег */
+/* СНЕГ */
 .snow-container{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .snowflake{position:absolute;top:-10px;color:#fff;user-select:none;pointer-events:none;opacity:.85;text-shadow:0 0 6px rgba(200,220,255,.7);animation:snowFall linear infinite}
 @keyframes snowFall{0%{transform:translateY(-10px) translateX(0) rotate(0deg);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translateY(105vh) translateX(var(--drift,20px)) rotate(360deg);opacity:0}}
@@ -194,9 +206,8 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 <body>
 <div class="snow-container" id="snowContainer"></div>
 
-<!-- SVG-иконки (определения) -->
+<!-- SVG-ИКОНКИ -->
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
   <symbol id="i-play-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
   <symbol id="i-like" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
@@ -208,7 +219,6 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
   <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-shield-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3zm-2 14-3-3 1.4-1.4L10 13.2l4.6-4.6L16 10l-6 6z"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-fire" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s-2 3-2 6c0-1 1-3 1-3s-1 4 2 6c0-2 1-3 1-3s2 3 2 6c0 4-3 7-6 7s-6-3-6-7c0-2 1-5 3-7 0 0 0 2 1 3 0-3 4-6 4-8z"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2zM19 14l.8 2.7L22.5 17.5l-2.7.8L19 21l-.8-2.7L15.5 17.5l2.7-.8L19 14zM5 14l.8 2.7L8.5 17.5l-2.7.8L5 21l-.8-2.7L1.5 17.5l2.7-.8L5 14z"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -216,8 +226,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
   <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-gem" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9l4-6zm.5 2L4 8h4.5L6.5 5zm3 0L7 8h4L9.5 5zm5 0L12 8h4l-1.5-3zm3 0L17 8h4l-2.5-3zM4.7 10l4.8 7.6L7.5 10H4.7zm4.8 0L12 18.5 14.5 10h-5zm6.5 0-2 7.6L19.3 10H16z"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-  <symbol id="i-lock-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v4H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2V7a5 5 0 0 0-5-5zm-3 9V7a3 3 0 0 1 6 0v4H9z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 </svg>
 
 <div class="app">
@@ -236,48 +245,32 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
       <h1 class="home-hero-title">Твой <span>кинотеатр</span> со стримами</h1>
       <p class="home-hero-sub">ИРЛ приколы со стримов. Полные записи — для подписчиков приватки.</p>
       <div class="home-hero-actions">
-        <button class="hero-btn-primary" onclick="showScreen('youtube')">
-          <svg class="ico" width="16" height="16"><use href="#i-play-fill"/></svg> Смотреть
-        </button>
-        <button class="hero-btn-secondary" onclick="showScreen('full')">
-          <svg class="ico" width="16" height="16"><use href="#i-shield-fill"/></svg> Записи
-        </button>
+        <button class="hero-btn-primary" onclick="showScreen('youtube')"><svg class="ico" width="16" height="16"><use href="#i-play-fill"/></svg> Смотреть</button>
+        <button class="hero-btn-secondary" onclick="showScreen('full')"><svg class="ico" width="16" height="16"><use href="#i-shield-fill"/></svg> Записи</button>
       </div>
     </div>
   </div>
 
   <div class="tile-grid">
     <div class="tile irl" onclick="showScreen('youtube')">
-      <div class="tile-icon"><svg class="ico" width="20" height="20"><use href="#i-video"/></svg></div>
-      <div>
-        <div class="tile-title">ИРЛ приколы</div>
-        <div class="tile-sub">Нарезки со стримов</div>
-      </div>
-      <div class="tile-arrow"><svg class="ico" width="13" height="13"><use href="#i-arrow-right"/></svg></div>
+      <div class="tile-icon"><svg class="ico"><use href="#i-video"/></svg></div>
+      <div><div class="tile-title">ИРЛ приколы</div><div class="tile-sub">Нарезки со стримов</div></div>
+      <div class="tile-arrow"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
     </div>
     <div class="tile priv" onclick="showScreen('full')">
-      <div class="tile-icon"><svg class="ico" width="20" height="20"><use href="#i-shield"/></svg></div>
-      <div>
-        <div class="tile-title">Записи</div>
-        <div class="tile-sub">Полные стримы</div>
-      </div>
-      <div class="tile-arrow"><svg class="ico" width="13" height="13"><use href="#i-arrow-right"/></svg></div>
+      <div class="tile-icon"><svg class="ico"><use href="#i-shield"/></svg></div>
+      <div><div class="tile-title">Записи</div><div class="tile-sub">Полные стримы</div></div>
+      <div class="tile-arrow"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
     </div>
     <div class="tile profile" onclick="showScreen('profile')">
-      <div class="tile-icon"><svg class="ico" width="20" height="20"><use href="#i-user"/></svg></div>
-      <div>
-        <div class="tile-title">Профиль</div>
-        <div class="tile-sub">Ранг и XP</div>
-      </div>
-      <div class="tile-arrow"><svg class="ico" width="13" height="13"><use href="#i-arrow-right"/></svg></div>
+      <div class="tile-icon"><svg class="ico"><use href="#i-user"/></svg></div>
+      <div><div class="tile-title">Профиль</div><div class="tile-sub">Ранг и XP</div></div>
+      <div class="tile-arrow"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
     </div>
     <div class="tile new" onclick="showScreen('youtube')">
-      <div class="tile-icon"><svg class="ico" width="20" height="20"><use href="#i-sparkles"/></svg></div>
-      <div>
-        <div class="tile-title">Новинки</div>
-        <div class="tile-sub">Свежие видео</div>
-      </div>
-      <div class="tile-arrow"><svg class="ico" width="13" height="13"><use href="#i-arrow-right"/></svg></div>
+      <div class="tile-icon"><svg class="ico"><use href="#i-sparkles"/></svg></div>
+      <div><div class="tile-title">Новинки</div><div class="tile-sub">Свежие видео</div></div>
+      <div class="tile-arrow"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
     </div>
   </div>
 
@@ -306,22 +299,46 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 </section>
 
 <section class="screen" id="profile">
-  <h1>Профиль</h1>
-  <p class="subtitle">Твоя статистика в архиве.</p>
-  <div class="profile-card">
-    <div class="avatar" id="profileAvatar"><svg class="ico" width="30" height="30"><use href="#i-user"/></svg></div>
-    <h2 id="profileName">Зритель NEUKWEB</h2>
-    <span class="rank-badge" id="rankBadge"><svg class="ico"><use href="#i-star"/></svg><span id="rankName">Новичок</span></span>
-    <div class="progress"><div id="xpBar"></div></div>
-    <small id="xpText">0 XP до следующего ранга</small>
+  <div class="prof-wrap">
+    <div class="prof-card">
+      <div class="prof-glow"></div>
+      <div class="prof-header">
+        <div class="prof-avatar-wrap">
+          <div class="prof-avatar" id="profileAvatar">B</div>
+          <div class="prof-badge" id="profileBadge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/></svg></div>
+        </div>
+        <div class="prof-info">
+          <h2 class="prof-name" id="profileName">Зритель NEUKWEB</h2>
+          <div class="prof-nick" id="profileNick">@neukweb</div>
+          <div class="prof-online"><span class="prof-dot"></span> В сети</div>
+        </div>
+      </div>
+      <div class="prof-level-row">
+        <div class="prof-level-label">Уровень</div>
+        <div class="prof-level-num" id="levelCount">1</div>
+      </div>
+      <div class="prof-rank-row">
+        <div class="prof-rank-icon" id="rankIcon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="prof-rank-body">
+          <div class="prof-rank-name" id="rankName">Новичок</div>
+          <div class="prof-rank-bar"><div id="xpBar"></div></div>
+          <div class="prof-rank-sub" id="xpText">0 XP до следующего ранга</div>
+        </div>
+      </div>
+      <button class="prof-edit-btn" onclick="showScreen('youtube')">Смотреть архив</button>
+      <div class="prof-stats">
+        <div class="prof-stat"><strong id="watchedCount">0</strong><span>Просмотрено</span></div>
+        <div class="prof-stat"><strong id="xpCount">0</strong><span>Всего XP</span></div>
+        <div class="prof-stat"><strong id="likesCount">0</strong><span>Лайков</span></div>
+        <div class="prof-stat"><strong id="commentsCount">0</strong><span>Комментов</span></div>
+      </div>
+      <div class="prof-progress-section">
+        <div class="prof-progress-label">Прогресс до максимального ранга</div>
+        <div class="prof-progress-bar"><div class="prof-progress-fill" id="rankProgressBar"></div></div>
+        <div class="prof-progress-ends"><span>1</span><span id="rankProgressPct">0%</span></div>
+      </div>
+    </div>
   </div>
-  <div class="stat-grid">
-    <div class="stat"><strong id="watchedCount">0</strong><span>Просмотрено</span></div>
-    <div class="stat"><strong id="xpCount">0</strong><span>Всего XP</span></div>
-    <div class="stat"><strong id="likesCount">0</strong><span>Лайков</span></div>
-    <div class="stat"><strong id="commentsCount">0</strong><span>Комментариев</span></div>
-  </div>
-  <p class="player-note" style="margin-top:17px">XP за активность: +5 просмотр, +10 лайк, +15 комментарий.</p>
 </section>
 
 <section class="screen" id="watch">
@@ -331,15 +348,9 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
   <h1 class="watch-title" id="watchTitle">Просмотр</h1>
   <div class="watch-date" id="watchDate"></div>
   <div class="watch-actions">
-    <button class="action-chip" id="likeBtn" onclick="toggleVote('like', event)">
-      <svg class="ico"><use href="#i-like"/></svg><span id="likeCount">0</span>
-    </button>
-    <button class="action-chip dislike" id="dislikeBtn" onclick="toggleVote('dislike', event)">
-      <svg class="ico"><use href="#i-dislike"/></svg><span id="dislikeCount">0</span>
-    </button>
-    <button class="action-chip" onclick="openComments()">
-      <svg class="ico"><use href="#i-comment"/></svg><span id="commentCount">0</span>
-    </button>
+    <button class="action-chip" id="likeBtn" onclick="toggleVote('like', event)"><svg class="ico"><use href="#i-like"/></svg><span id="likeCount">0</span></button>
+    <button class="action-chip dislike" id="dislikeBtn" onclick="toggleVote('dislike', event)"><svg class="ico"><use href="#i-dislike"/></svg><span id="dislikeCount">0</span></button>
+    <button class="action-chip" onclick="openComments()"><svg class="ico"><use href="#i-comment"/></svg><span id="commentCount">0</span></button>
   </div>
   <button class="open-comments-btn" onclick="openComments()">
     <span class="left"><svg class="ico"><use href="#i-comment"/></svg> Комментарии (<span id="commentCountBtn">0</span>)</span>
@@ -350,18 +361,10 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 </div>
 
 <nav class="nav">
-  <button class="active" data-screen="home" onclick="showScreen('home')">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></span>Главная
-  </button>
-  <button data-screen="youtube" onclick="showScreen('youtube')">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>ИРЛ
-  </button>
-  <button data-screen="full" onclick="showScreen('full')">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>Записи
-  </button>
-  <button data-screen="profile" onclick="showScreen('profile')">
-    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Профиль
-  </button>
+  <button class="active" data-screen="home" onclick="showScreen('home')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg></span>Главная</button>
+  <button data-screen="youtube" onclick="showScreen('youtube')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>ИРЛ</button>
+  <button data-screen="full" onclick="showScreen('full')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>Записи</button>
+  <button data-screen="profile" onclick="showScreen('profile')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Профиль</button>
 </nav>
 
 <div class="sheet-overlay" id="sheetOverlay" onclick="closeComments()"></div>
@@ -390,17 +393,20 @@ const youtubeVideos = [
   { id:"yt-2", title:"Ирл Приколы с 4 девчонками", date:"2026-12-16T18:00:00Z", youtubeId:"Ia7Z23C4kNw", likes:0, dislikes:0, views:0, tags:["смешное"] },
   { id:"yt-3", title:"Ирл Пртколы Тарелочник", date:"2026-12-14T18:00:00Z", youtubeId:"g6mBhGJ8D8o", likes:0, dislikes:0, views:0, tags:["CS2"] }
 ].map(function(v) {
-  if (!v.thumbnail && v.youtubeId) {
-    v.thumbnail = "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
-  }
+  if (!v.thumbnail && v.youtubeId) v.thumbnail = "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
   return v;
 });
+
 const fullVideos = [
-  { id:"full-1", title:"Полная запись стрима неука", date:"2026-12-21T18:00:00Z", url:"https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/c7c5e8ac-5714-41d1-9928-e7aa05dad417/0.m3u8", likes:0, dislikes:0, views:0, tags:["NEUK","полная"] }
+  { id:"full-1", title:"Полная запись стрима неука", date:"2026-12-21T18:00:00Z", url:"https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/c7c5e8ac-5714-41d1-9928-e7aa05dad417/0.m3u8", thumbnail:"", likes:0, dislikes:0, views:0, tags:["NEUK","полная"] }
 ];
+
 const RANKS = [
-  { name:"пачан", xp:0 }, { name:"Зритель", xp:100 }, { name:"Фанат", xp:300 },
-  { name:"Легенда", xp:700 }, { name:"NEUK-мастер", xp:1500 }
+  { name:"Новичок", xp:0 },
+  { name:"Зритель", xp:100 },
+  { name:"Фанат", xp:300 },
+  { name:"Легенда", xp:700 },
+  { name:"NEUK-мастер", xp:1500 }
 ];
 
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -503,17 +509,9 @@ function card(v, isFull) {
 
 function renderHome() {
   var trendEl = document.getElementById("homeTrending");
-  if (trendEl) {
-    trendEl.innerHTML = youtubeVideos.length
-      ? youtubeVideos.map(hcard).join("")
-      : '<div class="empty">Видео пока нет.</div>';
-  }
+  if (trendEl) trendEl.innerHTML = youtubeVideos.length ? youtubeVideos.map(hcard).join("") : '<div class="empty">Видео пока нет.</div>';
   var latestEl = document.getElementById("homeLatest");
-  if (latestEl) {
-    latestEl.innerHTML = youtubeVideos.length
-      ? youtubeVideos.slice(0,2).map(function(v){return card(v,false);}).join("")
-      : '<div class="empty">Видео пока нет.</div>';
-  }
+  if (latestEl) latestEl.innerHTML = youtubeVideos.length ? youtubeVideos.slice(0,2).map(function(v){return card(v,false);}).join("") : '<div class="empty">Видео пока нет.</div>';
 }
 
 function renderYouTube() {
@@ -550,25 +548,51 @@ function getRank(x) {
   for (var i=0;i<RANKS.length;i++) { if (x >= RANKS[i].xp) r = RANKS[i]; if (x < RANKS[i].xp) { next = RANKS[i]; break; } }
   return { current: r, next: next };
 }
+
 function renderProfile() {
   var r = getRank(xp), pct = 100, rem = 0;
   if (r.next) { pct = ((xp - r.current.xp) / (r.next.xp - r.current.xp)) * 100; rem = r.next.xp - xp; }
+  var level = 10 + RANKS.indexOf(r.current) + 1;
+  var maxXP = RANKS[RANKS.length - 1].xp;
+  var totalPct = Math.min(100, Math.round((xp / maxXP) * 100));
+
   var map = {
     watchedCount: watchedVideos.length, xpCount: xp, likesCount: likedVideos.length,
-    commentsCount: commentCount, rankName: r.current.name,
-    xpText: r.next ? (rem + " XP до ранга «" + r.next.name + "»") : "Максимальный ранг!"
+    commentsCount: commentCount, rankName: r.current.name, levelCount: level,
+    xpText: r.next ? (rem + " XP до ранга «" + r.next.name + "»") : "Максимальный ранг достигнут",
+    rankProgressPct: totalPct + "%"
   };
   for (var id in map) { var el = document.getElementById(id); if (el) el.textContent = map[id]; }
+
   var bar = document.getElementById("xpBar"); if (bar) bar.style.width = pct + "%";
+  var totalBar = document.getElementById("rankProgressBar"); if (totalBar) totalBar.style.width = totalPct + "%";
+
+  var rankIcon = document.getElementById("rankIcon");
+  if (rankIcon) {
+    var gradients = [
+      "linear-gradient(135deg,#64748b,#475569)",
+      "linear-gradient(135deg,#22c55e,#15803d)",
+      "linear-gradient(135deg,#3b82f6,#1d4ed8)",
+      "linear-gradient(135deg,#ff8a5c,#b91c1c)",
+      "linear-gradient(135deg,#ffc83d,#f59e0b)"
+    ];
+    rankIcon.style.background = gradients[Math.min(RANKS.indexOf(r.current), 4)];
+  }
+
   var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-  var nameEl = document.getElementById("profileName"), avEl = document.getElementById("profileAvatar");
+  var nameEl = document.getElementById("profileName");
+  var nickEl = document.getElementById("profileNick");
+  var avEl = document.getElementById("profileAvatar");
   if (user) {
     var fn = [user.first_name, user.last_name].filter(Boolean).join(" ");
     if (nameEl) nameEl.textContent = fn || "Зритель NEUKWEB";
+    if (nickEl) nickEl.textContent = "@" + (user.username || "neukweb");
     if (avEl) {
       if (user.photo_url) avEl.innerHTML = '<img src="'+escapeHTML(user.photo_url)+'" alt="">';
-      else avEl.innerHTML = '<svg class="ico" width="30" height="30"><use href="#i-user"/></svg>';
+      else avEl.textContent = (user.first_name||"З").trim().charAt(0).toUpperCase();
     }
+  } else {
+    if (nickEl) nickEl.textContent = "@neukweb";
   }
 }
 
@@ -617,11 +641,11 @@ function updateReactions() {
   if (cc) cc.textContent = cnt; if (ccb) ccb.textContent = cnt;
   if (lb) {
     lb.classList.toggle("selected", vote === "like");
-    lb.querySelector("use").setAttribute("href", vote === "like" ? "#i-like-fill" : "#i-like");
+    var use = lb.querySelector("use"); if (use) use.setAttribute("href", vote === "like" ? "#i-like-fill" : "#i-like");
   }
   if (db) {
     db.classList.toggle("selected", vote === "dislike");
-    db.querySelector("use").setAttribute("href", vote === "dislike" ? "#i-dislike-fill" : "#i-dislike");
+    var use2 = db.querySelector("use"); if (use2) use2.setAttribute("href", vote === "dislike" ? "#i-dislike-fill" : "#i-dislike");
   }
 }
 

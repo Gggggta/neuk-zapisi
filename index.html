@@ -552,13 +552,21 @@ function getRank(x) {
 function renderProfile() {
   var r = getRank(xp), pct = 100, rem = 0;
   if (r.next) { pct = ((xp - r.current.xp) / (r.next.xp - r.current.xp)) * 100; rem = r.next.xp - xp; }
-  var level = 10 + RANKS.indexOf(r.current) + 1;
+
+  /* Уровень = 1 + XP / 100 (каждые 100 XP = новый уровень) */
+  var level = Math.floor(xp / 100) + 1;
+
+  /* Общий прогресс до максимального ранга */
   var maxXP = RANKS[RANKS.length - 1].xp;
   var totalPct = Math.min(100, Math.round((xp / maxXP) * 100));
 
   var map = {
-    watchedCount: watchedVideos.length, xpCount: xp, likesCount: likedVideos.length,
-    commentsCount: commentCount, rankName: r.current.name, levelCount: level,
+    watchedCount: watchedVideos.length,
+    xpCount: xp,
+    likesCount: likedVideos.length,
+    commentsCount: commentCount,
+    rankName: r.current.name,
+    levelCount: level,
     xpText: r.next ? (rem + " XP до ранга «" + r.next.name + "»") : "Максимальный ранг достигнут",
     rankProgressPct: totalPct + "%"
   };
@@ -567,14 +575,15 @@ function renderProfile() {
   var bar = document.getElementById("xpBar"); if (bar) bar.style.width = pct + "%";
   var totalBar = document.getElementById("rankProgressBar"); if (totalBar) totalBar.style.width = totalPct + "%";
 
+  /* Цвет иконки ранга зависит от ранга */
   var rankIcon = document.getElementById("rankIcon");
   if (rankIcon) {
     var gradients = [
-      "linear-gradient(135deg,#64748b,#475569)",
-      "linear-gradient(135deg,#22c55e,#15803d)",
-      "linear-gradient(135deg,#3b82f6,#1d4ed8)",
-      "linear-gradient(135deg,#ff8a5c,#b91c1c)",
-      "linear-gradient(135deg,#ffc83d,#f59e0b)"
+      "linear-gradient(135deg,#64748b,#475569)",   // Новичок — серый
+      "linear-gradient(135deg,#22c55e,#15803d)",   // Зритель — зелёный
+      "linear-gradient(135deg,#3b82f6,#1d4ed8)",   // Фанат — синий
+      "linear-gradient(135deg,#ff8a5c,#b91c1c)",   // Легенда — оранжево-красный
+      "linear-gradient(135deg,#ffc83d,#f59e0b)"    // NEUK-мастер — золото
     ];
     rankIcon.style.background = gradients[Math.min(RANKS.indexOf(r.current), 4)];
   }

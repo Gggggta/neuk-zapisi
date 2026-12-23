@@ -26,14 +26,14 @@ h1{font-size:29px;margin:5px 0 8px}h2{font-size:20px;margin:0 0 15px}
 svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 
 /* ГЛАВНАЯ */
-.home-hero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px;box-shadow:0 20px 50px #00000070}
+.home-hero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:28px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px;box-shadow:0 20px 50px #00000070}
 .home-hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 25% 15%,#5d2b9a 0%,transparent 55%),radial-gradient(circle at 85% 85%,#7a1f5c 0%,transparent 50%),linear-gradient(160deg,#1a0f2e 0%,#0d0a1a 100%);z-index:0}
 .home-hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85) 100%)}
 .home-hero-glow{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#a855f788 0%,transparent 70%);top:-60px;right:-40px;filter:blur(30px);z-index:1;animation:heroGlow 6s ease-in-out infinite}
 @keyframes heroGlow{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
 .home-hero-content{position:relative;z-index:2}
 .home-hero-kicker{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(110deg,#ffc83d,#ffb020);color:#1a1327;padding:5px 11px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:14px}
-.home-hero-title{font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-1.2px;margin:0 0 10px;max-width:280px}
+.home-hero-title{font-size:32px;line-height:1.05;font-weight:900;letter-spacing:-1.2px;margin:0 0 10px;max-width:280px}
 .home-hero-title span{background:linear-gradient(110deg,#a855f7,#d946ef,#ffc83d);-webkit-background-clip:text;background-clip:text;color:transparent}
 .home-hero-sub{color:#c9c2d6;font-size:13px;line-height:1.5;margin:0 0 20px;max-width:300px}
 .home-hero-actions{display:flex;gap:10px;flex-wrap:wrap}
@@ -278,46 +278,22 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 @keyframes snowFall{0%{transform:translateY(-10px) translateX(0) rotate(0deg);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translateY(105vh) translateX(var(--drift,20px)) rotate(360deg);opacity:0}}
 
 /* === ЧЕЛОВЕЧЕК НА БАННЕРЕ === */
-.hero-character-wrap{
-  position:relative;
-  height:0;
-  z-index:10;
-  pointer-events:none;
-}
-.hero-character{
-  position:absolute;
-  right:6%;
-  bottom:-115px;
-  height:290px;
-  width:auto;
-  object-fit:contain;
-  filter:drop-shadow(0 14px 24px rgba(0,0,0,.6));
-  transform-origin:50% 18%;
-  animation:charSwing 4s ease-in-out infinite;
-  pointer-events:none;
-  user-select:none;
-  z-index:10;
-}
-@keyframes charSwing{
-  0%,100%{transform:rotate(0deg)}
-  25%{transform:rotate(1.5deg)}
-  75%{transform:rotate(-1.5deg)}
-}
-#home .home-hero{
-  margin-top:38px;
-  position:relative;
-}
-#home .home-hero::before{
-  content:"";
-  position:absolute;
-  top:0;left:0;right:0;
-  height:8px;
-  background:linear-gradient(90deg,transparent,#a855f733 20%,#ffc83d88 50%,#a855f733 80%,transparent);
-  border-radius:28px 28px 0 0;
-  z-index:3;
-  pointer-events:none;
-  box-shadow:0 2px 18px #ffc83d55;
-}
+.hero-character-wrap{position:relative;height:0;z-index:10;pointer-events:none}
+.hero-character{position:absolute;right:6%;bottom:-70px;height:260px;width:auto;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(0,0,0,.6));transform-origin:50% 18%;animation:charSwing 4s ease-in-out infinite;pointer-events:none;user-select:none;z-index:10}
+@keyframes charSwing{0%,100%{transform:rotate(0deg)}25%{transform:rotate(1.5deg)}75%{transform:rotate(-1.5deg)}}
+#home .home-hero{margin-top:78px;position:relative}
+#home .home-hero::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,transparent,#a855f733 20%,#ffc83d88 50%,#a855f733 80%,transparent);border-radius:28px 28px 0 0;z-index:3;pointer-events:none;box-shadow:0 2px 18px #ffc83d55}
+
+/* === МАЛЕНЬКИЕ ПЛАВАЮЩИЕ NEUKWEB === */
+.hero-bg-text{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none;border-radius:28px}
+.hero-bg-text span{position:absolute;left:var(--x);top:var(--y);font-size:13px;font-weight:800;letter-spacing:2px;color:rgba(255,255,255,.08);text-transform:uppercase;white-space:nowrap;animation:bgTextFloat var(--dur) ease-in-out infinite;animation-delay:var(--delay);transform-origin:center;will-change:transform,opacity}
+@keyframes bgTextFloat{0%{transform:translate(0,0) rotate(var(--rot,0deg));opacity:.4}25%{transform:translate(10px,-8px) rotate(calc(var(--rot,0deg) + 3deg));opacity:.8}50%{transform:translate(-6px,-16px) rotate(calc(var(--rot,0deg) - 3deg));opacity:.5}75%{transform:translate(-12px,-6px) rotate(calc(var(--rot,0deg) + 2deg));opacity:.75}100%{transform:translate(0,0) rotate(var(--rot,0deg));opacity:.4}}
+
+/* === ИЛЬЯ ЛЕЖИТ НА ПЛЕЕРЕ === */
+.watch-character-wrap{position:relative;height:0;z-index:10;pointer-events:none}
+.watch-character{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:92%;max-width:560px;height:auto;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55));pointer-events:none;user-select:none;z-index:10;animation:charLie 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes charLie{0%,100%{transform:translateX(-50%) translateY(0) rotate(0deg)}50%{transform:translateX(-50%) translateY(-4px) rotate(-0.4deg)}}
+.watch-player{position:relative;z-index:5}
 </style>
 </head>
 <body>
@@ -360,6 +336,22 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
   <div class="home-hero">
     <div class="home-hero-bg"></div>
     <div class="home-hero-glow"></div>
+
+    <div class="hero-bg-text" aria-hidden="true">
+      <span style="--x:5%;  --y:8%;  --dur:16s; --delay:0s;   --rot:-10deg">NEUKWEB</span>
+      <span style="--x:28%; --y:14%; --dur:20s; --delay:-3s;  --rot:6deg">NEUKWEB</span>
+      <span style="--x:52%; --y:6%;  --dur:14s; --delay:-7s;  --rot:-4deg">NEUKWEB</span>
+      <span style="--x:76%; --y:12%; --dur:18s; --delay:-2s;  --rot:9deg">NEUKWEB</span>
+      <span style="--x:12%; --y:34%; --dur:22s; --delay:-5s;  --rot:5deg">NEUKWEB</span>
+      <span style="--x:40%; --y:30%; --dur:15s; --delay:-9s;  --rot:-7deg">NEUKWEB</span>
+      <span style="--x:66%; --y:40%; --dur:19s; --delay:-4s;  --rot:8deg">NEUKWEB</span>
+      <span style="--x:88%; --y:48%; --dur:17s; --delay:-8s;  --rot:-6deg">NEUKWEB</span>
+      <span style="--x:6%;  --y:60%; --dur:21s; --delay:-1s;  --rot:7deg">NEUKWEB</span>
+      <span style="--x:32%; --y:66%; --dur:16s; --delay:-6s;  --rot:-5deg">NEUKWEB</span>
+      <span style="--x:58%; --y:72%; --dur:20s; --delay:-10s; --rot:4deg">NEUKWEB</span>
+      <span style="--x:82%; --y:78%; --dur:18s; --delay:-3s;  --rot:-8deg">NEUKWEB</span>
+    </div>
+
     <div class="home-hero-content">
       <div class="home-hero-kicker"><svg class="ico" width="12" height="12"><use href="#i-sparkles"/></svg> NEUKWEB</div>
       <h1 class="home-hero-title">Твой <span>кинотеатр</span> со стримами</h1>
@@ -464,6 +456,9 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 
 <section class="screen" id="watch">
   <button class="back" onclick="showScreen(previousScreen || 'youtube')"><svg class="ico"><use href="#i-arrow-left"/></svg> Назад</button>
+  <div class="watch-character-wrap">
+    <img class="watch-character" src="https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/84FE94E1-F107-4680-9CFD-6528FA0BE07A.png" alt="NEUKWEB">
+  </div>
   <div class="watch-player" id="playerWrap"></div>
   <p class="player-note" id="playerNote"></p>
   <h1 class="watch-title" id="watchTitle">Просмотр</h1>
@@ -782,7 +777,6 @@ function renderProfile() {
   applyCardCustomization();
 }
 
-/* === КАСТОМИЗАЦИЯ КАРТОЧКИ === */
 function applyCardCustomization() {
   var card = document.getElementById("profCard");
   if (!card) return;

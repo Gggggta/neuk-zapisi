@@ -142,7 +142,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 /* МОДАЛКА РЕДАКТИРОВАНИЯ ПРОФИЛЯ */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:300}
 .modal-overlay.open{opacity:1;pointer-events:auto}
-.edit-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.95);width:calc(100% - 32px);max-width:480px;background:linear-gradient(160deg,#1e1629,#131019);border:1px solid #4a2a63;border-radius:24px;padding:22px;box-shadow:0 30px 80px #000000cc;z-index:301;opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1)}
+.edit-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.95);width:calc(100% - 32px);max-width:480px;max-height:85vh;overflow-y:auto;background:linear-gradient(160deg,#1e1629,#131019);border:1px solid #4a2a63;border-radius:24px;padding:22px;box-shadow:0 30px 80px #000000cc;z-index:301;opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.22,1,.36,1)}
 .edit-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
 .edit-modal h3{margin:0 0 18px;font-size:18px;font-weight:900}
 .edit-avatar-preview{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:18px}
@@ -153,9 +153,49 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .edit-field input[type="text"]:focus{border-color:var(--purple)}
 .edit-file-btn{display:block;text-align:center;background:#211b30;border:1px dashed #6b4a8a;border-radius:12px;padding:14px;color:#d9a5ff;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s ease}
 .edit-file-btn:active{background:#2a2140}
-.edit-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.edit-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .edit-btn-cancel{background:#2a1f3a;border:1px solid #4a2a63;border-radius:14px;color:#fff;padding:13px;font-weight:800;font-size:14px}
 .edit-btn-save{background:linear-gradient(110deg,#a855f7,#d946ef);border:1px solid #e5b7ff;border-radius:14px;color:#fff;padding:13px;font-weight:800;font-size:14px;box-shadow:0 8px 22px #a855f755}
+
+/* === КАСТОМИЗАЦИЯ КАРТОЧКИ ПРОФИЛЯ === */
+.prof-card.theme-purple{background:linear-gradient(160deg,#2a123f 0%,#160a22 100%)}
+.prof-card.theme-blue{background:linear-gradient(160deg,#0f2540 0%,#07111d 100%)}
+.prof-card.theme-crimson{background:linear-gradient(160deg,#3a0f1e 0%,#17060c 100%)}
+.prof-card.theme-gold{background:linear-gradient(160deg,#3a2b0a 0%,#1a1204 100%)}
+.prof-card.theme-black{background:linear-gradient(160deg,#17121f 0%,#0e0b16 100%)}
+.prof-card.theme-emerald{background:linear-gradient(160deg,#0c2e22 0%,#05140e 100%)}
+
+.prof-card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit}
+.prof-card.pattern-stripes::before{background:repeating-linear-gradient(135deg,#ffffff0a 0px,#ffffff0a 2px,transparent 2px,transparent 14px)}
+.prof-card.pattern-dots::before{background-image:radial-gradient(#ffffff12 1.5px,transparent 1.5px);background-size:18px 18px}
+.prof-card.pattern-grid::before{background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:22px 22px}
+.prof-card.pattern-stars::before{background-image:radial-gradient(#ffffff2a 1px,transparent 1.5px),radial-gradient(#ffffff1a 1px,transparent 1.5px);background-size:40px 40px,70px 70px;background-position:0 0,20px 30px}
+.prof-card.pattern-none::before{display:none}
+
+.card-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:1}
+.card-snow span{position:absolute;top:-12px;color:#fff;font-size:12px;opacity:.75;animation:cardSnowFall linear infinite;text-shadow:0 0 4px rgba(200,220,255,.6)}
+@keyframes cardSnowFall{0%{transform:translateY(-12px) translateX(0) rotate(0);opacity:0}15%{opacity:.85}85%{opacity:.85}100%{transform:translateY(440px) translateX(var(--sway,20px)) rotate(360deg);opacity:0}}
+
+.prof-card.anim-glow{animation:cardGlow 3.5s ease-in-out infinite}
+@keyframes cardGlow{0%,100%{box-shadow:0 20px 60px #00000080,0 0 25px #a855f740}50%{box-shadow:0 20px 60px #00000080,0 0 55px #a855f799}}
+
+.prof-card.anim-pulse{animation:cardPulse 4s ease-in-out infinite}
+@keyframes cardPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+
+.prof-card.anim-shimmer{overflow:hidden}
+.prof-card.anim-shimmer::after{content:"";position:absolute;top:-50%;left:-60%;width:60%;height:200%;background:linear-gradient(110deg,transparent 20%,#ffffff22 50%,transparent 80%);transform:rotate(15deg);animation:cardShimmer 5s linear infinite;pointer-events:none;z-index:2}
+@keyframes cardShimmer{0%{left:-60%}100%{left:130%}}
+
+/* UI выбора в редакторе */
+.custom-section{margin-top:16px}
+.custom-label{font-size:11px;color:#b8a9cc;text-transform:uppercase;letter-spacing:0.6px;font-weight:700;margin-bottom:9px}
+.custom-options{display:flex;flex-wrap:wrap;gap:8px}
+.custom-chip{padding:8px 13px;border-radius:11px;font-size:12px;font-weight:700;background:#211b30;border:1px solid var(--line);color:#c9c2d6;cursor:pointer;transition:all .18s ease;user-select:none}
+.custom-chip:active{transform:scale(.95)}
+.custom-chip.active{background:#a855f72b;border-color:#a855f7;color:#e5b7ff;box-shadow:0 0 12px #a855f733}
+.custom-color{width:34px;height:34px;border-radius:50%;border:2px solid #4a3a5f;cursor:pointer;transition:all .18s ease;padding:0}
+.custom-color:active{transform:scale(.92)}
+.custom-color.active{border-color:#fff;box-shadow:0 0 0 3px #a855f766}
 
 /* НАВИГАЦИЯ */
 .nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:100;max-width:626px;margin:0 auto;display:flex;align-items:center;justify-content:space-around;gap:5px;padding:8px 7px;background:rgba(24,19,32,.92);border:1px solid rgba(183,117,255,.25);border-radius:24px;box-shadow:0 8px 35px rgba(0,0,0,.45)}
@@ -175,77 +215,19 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .watch-actions{display:flex;gap:10px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
 .watch-actions::-webkit-scrollbar{display:none}
 
-/* === НОВЫЕ ПЛАВНЫЕ АНИМАЦИИ РЕАКЦИЙ === */
-.action-chip{
-  display:flex;align-items:center;gap:8px;
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:22px;color:#e6e2f0;padding:11px 17px;
-  font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;
-  position:relative;overflow:hidden;
-  transition:background .28s ease,border-color .28s ease,color .28s ease,transform .18s ease;
-  -webkit-tap-highlight-color:transparent;
-  will-change:transform;
-}
-.action-chip svg{
-  width:18px;height:18px;
-  transition:transform .32s cubic-bezier(.34,1.56,.64,1),color .28s ease;
-  will-change:transform;
-}
+.action-chip{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:22px;color:#e6e2f0;padding:11px 17px;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;position:relative;overflow:hidden;transition:background .28s ease,border-color .28s ease,color .28s ease,transform .18s ease;-webkit-tap-highlight-color:transparent;will-change:transform}
+.action-chip svg{width:18px;height:18px;transition:transform .32s cubic-bezier(.34,1.56,.64,1),color .28s ease;will-change:transform}
 .action-chip:active{transform:scale(.93)}
 .action-chip.selected{background:#a855f72b;border-color:#a855f7;color:#e5b7ff}
 .action-chip.dislike.selected{background:#ef44442b;border-color:#ef4444;color:#ff8a9a}
-
-/* Мягкая вспышка за кнопкой */
-.action-chip.burst::after{
-  content:"";position:absolute;inset:0;border-radius:22px;
-  background:radial-gradient(circle at center,#a855f766 0%,transparent 70%);
-  animation:burstSoft .7s cubic-bezier(.22,1,.36,1) forwards;
-  pointer-events:none;
-}
-@keyframes burstSoft{
-  0%{opacity:0;transform:scale(.6)}
-  30%{opacity:1;transform:scale(1.05)}
-  100%{opacity:0;transform:scale(1.4)}
-}
-
-/* Пружинное увеличение иконки при лайке */
-.action-chip.liked svg{
-  animation:likeSpring .6s cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes likeSpring{
-  0%{transform:scale(1) rotate(0deg)}
-  25%{transform:scale(1.35) rotate(-8deg)}
-  50%{transform:scale(1.18) rotate(4deg)}
-  75%{transform:scale(1.08) rotate(-2deg)}
-  100%{transform:scale(1) rotate(0deg)}
-}
-
-/* Мягкая тряска дизлайка */
-.action-chip.dislike.selected svg{
-  animation:dislikeSoft .55s cubic-bezier(.36,.07,.19,.97);
-}
-@keyframes dislikeSoft{
-  0%,100%{transform:translateX(0) rotate(0)}
-  20%{transform:translateX(-3px) rotate(-5deg)}
-  40%{transform:translateX(3px) rotate(5deg)}
-  60%{transform:translateX(-2px) rotate(-3deg)}
-  80%{transform:translateX(2px) rotate(2deg)}
-}
-
-/* Плавающее сердечко */
-.floating-heart{
-  position:absolute;font-size:18px;pointer-events:none;z-index:10;
-  left:50%;top:50%;margin-left:-9px;margin-top:-9px;
-  animation:floatUp .9s cubic-bezier(.22,1,.36,1) forwards;
-  will-change:transform,opacity;
-}
-@keyframes floatUp{
-  0%{opacity:1;transform:translateY(0) scale(.6)}
-  25%{opacity:1;transform:translateY(-18px) scale(1.15)}
-  60%{opacity:.9;transform:translateY(-42px) scale(1.05)}
-  100%{opacity:0;transform:translateY(-68px) scale(.9)}
-}
-
+.action-chip.burst::after{content:"";position:absolute;inset:0;border-radius:22px;background:radial-gradient(circle at center,#a855f766 0%,transparent 70%);animation:burstSoft .7s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
+@keyframes burstSoft{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.4)}}
+.action-chip.liked svg{animation:likeSpring .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes likeSpring{0%{transform:scale(1) rotate(0deg)}25%{transform:scale(1.35) rotate(-8deg)}50%{transform:scale(1.18) rotate(4deg)}75%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1) rotate(0deg)}}
+.action-chip.dislike.selected svg{animation:dislikeSoft .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes dislikeSoft{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-3px) rotate(-5deg)}40%{transform:translateX(3px) rotate(5deg)}60%{transform:translateX(-2px) rotate(-3deg)}80%{transform:translateX(2px) rotate(2deg)}}
+.floating-heart{position:absolute;font-size:18px;pointer-events:none;z-index:10;left:50%;top:50%;margin-left:-9px;margin-top:-9px;animation:floatUp .9s cubic-bezier(.22,1,.36,1) forwards;will-change:transform,opacity}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(.6)}25%{opacity:1;transform:translateY(-18px) scale(1.15)}60%{opacity:.9;transform:translateY(-42px) scale(1.05)}100%{opacity:0;transform:translateY(-68px) scale(.9)}}
 .open-comments-btn{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font-size:14px;font-weight:700;margin-bottom:10px}
 .open-comments-btn .left{display:inline-flex;align-items:center;gap:8px}
 .open-comments-btn svg{width:16px;height:16px}
@@ -294,6 +276,48 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .snow-container{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .snowflake{position:absolute;top:-10px;color:#fff;user-select:none;pointer-events:none;opacity:.85;text-shadow:0 0 6px rgba(200,220,255,.7);animation:snowFall linear infinite}
 @keyframes snowFall{0%{transform:translateY(-10px) translateX(0) rotate(0deg);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translateY(105vh) translateX(var(--drift,20px)) rotate(360deg);opacity:0}}
+
+/* === ЧЕЛОВЕЧЕК НА БАННЕРЕ === */
+.hero-character-wrap{
+  position:relative;
+  height:0;
+  z-index:10;
+  pointer-events:none;
+}
+.hero-character{
+  position:absolute;
+  right:6%;
+  bottom:-115px;
+  height:290px;
+  width:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 14px 24px rgba(0,0,0,.6));
+  transform-origin:50% 18%;
+  animation:charSwing 4s ease-in-out infinite;
+  pointer-events:none;
+  user-select:none;
+  z-index:10;
+}
+@keyframes charSwing{
+  0%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(1.5deg)}
+  75%{transform:rotate(-1.5deg)}
+}
+#home .home-hero{
+  margin-top:38px;
+  position:relative;
+}
+#home .home-hero::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:8px;
+  background:linear-gradient(90deg,transparent,#a855f733 20%,#ffc83d88 50%,#a855f733 80%,transparent);
+  border-radius:28px 28px 0 0;
+  z-index:3;
+  pointer-events:none;
+  box-shadow:0 2px 18px #ffc83d55;
+}
 </style>
 </head>
 <body>
@@ -326,11 +350,13 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 <div class="app">
 <header class="top">
   <div class="logo">НЕУК<span>ЗАПИСИ</span></div>
-  <div class="top-label">STREAM ARCHIVE</div>
 </header>
 
 <main>
 <section class="screen active" id="home">
+  <div class="hero-character-wrap">
+    <img class="hero-character" src="https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/2B0038DE-E488-4E05-8C77-9CC82389C77C.png" alt="NEUKWEB">
+  </div>
   <div class="home-hero">
     <div class="home-hero-bg"></div>
     <div class="home-hero-glow"></div>
@@ -394,7 +420,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 
 <section class="screen" id="profile">
   <div class="prof-wrap">
-    <div class="prof-card">
+    <div class="prof-card" id="profCard">
       <div class="prof-glow"></div>
       <div class="prof-header">
         <div class="prof-avatar-wrap" id="avatarWrap">
@@ -489,6 +515,41 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
     <label>Никнейм</label>
     <input type="text" id="editNick" maxlength="32" placeholder="@neukweb">
   </div>
+
+  <div class="custom-section">
+    <div class="custom-label">Цвет карточки</div>
+    <div class="custom-options" id="colorOptions">
+      <button class="custom-color" data-color="black"   style="background:linear-gradient(160deg,#17121f,#0e0b16)" onclick="pickCardColor('black')" title="Чёрный"></button>
+      <button class="custom-color" data-color="purple"  style="background:linear-gradient(160deg,#2a123f,#160a22)" onclick="pickCardColor('purple')" title="Фиолетовый"></button>
+      <button class="custom-color" data-color="blue"    style="background:linear-gradient(160deg,#0f2540,#07111d)" onclick="pickCardColor('blue')" title="Синий"></button>
+      <button class="custom-color" data-color="crimson" style="background:linear-gradient(160deg,#3a0f1e,#17060c)" onclick="pickCardColor('crimson')" title="Бордовый"></button>
+      <button class="custom-color" data-color="gold"    style="background:linear-gradient(160deg,#3a2b0a,#1a1204)" onclick="pickCardColor('gold')" title="Золотой"></button>
+      <button class="custom-color" data-color="emerald" style="background:linear-gradient(160deg,#0c2e22,#05140e)" onclick="pickCardColor('emerald')" title="Изумрудный"></button>
+    </div>
+  </div>
+
+  <div class="custom-section">
+    <div class="custom-label">Узор карточки</div>
+    <div class="custom-options" id="patternOptions">
+      <button class="custom-chip" data-pattern="none" onclick="pickCardPattern('none')">Без узора</button>
+      <button class="custom-chip" data-pattern="stripes" onclick="pickCardPattern('stripes')">Полосы</button>
+      <button class="custom-chip" data-pattern="dots" onclick="pickCardPattern('dots')">Точки</button>
+      <button class="custom-chip" data-pattern="grid" onclick="pickCardPattern('grid')">Сетка</button>
+      <button class="custom-chip" data-pattern="stars" onclick="pickCardPattern('stars')">Звёзды</button>
+    </div>
+  </div>
+
+  <div class="custom-section">
+    <div class="custom-label">Анимация карточки</div>
+    <div class="custom-options" id="animOptions">
+      <button class="custom-chip" data-anim="none" onclick="pickCardAnim('none')">Без</button>
+      <button class="custom-chip" data-anim="snow" onclick="pickCardAnim('snow')">❄ Снег</button>
+      <button class="custom-chip" data-anim="glow" onclick="pickCardAnim('glow')">Свечение</button>
+      <button class="custom-chip" data-anim="pulse" onclick="pickCardAnim('pulse')">Пульсация</button>
+      <button class="custom-chip" data-anim="shimmer" onclick="pickCardAnim('shimmer')">Блеск</button>
+    </div>
+  </div>
+
   <div class="edit-actions">
     <button class="edit-btn-cancel" onclick="closeEditModal()">Отмена</button>
     <button class="edit-btn-save" onclick="saveProfileEdits()">Сохранить</button>
@@ -536,8 +597,14 @@ let previousScreen = "youtube", sheetOpen = false;
 let ytPlayer = null, ytCurrentId = null;
 
 let customNick = "", customAvatar = "";
+let customCardColor = "black";
+let customCardPattern = "none";
+let customCardAnim = "none";
 try { customNick = localStorage.getItem("neukCustomNick") || ""; } catch(e) {}
 try { customAvatar = localStorage.getItem("neukCustomAvatar") || ""; } catch(e) {}
+try { customCardColor = localStorage.getItem("neukCardColor") || "black"; } catch(e) {}
+try { customCardPattern = localStorage.getItem("neukCardPattern") || "none"; } catch(e) {}
+try { customCardAnim = localStorage.getItem("neukCardAnim") || "none"; } catch(e) {}
 
 try { votes = JSON.parse(localStorage.getItem("neukVotes") || "{}"); } catch(e) {}
 try { xp = Number(localStorage.getItem("neukXP") || "0") || 0; } catch(e) {}
@@ -711,7 +778,53 @@ function renderProfile() {
     else if (user && user.photo_url) avEl.innerHTML = '<img src="' + escapeHTML(user.photo_url) + '" alt="">';
     else avEl.textContent = (displayName || "З").trim().charAt(0).toUpperCase();
   }
+
+  applyCardCustomization();
 }
+
+/* === КАСТОМИЗАЦИЯ КАРТОЧКИ === */
+function applyCardCustomization() {
+  var card = document.getElementById("profCard");
+  if (!card) return;
+
+  card.className = "prof-card theme-" + customCardColor +
+    " pattern-" + customCardPattern +
+    (customCardAnim !== "none" ? " anim-" + customCardAnim : "");
+
+  var oldSnow = card.querySelector(".card-snow");
+  if (oldSnow) oldSnow.remove();
+
+  if (customCardAnim === "snow") {
+    var snow = document.createElement("div");
+    snow.className = "card-snow";
+    var syms = ["❄","❅","❆","•","❄","✻"];
+    for (var i = 0; i < 18; i++) {
+      var s = document.createElement("span");
+      s.textContent = syms[Math.floor(Math.random() * syms.length)];
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.fontSize = (8 + Math.random() * 10) + "px";
+      s.style.animationDuration = (6 + Math.random() * 8) + "s";
+      s.style.animationDelay = (-Math.random() * 10) + "s";
+      s.style.setProperty("--sway", ((Math.random() - 0.5) * 80) + "px");
+      snow.appendChild(s);
+    }
+    card.appendChild(snow);
+  }
+
+  document.querySelectorAll("#colorOptions .custom-color").forEach(function(el){
+    el.classList.toggle("active", el.dataset.color === customCardColor);
+  });
+  document.querySelectorAll("#patternOptions .custom-chip").forEach(function(el){
+    el.classList.toggle("active", el.dataset.pattern === customCardPattern);
+  });
+  document.querySelectorAll("#animOptions .custom-chip").forEach(function(el){
+    el.classList.toggle("active", el.dataset.anim === customCardAnim);
+  });
+}
+
+function pickCardColor(c) { customCardColor = c; try{localStorage.setItem("neukCardColor",c);}catch(e){} applyCardCustomization(); }
+function pickCardPattern(p) { customCardPattern = p; try{localStorage.setItem("neukCardPattern",p);}catch(e){} applyCardCustomization(); }
+function pickCardAnim(a) { customCardAnim = a; try{localStorage.setItem("neukCardAnim",a);}catch(e){} applyCardCustomization(); }
 
 function openEditModal() {
   var overlay = document.getElementById("editOverlay");
@@ -727,6 +840,7 @@ function openEditModal() {
     else preview.textContent = (customNick || (user && user.first_name) || "З").trim().charAt(0).toUpperCase();
   }
 
+  applyCardCustomization();
   if (overlay) overlay.classList.add("open");
   if (modal) modal.classList.add("open");
 }
@@ -792,7 +906,6 @@ function initYTPlayer(videoId) {
   else window.onYouTubeIframeAPIReady = create;
 }
 
-/* === TELEGRAM-ВИДЖЕТ === */
 function initTelegramPost(postPath) {
   var wrap = document.getElementById("playerWrap");
   if (!wrap) return;
@@ -905,7 +1018,6 @@ function triggerLikeAnimation() {
   btn.classList.add("liked", "burst");
   setTimeout(function(){ btn.classList.remove("burst"); }, 750);
   setTimeout(function(){ btn.classList.remove("liked"); }, 650);
-  /* Сердечко */
   var heart = document.createElement("div");
   heart.className = "floating-heart";
   heart.textContent = "❤";

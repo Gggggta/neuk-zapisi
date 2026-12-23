@@ -53,6 +53,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .tile.priv::after{background:#a855f7}
 .tile.profile::after{background:#d946ef}
 .tile.new::after{background:#ffc83d}
+.tile.admin::after{background:#22c55e}
 .tile-arrow{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#d9a5ff}
 .tile-arrow svg{width:13px;height:13px}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}
@@ -292,7 +293,33 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 /* === ИЛЬЯ ЛЕЖИТ НА ПЛЕЕРЕ === */
 .watch-character-wrap{position:relative;height:0;z-index:10;pointer-events:none}
 .watch-character{position:absolute;bottom:-26px;left:72%;transform:translateX(-50%);width:60%;max-width:380px;height:auto;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.55));pointer-events:none;user-select:none;z-index:10}
-  </style>
+
+/* === АДМИН-ПАНЕЛЬ === */
+.admin-wrap{padding:6px 0 20px}
+.admin-card{background:linear-gradient(160deg,#17121f 0%,#0e0b16 100%);border:1px solid #3a2145;border-radius:22px;padding:20px;margin-bottom:14px}
+.admin-card h3{margin:0 0 14px;font-size:16px;font-weight:850;display:inline-flex;align-items:center;gap:8px}
+.admin-card h3 svg{width:18px;height:18px;color:#22c55e}
+.admin-field{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.admin-field label{font-size:11px;color:#b8a9cc;text-transform:uppercase;letter-spacing:0.6px;font-weight:700}
+.admin-field input{width:100%;background:#211b30;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#fff;outline:none;font-size:15px}
+.admin-field input:focus{border-color:var(--purple)}
+.admin-row{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:end}
+.admin-row .admin-field{margin-bottom:0}
+.admin-btn{width:100%;background:linear-gradient(110deg,#22c55e,#15803d);border:1px solid #4ade80;border-radius:14px;color:#fff;padding:13px;font-weight:800;font-size:14px;box-shadow:0 8px 22px #22c55e55;margin-top:12px}
+.admin-btn:active{transform:scale(.97)}
+.admin-btn:disabled{opacity:.5}
+.admin-msg{font-size:12px;margin-top:10px;min-height:16px}
+.admin-msg.ok{color:#4ade80}
+.admin-msg.err{color:#ff8a9a}
+
+.access-item{background:#211b30;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.access-info{flex:1;min-width:0}
+.access-id{font-size:14px;font-weight:800;color:#fff;margin-bottom:4px;font-family:monospace}
+.access-meta{font-size:11px;color:#8a7da0}
+.access-expired .access-id{color:#ff8a9a}
+.access-remove{background:#ef4444;border:1px solid #f87171;border-radius:10px;color:#fff;padding:9px 14px;font-weight:800;font-size:12px;flex-shrink:0}
+.access-remove:active{transform:scale(.95)}
+</style>
 </head>
 <body>
 <div class="snow-container" id="snowContainer"></div>
@@ -319,6 +346,8 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
   <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h20v2H2zM3 8l4 4 5-7 5 7 4-4-2 9H5L3 8z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></symbol>
 </svg>
 
 <div class="app">
@@ -380,6 +409,11 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
     <div class="tile new" onclick="showScreen('youtube')">
       <div class="tile-icon"><svg class="ico"><use href="#i-sparkles"/></svg></div>
       <div><div class="tile-title">Новинки</div><div class="tile-sub">Свежие видео</div></div>
+      <div class="tile-arrow"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
+    </div>
+    <div class="tile admin" id="adminTile" onclick="showScreen('admin')" style="display:none">
+      <div class="tile-icon"><svg class="ico"><use href="#i-crown"/></svg></div>
+      <div><div class="tile-title">Админ</div><div class="tile-sub">Управление доступом</div></div>
       <div class="tile-arrow"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
     </div>
   </div>
@@ -471,6 +505,34 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
     <span class="arrow"><svg class="ico" width="18" height="18"><use href="#i-arrow-right"/></svg></span>
   </button>
 </section>
+
+<section class="screen" id="admin">
+  <div class="admin-wrap">
+    <h1>Админ-панель</h1>
+    <p class="subtitle">Управление доступом к приватным записям.</p>
+
+    <div class="admin-card">
+      <h3><svg class="ico"><use href="#i-crown"/></svg> Выдать доступ</h3>
+      <div class="admin-row">
+        <div class="admin-field">
+          <label>Telegram ID</label>
+          <input type="number" id="grantId" placeholder="123456789">
+        </div>
+        <div class="admin-field">
+          <label>Дней</label>
+          <input type="number" id="grantDays" value="30" min="1">
+        </div>
+      </div>
+      <button class="admin-btn" id="grantBtn" onclick="grantAccess()">Выдать доступ</button>
+      <div class="admin-msg" id="grantMsg"></div>
+    </div>
+
+    <div class="admin-card">
+      <h3><svg class="ico"><use href="#i-user"/></svg> Активные доступы</h3>
+      <div id="accessList"><div class="empty">Загружаем...</div></div>
+    </div>
+  </div>
+</section>
 </main>
 </div>
 
@@ -553,8 +615,14 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 const ALLOWED_IDS = [
   8578099058,
 ];
+const ADMIN_IDS = [
+  8578099058,
+];
 const BUY_PRIVATE_URL = "https://t.me/tribute/app?startapp=sTrV";
 const COMMENTS_URL = "https://rhtuaabexrddhmzcvpij.supabase.co/functions/v1/comments";
+const SUPABASE_URL = "https://rhtuaabexrddhmzcvpij.supabase.co";
+const SUPABASE_KEY = "sb_publishable_UJbQXfDbfpxi6wrYcrz1WQ_FvVjjwup";
+const ACCESS_TABLE = SUPABASE_URL + "/rest/v1/access_list";
 
 const youtubeVideos = [
   { id:"yt-1", title:"Ирл Приколы Бывшая 200", date:"2026-12-21T18:00:00Z", youtubeId:"7BDAjyx44sg", likes:0, dislikes:0, views:0 },
@@ -582,7 +650,104 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : 
 if (tg) { try{tg.ready();}catch(e){} try{tg.expand();}catch(e){} }
 
 function getMyId() { return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null; }
-function hasFullAccess() { const id = getMyId(); if (!id) return false; return ALLOWED_IDS.indexOf(id) >= 0; }
+function isAdmin() { const id = getMyId(); return id && ADMIN_IDS.indexOf(id) >= 0; }
+
+let accessCache = [];
+function hasFullAccess() {
+  if (isAdmin()) return true;
+  const id = getMyId();
+  if (!id) return false;
+  for (var i = 0; i < accessCache.length; i++) {
+    var row = accessCache[i];
+    if (Number(row.telegram_id) === Number(id)) {
+      if (!row.expires_at) return true;
+      var exp = new Date(row.expires_at).getTime();
+      if (!isNaN(exp) && exp > Date.now()) return true;
+    }
+  }
+  return false;
+}
+
+async function loadAccessList() {
+  try {
+    var res = await fetch(ACCESS_TABLE + "?select=*", {
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+    });
+    if (!res.ok) return;
+    accessCache = await res.json();
+  } catch(e) {}
+}
+
+async function grantAccess() {
+  var idInput = document.getElementById("grantId");
+  var daysInput = document.getElementById("grantDays");
+  var msg = document.getElementById("grantMsg");
+  var id = Number(idInput.value);
+  var days = Number(daysInput.value) || 30;
+
+  if (!id || id < 1) { msg.className = "admin-msg err"; msg.textContent = "Введи корректный Telegram ID"; return; }
+
+  var expires = new Date(Date.now() + days * 24 * 3600 * 1000).toISOString();
+
+  try {
+    var res = await fetch(ACCESS_TABLE, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates"
+      },
+      body: JSON.stringify({ telegram_id: id, expires_at: expires })
+    });
+    if (!res.ok) {
+      var err = await res.text();
+      throw new Error(err || "Ошибка");
+    }
+    msg.className = "admin-msg ok";
+    msg.textContent = "Доступ выдан до " + new Date(expires).toLocaleString("ru-RU");
+    idInput.value = "";
+    await loadAccessList();
+    renderAccessList();
+  } catch(e) {
+    msg.className = "admin-msg err";
+    msg.textContent = "Ошибка: " + (e.message || "не удалось сохранить");
+  }
+}
+
+async function revokeAccess(id) {
+  try {
+    var res = await fetch(ACCESS_TABLE + "?telegram_id=eq." + id, {
+      method: "DELETE",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+    });
+    await loadAccessList();
+    renderAccessList();
+  } catch(e) {}
+}
+
+function renderAccessList() {
+  var el = document.getElementById("accessList");
+  if (!el) return;
+  if (!accessCache.length) {
+    el.innerHTML = '<div class="empty">Нет активных доступов</div>';
+    return;
+  }
+  el.innerHTML = accessCache.map(function(row) {
+    var exp = row.expires_at ? new Date(row.expires_at) : null;
+    var expired = exp && exp.getTime() < Date.now();
+    var dateText = exp ? exp.toLocaleString("ru-RU") : "навсегда";
+    return '<div class="access-item' + (expired ? ' access-expired' : '') + '">' +
+      '<div class="access-info">' +
+        '<div class="access-id">' + escapeHTML(row.telegram_id) + '</div>' +
+        '<div class="access-meta">' + (expired ? '❌ истёк ' : '✅ до ') + dateText + '</div>' +
+      '</div>' +
+      '<button class="access-remove" onclick="revokeAccess(' + row.telegram_id + ')">' +
+        '<svg class="ico" width="14" height="14"><use href="#i-trash"/></svg> Убрать' +
+      '</button>' +
+    '</div>';
+  }).join("");
+}
 
 let votes = {}, xp = 0, watchedVideos = [], likedVideos = [], commentCount = 0;
 let commentCounts = {}, hls = null, currentVideoId = null, currentVideoObj = null;
@@ -624,6 +789,7 @@ function getAuthHeaders(extra) {
 }
 
 function showScreen(id) {
+  if (id === "admin" && !isAdmin()) { showScreen("home"); return; }
   document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active");});
   var target = document.getElementById(id); if (target) target.classList.add("active");
   updateNavActive(id);
@@ -632,6 +798,7 @@ function showScreen(id) {
   if (id === "youtube") renderYouTube();
   if (id === "full") renderFull();
   if (id === "profile") renderProfile();
+  if (id === "admin") { loadAccessList().then(renderAccessList); }
   if (tg && tg.BackButton) { if (id === "home") tg.BackButton.hide(); else tg.BackButton.show(); }
   window.scrollTo(0, 0);
 }
@@ -685,6 +852,10 @@ function renderHome() {
   if (trendEl) trendEl.innerHTML = youtubeVideos.length ? youtubeVideos.map(hcard).join("") : '<div class="empty">Видео пока нет.</div>';
   var latestEl = document.getElementById("homeLatest");
   if (latestEl) latestEl.innerHTML = youtubeVideos.length ? youtubeVideos.slice(0,2).map(function(v){return card(v,false);}).join("") : '<div class="empty">Видео пока нет.</div>';
+  if (isAdmin()) {
+    var adminTile = document.getElementById("adminTile");
+    if (adminTile) adminTile.style.display = "";
+  }
 }
 
 function renderYouTube() {
@@ -870,7 +1041,6 @@ function saveProfileEdits() {
   renderProfile();
 }
 
-/* === ПЛЕЕР === */
 function initYTPlayer(videoId) {
   var wrap = document.getElementById("playerWrap");
   if (!wrap) return;
@@ -1118,7 +1288,19 @@ function stopPlayer() {
   }
 })();
 
-try { renderHome(); renderYouTube(); renderProfile(); } catch(e) { console.error("Init:", e); }
+async function initApp() {
+  try {
+    renderHome(); renderYouTube(); renderProfile();
+    if (isAdmin()) {
+      var adminTile = document.getElementById("adminTile");
+      if (adminTile) adminTile.style.display = "";
+    }
+    await loadAccessList();
+    if (isAdmin()) renderAccessList();
+    if (document.querySelector(".screen.active")?.id === "full") renderFull();
+  } catch(e) { console.error("Init:", e); }
+}
+initApp();
 </script>
 </body>
 </html>

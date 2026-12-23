@@ -99,7 +99,6 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .prof-badge{position:absolute;bottom:-2px;left:-2px;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#ff8a5c,#c2410c);display:grid;place-items:center;border:2px solid #17121f;box-shadow:0 4px 10px #00000066;z-index:3}
 .prof-badge svg{width:14px;height:14px;color:#fff}
 
-/* Награды вокруг аватарки */
 .rank-aura{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:1}
 .rank-aura.pulse-green{box-shadow:0 0 0 2px #22c55e,0 0 30px #22c55e99;animation:auraPulse 2s ease-in-out infinite}
 @keyframes auraPulse{0%,100%{box-shadow:0 0 0 2px #22c55e,0 0 20px #22c55e66}50%{box-shadow:0 0 0 3px #22c55e,0 0 40px #22c55ecc}}
@@ -107,12 +106,11 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 @keyframes auraPulseBlue{0%,100%{box-shadow:0 0 0 2px #3b82f6,0 0 22px #3b82f688}50%{box-shadow:0 0 0 3px #60a5fa,0 0 45px #3b82f6cc}}
 .rank-aura.fire-red{box-shadow:0 0 0 3px #ff8a5c,0 0 35px #ff8a5c99;animation:auraFire 1.6s ease-in-out infinite}
 @keyframes auraFire{0%,100%{box-shadow:0 0 0 3px #ff8a5c,0 0 25px #b91c1c99}50%{box-shadow:0 0 0 4px #ffc83d,0 0 50px #ef4444cc}}
-.rank-aura.gold-ring{box-shadow:0 0 0 3px #ffc83d,0 0 40px #ffc83d99}
+.rank-aura.gold-ring{box-shadow:0 0 0 3px #ffc83d,0 0 40px #ffc83d99;animation:goldPulse 2s ease-in-out infinite}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 0 3px #ffc83d,0 0 30px #ffc83d99}50%{box-shadow:0 0 0 4px #ffe27a,0 0 60px #ffc83dcc}}
 .rank-aura.gold-ring::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px dashed #ffc83d;animation:goldSpin 6s linear infinite}
 .rank-aura.gold-ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid #ffc83d55;animation:goldSpin 9s linear infinite reverse}
 @keyframes goldSpin{to{transform:rotate(360deg)}}
-.rank-aura.gold-ring{animation:goldPulse 2s ease-in-out infinite}
-@keyframes goldPulse{0%,100%{box-shadow:0 0 0 3px #ffc83d,0 0 30px #ffc83d99}50%{box-shadow:0 0 0 4px #ffe27a,0 0 60px #ffc83dcc}}
 
 .prof-info{flex:1;min-width:0}
 .prof-name{font-size:24px;font-weight:900;margin:0 0 4px;line-height:1.1;overflow-wrap:anywhere}
@@ -176,16 +174,78 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .watch-date svg{width:13px;height:13px}
 .watch-actions{display:flex;gap:10px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
 .watch-actions::-webkit-scrollbar{display:none}
-.action-chip{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:22px;color:#e6e2f0;padding:10px 16px;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;position:relative;overflow:hidden}
-.action-chip svg{width:18px;height:18px;transition:transform .3s ease}
+
+/* === НОВЫЕ ПЛАВНЫЕ АНИМАЦИИ РЕАКЦИЙ === */
+.action-chip{
+  display:flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:22px;color:#e6e2f0;padding:11px 17px;
+  font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;
+  position:relative;overflow:hidden;
+  transition:background .28s ease,border-color .28s ease,color .28s ease,transform .18s ease;
+  -webkit-tap-highlight-color:transparent;
+  will-change:transform;
+}
+.action-chip svg{
+  width:18px;height:18px;
+  transition:transform .32s cubic-bezier(.34,1.56,.64,1),color .28s ease;
+  will-change:transform;
+}
+.action-chip:active{transform:scale(.93)}
 .action-chip.selected{background:#a855f72b;border-color:#a855f7;color:#e5b7ff}
 .action-chip.dislike.selected{background:#ef44442b;border-color:#ef4444;color:#ff8a9a}
-.action-chip.burst::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#a855f788 0%,transparent 60%);animation:burstAnim .55s ease-out}
-@keyframes burstAnim{0%{transform:scale(0);opacity:1}100%{transform:scale(2.5);opacity:0}}
-.action-chip.liked svg{animation:likeBounce .55s cubic-bezier(.34,1.56,.64,1)}
-@keyframes likeBounce{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.5) rotate(-15deg)}60%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
-.floating-heart{position:absolute;font-size:20px;pointer-events:none;animation:floatUp .9s ease-out forwards;z-index:10}
-@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-70px) scale(1.8)}}
+
+/* Мягкая вспышка за кнопкой */
+.action-chip.burst::after{
+  content:"";position:absolute;inset:0;border-radius:22px;
+  background:radial-gradient(circle at center,#a855f766 0%,transparent 70%);
+  animation:burstSoft .7s cubic-bezier(.22,1,.36,1) forwards;
+  pointer-events:none;
+}
+@keyframes burstSoft{
+  0%{opacity:0;transform:scale(.6)}
+  30%{opacity:1;transform:scale(1.05)}
+  100%{opacity:0;transform:scale(1.4)}
+}
+
+/* Пружинное увеличение иконки при лайке */
+.action-chip.liked svg{
+  animation:likeSpring .6s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes likeSpring{
+  0%{transform:scale(1) rotate(0deg)}
+  25%{transform:scale(1.35) rotate(-8deg)}
+  50%{transform:scale(1.18) rotate(4deg)}
+  75%{transform:scale(1.08) rotate(-2deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
+
+/* Мягкая тряска дизлайка */
+.action-chip.dislike.selected svg{
+  animation:dislikeSoft .55s cubic-bezier(.36,.07,.19,.97);
+}
+@keyframes dislikeSoft{
+  0%,100%{transform:translateX(0) rotate(0)}
+  20%{transform:translateX(-3px) rotate(-5deg)}
+  40%{transform:translateX(3px) rotate(5deg)}
+  60%{transform:translateX(-2px) rotate(-3deg)}
+  80%{transform:translateX(2px) rotate(2deg)}
+}
+
+/* Плавающее сердечко */
+.floating-heart{
+  position:absolute;font-size:18px;pointer-events:none;z-index:10;
+  left:50%;top:50%;margin-left:-9px;margin-top:-9px;
+  animation:floatUp .9s cubic-bezier(.22,1,.36,1) forwards;
+  will-change:transform,opacity;
+}
+@keyframes floatUp{
+  0%{opacity:1;transform:translateY(0) scale(.6)}
+  25%{opacity:1;transform:translateY(-18px) scale(1.15)}
+  60%{opacity:.9;transform:translateY(-42px) scale(1.05)}
+  100%{opacity:0;transform:translateY(-68px) scale(.9)}
+}
+
 .open-comments-btn{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font-size:14px;font-weight:700;margin-bottom:10px}
 .open-comments-btn .left{display:inline-flex;align-items:center;gap:8px}
 .open-comments-btn svg{width:16px;height:16px}
@@ -445,7 +505,8 @@ const COMMENTS_URL = "https://rhtuaabexrddhmzcvpij.supabase.co/functions/v1/comm
 const youtubeVideos = [
   { id:"yt-1", title:"Ирл Приколы Бывшая 200", date:"2026-12-21T18:00:00Z", youtubeId:"7BDAjyx44sg", likes:0, dislikes:0, views:0 },
   { id:"yt-2", title:"Ирл Приколы с 4 девчонками", date:"2026-12-16T18:00:00Z", youtubeId:"Ia7Z23C4kNw", likes:0, dislikes:0, views:0 },
-  { id:"yt-3", title:"Ирл Пртколы Тарелочник", date:"2026-12-14T18:00:00Z", youtubeId:"g6mBhGJ8D8o", likes:0, dislikes:0, views:0 }
+  { id:"yt-3", title:"Ирл Пртколы Тарелочник", date:"2026-12-14T18:00:00Z", youtubeId:"g6mBhGJ8D8o", likes:0, dislikes:0, views:0 },
+  { id:"yt-4", title:"Видео из Telegram-поста", date:"2026-12-23T18:00:00Z", telegramPost:"IRLVibe/277", likes:0, dislikes:0, views:0 }
 ].map(function(v) {
   if (!v.thumbnail && v.youtubeId) v.thumbnail = "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
   return v;
@@ -474,9 +535,7 @@ let commentCounts = {}, hls = null, currentVideoId = null, currentVideoObj = nul
 let previousScreen = "youtube", sheetOpen = false;
 let ytPlayer = null, ytCurrentId = null;
 
-/* Кастомный профиль */
-let customNick = "";
-let customAvatar = "";
+let customNick = "", customAvatar = "";
 try { customNick = localStorage.getItem("neukCustomNick") || ""; } catch(e) {}
 try { customAvatar = localStorage.getItem("neukCustomAvatar") || ""; } catch(e) {}
 
@@ -621,11 +680,8 @@ function renderProfile() {
   var bar = document.getElementById("xpBar"); if (bar) bar.style.width = pct + "%";
   var totalBar = document.getElementById("rankProgressBar"); if (totalBar) totalBar.style.width = totalPct + "%";
 
-  /* Аура вокруг аватарки по рангу */
   var aura = document.getElementById("rankAura");
-  if (aura) {
-    aura.className = "rank-aura" + (r.current.aura ? " " + r.current.aura : "");
-  }
+  if (aura) aura.className = "rank-aura" + (r.current.aura ? " " + r.current.aura : "");
 
   var rankIcon = document.getElementById("rankIcon");
   if (rankIcon) {
@@ -644,26 +700,19 @@ function renderProfile() {
   var nickEl = document.getElementById("profileNick");
   var avEl = document.getElementById("profileAvatar");
 
-  /* Имя: кастомный ник или из Telegram */
   var displayName = customNick || (user ? ([user.first_name, user.last_name].filter(Boolean).join(" ") || "Зритель NEUKWEB") : "Зритель NEUKWEB");
   if (nameEl) nameEl.textContent = displayName;
 
   var nickText = user && user.username ? "@" + user.username : "@neukweb";
   if (nickEl) nickEl.textContent = nickText;
 
-  /* Аватарка: кастомная или из Telegram */
   if (avEl) {
-    if (customAvatar) {
-      avEl.innerHTML = '<img src="' + customAvatar + '" alt="">';
-    } else if (user && user.photo_url) {
-      avEl.innerHTML = '<img src="' + escapeHTML(user.photo_url) + '" alt="">';
-    } else {
-      avEl.textContent = (displayName || "З").trim().charAt(0).toUpperCase();
-    }
+    if (customAvatar) avEl.innerHTML = '<img src="' + customAvatar + '" alt="">';
+    else if (user && user.photo_url) avEl.innerHTML = '<img src="' + escapeHTML(user.photo_url) + '" alt="">';
+    else avEl.textContent = (displayName || "З").trim().charAt(0).toUpperCase();
   }
 }
 
-/* === РЕДАКТИРОВАНИЕ ПРОФИЛЯ === */
 function openEditModal() {
   var overlay = document.getElementById("editOverlay");
   var modal = document.getElementById("editModal");
@@ -726,20 +775,11 @@ function initYTPlayer(videoId) {
     ytPlayer = new YT.Player("ytPlayerHost", {
       videoId: videoId,
       playerVars: {
-        autoplay: 1,
-        controls: 1,
-        modestbranding: 1,
-        rel: 0,
-        showinfo: 0,
-        iv_load_policy: 3,
-        fs: 1,
-        playsinline: 1,
-        disablekb: 0
+        autoplay: 1, controls: 1, modestbranding: 1, rel: 0,
+        showinfo: 0, iv_load_policy: 3, fs: 1, playsinline: 1, disablekb: 0
       },
       events: {
-        onReady: function(e) {
-          try { e.target.playVideo(); } catch(err) {}
-        },
+        onReady: function(e) { try { e.target.playVideo(); } catch(err) {} },
         onError: function(e) {
           var noteEl = document.getElementById("playerNote");
           if (noteEl) noteEl.textContent = "Видео недоступно или удалено.";
@@ -748,11 +788,31 @@ function initYTPlayer(videoId) {
     });
   }
 
-  if (window.YT && window.YT.Player) {
-    create();
-  } else {
-    window.onYouTubeIframeAPIReady = create;
-  }
+  if (window.YT && window.YT.Player) create();
+  else window.onYouTubeIframeAPIReady = create;
+}
+
+/* === TELEGRAM-ВИДЖЕТ === */
+function initTelegramPost(postPath) {
+  var wrap = document.getElementById("playerWrap");
+  if (!wrap) return;
+  wrap.innerHTML =
+    '<div style="width:100%;height:100%;overflow:auto;background:#000;display:flex;align-items:center;justify-content:center">' +
+      '<div id="tgPostContainer" style="width:100%"></div>' +
+    '</div>';
+
+  var container = document.getElementById("tgPostContainer");
+  if (!container) return;
+
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://telegram.org/js/telegram-widget.js?24";
+  script.setAttribute("data-telegram-post", postPath);
+  script.setAttribute("data-width", "100%");
+  container.appendChild(script);
+
+  var noteEl = document.getElementById("playerNote");
+  if (noteEl) noteEl.textContent = "Видео из Telegram-поста";
 }
 
 function playVideo(id) {
@@ -784,20 +844,16 @@ function playVideo(id) {
     var wrap = document.getElementById("playerWrap");
     wrap.innerHTML = '<video id="video" controls playsinline webkit-playsinline></video>';
     var video = document.getElementById("video");
-    if (!v.url) {
-      if (noteEl) noteEl.textContent = "Ссылка не добавлена.";
-    } else if (window.Hls && window.Hls.isSupported()) {
-      hls = new window.Hls();
-      hls.loadSource(v.url);
-      hls.attachMedia(video);
+    if (!v.url) { if (noteEl) noteEl.textContent = "Ссылка не добавлена."; }
+    else if (window.Hls && window.Hls.isSupported()) {
+      hls = new window.Hls(); hls.loadSource(v.url); hls.attachMedia(video);
       hls.on(window.Hls.Events.MANIFEST_PARSED, function(){ video.play().catch(function(){}); });
       hls.on(window.Hls.Events.ERROR, function(e,d){ if (d && d.fatal && noteEl) noteEl.textContent = "Не удалось загрузить видео."; });
     } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = v.url;
-      video.play().catch(function(){});
-    } else if (noteEl) {
-      noteEl.textContent = "Формат не поддерживается.";
-    }
+      video.src = v.url; video.play().catch(function(){});
+    } else if (noteEl) { noteEl.textContent = "Формат не поддерживается."; }
+  } else if (v.telegramPost) {
+    initTelegramPost(v.telegramPost);
   } else {
     initYTPlayer(v.youtubeId);
   }
@@ -836,22 +892,33 @@ function toggleVote(type, event) {
   } else {
     votes[key] = type;
     if (type === "like" && !wasLike) { if (likedVideos.indexOf(id) < 0) { likedVideos.push(id); addXP(10); } }
-    if (type === "like") triggerLikeAnimation(); else triggerDislikeAnimation();
+    if (type === "like") triggerLikeAnimation();
+    else triggerDislikeAnimation();
   }
   saveData(); updateReactions();
 }
+
 function triggerLikeAnimation() {
   var btn = document.getElementById("likeBtn"); if (!btn) return;
-  btn.classList.remove("liked", "burst"); void btn.offsetWidth; btn.classList.add("liked", "burst");
-  setTimeout(function(){ btn.classList.remove("burst"); }, 600);
-  var heart = document.createElement("div"); heart.className = "floating-heart"; heart.textContent = "❤";
-  heart.style.left = "50%"; heart.style.top = "0"; btn.appendChild(heart);
-  setTimeout(function(){ heart.remove(); }, 900);
+  btn.classList.remove("liked", "burst");
+  void btn.offsetWidth;
+  btn.classList.add("liked", "burst");
+  setTimeout(function(){ btn.classList.remove("burst"); }, 750);
+  setTimeout(function(){ btn.classList.remove("liked"); }, 650);
+  /* Сердечко */
+  var heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.textContent = "❤";
+  btn.appendChild(heart);
+  setTimeout(function(){ heart.remove(); }, 950);
 }
+
 function triggerDislikeAnimation() {
   var btn = document.getElementById("dislikeBtn"); if (!btn) return;
-  btn.classList.remove("burst"); void btn.offsetWidth; btn.classList.add("burst");
-  setTimeout(function(){ btn.classList.remove("burst"); }, 600);
+  btn.classList.remove("burst");
+  void btn.offsetWidth;
+  btn.classList.add("burst");
+  setTimeout(function(){ btn.classList.remove("burst"); }, 750);
 }
 
 function openComments() {

@@ -7,6 +7,7 @@
 <title>НЕУКЗАПИСИ</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
 <style>
 :root{--bg:#11101a;--panel:#191624;--purple:#a855f7;--text:#f4f6ff;--muted:#aaa0bd;--line:#342843;--yellow:#ffc83d;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box}
@@ -137,7 +138,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 
 /* ПРОСМОТР */
 .watch-player{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:14px}
-.watch-player iframe,.watch-player video{width:100%;height:100%;display:block;border:0}
+.watch-player iframe,.watch-player video,.watch-player>div{width:100%!important;height:100%!important;display:block;border:0}
 .watch-title{font-size:19px;line-height:1.3;font-weight:800;margin:0 0 8px;overflow-wrap:anywhere}
 .watch-date{color:var(--muted);font-size:12px;margin-bottom:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .watch-date svg{width:13px;height:13px}
@@ -216,7 +217,6 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
   <symbol id="i-dislike-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M17 14V2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2zM7.23 18.12 8 14H2.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 4.5 2H15v12l-4.26 7.99a3.13 3.13 0 0 1-3.51-3.87z"/></symbol>
   <symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-shield-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3zm-2 14-3-3 1.4-1.4L10 13.2l4.6-4.6L16 10l-6 6z"/></symbol>
   <symbol id="i-fire" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s-2 3-2 6c0-1 1-3 1-3s-1 4 2 6c0-2 1-3 1-3s2 3 2 6c0 4-3 7-6 7s-6-3-6-7c0-2 1-5 3-7 0 0 0 2 1 3 0-3 4-6 4-8z"/></symbol>
@@ -419,6 +419,9 @@ let votes = {}, xp = 0, watchedVideos = [], likedVideos = [], commentCount = 0;
 let commentCounts = {}, hls = null, currentVideoId = null, currentVideoObj = null;
 let previousScreen = "youtube", sheetOpen = false;
 
+let ytPlayer = null;
+let ytCurrentId = null;
+
 try { votes = JSON.parse(localStorage.getItem("neukVotes") || "{}"); } catch(e) {}
 try { xp = Number(localStorage.getItem("neukXP") || "0") || 0; } catch(e) {}
 try { watchedVideos = JSON.parse(localStorage.getItem("neukWatched") || "[]"); } catch(e) {}
@@ -552,21 +555,13 @@ function getRank(x) {
 function renderProfile() {
   var r = getRank(xp), pct = 100, rem = 0;
   if (r.next) { pct = ((xp - r.current.xp) / (r.next.xp - r.current.xp)) * 100; rem = r.next.xp - xp; }
-
-  /* Уровень = 1 + XP / 100 (каждые 100 XP = новый уровень) */
   var level = Math.floor(xp / 100) + 1;
-
-  /* Общий прогресс до максимального ранга */
   var maxXP = RANKS[RANKS.length - 1].xp;
   var totalPct = Math.min(100, Math.round((xp / maxXP) * 100));
 
   var map = {
-    watchedCount: watchedVideos.length,
-    xpCount: xp,
-    likesCount: likedVideos.length,
-    commentsCount: commentCount,
-    rankName: r.current.name,
-    levelCount: level,
+    watchedCount: watchedVideos.length, xpCount: xp, likesCount: likedVideos.length,
+    commentsCount: commentCount, rankName: r.current.name, levelCount: level,
     xpText: r.next ? (rem + " XP до ранга «" + r.next.name + "»") : "Максимальный ранг достигнут",
     rankProgressPct: totalPct + "%"
   };
@@ -575,15 +570,14 @@ function renderProfile() {
   var bar = document.getElementById("xpBar"); if (bar) bar.style.width = pct + "%";
   var totalBar = document.getElementById("rankProgressBar"); if (totalBar) totalBar.style.width = totalPct + "%";
 
-  /* Цвет иконки ранга зависит от ранга */
   var rankIcon = document.getElementById("rankIcon");
   if (rankIcon) {
     var gradients = [
-      "linear-gradient(135deg,#64748b,#475569)",   // Новичок — серый
-      "linear-gradient(135deg,#22c55e,#15803d)",   // Зритель — зелёный
-      "linear-gradient(135deg,#3b82f6,#1d4ed8)",   // Фанат — синий
-      "linear-gradient(135deg,#ff8a5c,#b91c1c)",   // Легенда — оранжево-красный
-      "linear-gradient(135deg,#ffc83d,#f59e0b)"    // NEUK-мастер — золото
+      "linear-gradient(135deg,#64748b,#475569)",
+      "linear-gradient(135deg,#22c55e,#15803d)",
+      "linear-gradient(135deg,#3b82f6,#1d4ed8)",
+      "linear-gradient(135deg,#ff8a5c,#b91c1c)",
+      "linear-gradient(135deg,#ffc83d,#f59e0b)"
     ];
     rankIcon.style.background = gradients[Math.min(RANKS.indexOf(r.current), 4)];
   }
@@ -605,37 +599,96 @@ function renderProfile() {
   }
 }
 
+/* === ПЛЕЕР === */
+function initYTPlayer(videoId) {
+  var wrap = document.getElementById("playerWrap");
+  if (!wrap) return;
+  wrap.innerHTML = '<div id="ytPlayerHost" style="width:100%;height:100%"></div>';
+  ytCurrentId = videoId;
+
+  function create() {
+    ytPlayer = new YT.Player("ytPlayerHost", {
+      videoId: videoId,
+      playerVars: {
+        autoplay: 1,
+        controls: 1,
+        modestbranding: 1,
+        rel: 0,
+        showinfo: 0,
+        iv_load_policy: 3,
+        fs: 1,
+        playsinline: 1,
+        disablekb: 0
+      },
+      events: {
+        onReady: function(e) {
+          try { e.target.playVideo(); } catch(err) {}
+        },
+        onError: function(e) {
+          var noteEl = document.getElementById("playerNote");
+          if (noteEl) noteEl.textContent = "Видео недоступно или удалено.";
+        }
+      }
+    });
+  }
+
+  if (window.YT && window.YT.Player) {
+    create();
+  } else {
+    window.onYouTubeIframeAPIReady = create;
+  }
+}
+
 function playVideo(id) {
   var v = findVideo(id); if (!v) return;
   var isFull = fullVideos.indexOf(v) >= 0;
   if (isFull && !hasFullAccess()) { showScreen("full"); return; }
+
   var active = document.querySelector(".screen.active");
   if (active && active.id !== "watch") previousScreen = active.id;
-  stopPlayer(); currentVideoId = String(v.id); currentVideoObj = v;
+
+  stopPlayer();
+  currentVideoId = String(v.id);
+  currentVideoObj = v;
+
   document.getElementById("watchTitle").textContent = v.title;
+
   var dateEl = document.getElementById("watchDate");
   if (dateEl) {
     var lock = isFull ? '<span class="lock-badge"><svg class="ico"><use href="#i-shield-fill"/></svg>ПРИВАТ</span>' : '';
     dateEl.innerHTML = '<span><svg class="ico"><use href="#i-calendar"/></svg> '+escapeHTML(formatDate(v.date))+'</span>'+lock;
   }
+
   showScreen("watch");
-  var wrap = document.getElementById("playerWrap"), noteEl = document.getElementById("playerNote");
-  if (!wrap) return;
+
+  var noteEl = document.getElementById("playerNote");
+  if (noteEl) noteEl.textContent = "";
+
   if (isFull) {
+    var wrap = document.getElementById("playerWrap");
     wrap.innerHTML = '<video id="video" controls playsinline webkit-playsinline></video>';
     var video = document.getElementById("video");
-    if (!v.url) { if (noteEl) noteEl.textContent = "Ссылка не добавлена."; }
-    else if (window.Hls && window.Hls.isSupported()) {
-      hls = new window.Hls(); hls.loadSource(v.url); hls.attachMedia(video);
+    if (!v.url) {
+      if (noteEl) noteEl.textContent = "Ссылка не добавлена.";
+    } else if (window.Hls && window.Hls.isSupported()) {
+      hls = new window.Hls();
+      hls.loadSource(v.url);
+      hls.attachMedia(video);
       hls.on(window.Hls.Events.MANIFEST_PARSED, function(){ video.play().catch(function(){}); });
       hls.on(window.Hls.Events.ERROR, function(e,d){ if (d && d.fatal && noteEl) noteEl.textContent = "Не удалось загрузить видео."; });
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) { video.src = v.url; video.play().catch(function(){}); }
-    else if (noteEl) noteEl.textContent = "Формат не поддерживается.";
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = v.url;
+      video.play().catch(function(){});
+    } else if (noteEl) {
+      noteEl.textContent = "Формат не поддерживается.";
+    }
   } else {
-    wrap.innerHTML = '<iframe src="https://www.youtube.com/embed/'+escapeHTML(v.youtubeId)+'?rel=0&playsinline=1" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    initYTPlayer(v.youtubeId);
   }
+
   if (watchedVideos.indexOf(id) < 0) { watchedVideos.push(id); addXP(5); }
-  updateReactions(); loadCommentCountForCurrent();
+  updateReactions();
+  loadCommentCountForCurrent();
 }
 
 function updateReactions() {
@@ -759,6 +812,7 @@ async function loadComments(videoId) {
 function stopPlayer() {
   var wrap = document.getElementById("playerWrap");
   if (hls) { try{hls.destroy();}catch(e){} hls = null; }
+  if (ytPlayer && ytPlayer.destroy) { try{ytPlayer.destroy();}catch(e){} ytPlayer = null; }
   if (wrap) wrap.innerHTML = "";
 }
 

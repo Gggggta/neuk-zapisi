@@ -619,7 +619,7 @@ const ADMIN_IDS = [
   8578099058,
 ];
 const BUY_PRIVATE_URL = "https://t.me/tribute/app?startapp=sTrV";
-const COMMENTS_URL = "https://rhtuaabexrddhmzcvpij.supabase.co/functions/v1/comments";
+const COMMENTS_URL = "https://rhtuaabexrddhmzcvpij.supabase.co/rest/v1/comments";
 const SUPABASE_URL = "https://rhtuaabexrddhmzcvpij.supabase.co";
 const SUPABASE_KEY = "sb_publishable_UJbQXfDbfpxi6wrYcrz1WQ_FvVjjwup";
 const ACCESS_TABLE = SUPABASE_URL + "/rest/v1/access_list";
@@ -782,11 +782,6 @@ function saveData() {
 function addXP(a) { xp += a; saveData(); renderProfile(); }
 function escapeHTML(v) { return String(v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function formatDate(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return iso; return d.toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", year:"numeric" }); }
-function getAuthHeaders(extra) {
-  extra = extra || {}; var initData = tg && tg.initData ? tg.initData : "";
-  if (!initData) throw new Error("no_auth");
-  var h = {}; for (var k in extra) h[k] = extra[k]; h["x-telegram-init-data"] = initData; return h;
-}
 
 function showScreen(id) {
   if (id === "admin" && !isAdmin()) { showScreen("home"); return; }
@@ -1223,46 +1218,118 @@ function closeComments() {
   document.addEventListener("mouseup", end);
 })();
 
+/* ============ КОММЕНТАРИИ — НАПРЯМУЮ ЧЕРЕЗ SUPABASE REST ============ */
 async function loadCommentCountForCurrent() {
   if (!currentVideoId) return;
   try {
-    var res = await fetch(COMMENTS_URL + "?video_id=" + encodeURIComponent(String(currentVideoId)), { headers: getAuthHeaders() });
+    var res = await fetch(
+      COMMENTS_URL + "?video_id=eq." + encodeURIComponent(String(currentVideoId)) + "&select=id",
+      { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } }
+    );
     if (!res.ok) return;
     var comments = await res.json();
-    if (Array.isArray(comments)) { commentCounts[String(currentVideoId)] = comments.length; updateReactions(); }
+    if (Array.isArray(comments)) {
+      commentCounts[String(currentVideoId)] = comments.length;
+      updateReactions();
+    }
   } catch(e) {}
 }
+
 async function loadComments(videoId) {
   var list = document.getElementById("commentsList"); if (!list) return;
   list.innerHTML = '<div class="sheet-empty">Загружаем...</div>';
   try {
-    var res = await fetch(COMMENTS_URL + "?video_id=" + encodeURIComponent(String(videoId)), { headers: getAuthHeaders() });
+    var res = await fetch(
+      COMMENTS_URL + "?video_id=eq." + encodeURIComponent(String(videoId)) +
+      "&select=*&order=created_at.asc",
+      { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } }
+    );
     if (!res.ok) throw new Error("err");
     var comments = await res.json();
     if (!Array.isArray(comments) || !comments.length) {
       list.innerHTML = '<div class="sheet-empty">Комментариев пока нет. Будь первым!</div>';
-      commentCounts[String(videoId)] = 0; updateReactions(); return;
+      commentCounts[String(videoId)] = 0;
+      updateReactions();
+      return;
     }
     commentCounts[String(videoId)] = comments.length;
     list.innerHTML = comments.map(function(c){
-      var d = new Date(c.created_at); var dt = isNaN(d.getTime()) ? "" : d.toLocaleString("ru-RU");
-      return '<article class="comment"><div class="comment-head"><span class="comment-author">'+escapeHTML(c.username||"Зритель")+'</span><span class="comment-date">'+escapeHTML(dt)+'</span></div><div class="comment-message">'+escapeHTML(c.message||"")+'</div></article>';
+      var d = new Date(c.created_at);
+      var dt = isNaN(d.getTime()) ? "" : d.toLocaleString("ru-RU");
+      var uid = c.telegram_id || c.telegram_user_id || null;
+      var authorName = c.username || c.first_name || "Зритель";
+      var clickable = uid ? ' onclick="openUserProfile(' + uid + ')" style="cursor:pointer" title="Открыть профиль"' : '';
+      return '<article class="comment">' +
+        '<div class="comment-head">' +
+          '<span class="comment-author"' + clickable + '>' + escapeHTML(authorName) + '</span>' +
+          '<span class="comment-date">' + escapeHTML(dt) + '</span>' +
+        '</div>' +
+        '<div class="comment-message">' + escapeHTML(c.message || "") + '</div>' +
+      '</article>';
     }).join("");
     updateReactions();
-  } catch(e) { list.innerHTML = '<div class="sheet-empty">Не удалось загрузить.</div>'; }
+  } catch(e) {
+    list.innerHTML = '<div class="sheet-empty">Не удалось загрузить.</div>';
+  }
 }
+
+function openUserProfile(uid) {
+  if (!uid) return;
+  var url = "tg://user?id=" + uid;
+  if (tg && tg.openTelegramLink) {
+    tg.openTelegramLink(url);
+  } else {
+    window.open(url, "_blank");
+  }
+}
+
 (function initCommentForm(){
   var form = document.getElementById("commentForm"); if (!form) return;
   form.addEventListener("submit", async function(ev){
     ev.preventDefault();
-    var input = document.getElementById("commentInput"), button = document.getElementById("commentSend");
-    var message = input.value.trim(); if (!currentVideoId || !message) return;
+    var input = document.getElementById("commentInput");
+    var button = document.getElementById("commentSend");
+    var status = document.getElementById("commentStatus");
+    var message = input.value.trim();
+    if (!currentVideoId || !message) return;
     button.disabled = true;
+    if (status) status.textContent = "Отправляем...";
+
+    var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+
     try {
-      var res = await fetch(COMMENTS_URL, { method:"POST", headers: getAuthHeaders({"Content-Type":"application/json"}), body: JSON.stringify({ video_id: String(currentVideoId), message: message }) });
-      if (!res.ok) throw new Error("err");
-      input.value = ""; commentCount++; addXP(15); await loadComments(currentVideoId);
-    } catch(e) {} finally { button.disabled = false; }
+      var res = await fetch(COMMENTS_URL, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          video_id: String(currentVideoId),
+          message: message,
+          telegram_id: user ? user.id : null,
+          username: user && user.username ? user.username : (user && user.first_name ? user.first_name : "Зритель"),
+          first_name: user && user.first_name ? user.first_name : ""
+        })
+      });
+      if (!res.ok) {
+        var errText = await res.text();
+        console.error("Comment error:", res.status, errText);
+        throw new Error("Ошибка: " + res.status);
+      }
+      input.value = "";
+      if (status) status.textContent = "Комментарий опубликован!";
+      commentCount++;
+      addXP(15);
+      await loadComments(currentVideoId);
+    } catch(e) {
+      if (status) status.textContent = "Не удалось отправить. Попробуй ещё.";
+      console.error(e);
+    } finally {
+      button.disabled = false;
+    }
   });
 })();
 

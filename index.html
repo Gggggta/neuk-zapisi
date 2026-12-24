@@ -434,7 +434,7 @@ body.watch-mode .watch-sticky{padding-top:36px}
 .user-close{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;z-index:5;font-size:16px}
 
 /* === ЗНАЧКИ === */
-.user-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:8px;vertical-align:middle;filter:drop-shadow(0 2px 8px rgba(168,85,247,.4))}
+.user-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:8px;vertical-align:middle;filter:drop-shadow(0 2px 8px rgba(168,85,247,.4))}
 .user-badge img{width:100%;height:100%;object-fit:contain;display:block}
 
 .badge-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
@@ -940,6 +940,8 @@ let votes = {}, xp = 0, watchedVideos = [], likedVideos = [], commentCount = 0;
 let commentCounts = {}, hls = null, currentVideoId = null, currentVideoObj = null;
 let previousScreen = "youtube", sheetOpen = false;
 let ytPlayer = null, ytCurrentId = null;
+let xpTimer = null;
+let lastAwardedMinute = 0;
 let commentsCache = [];
 let reactionsCache = [];
 let myReactions = {};
@@ -1473,7 +1475,7 @@ function playVideo(id) {
   } else if (v.telegramPost) { initTelegramPost(v.telegramPost); }
   else { initYTPlayer(v.youtubeId); }
   incView(v);
-  if (watchedVideos.indexOf(id) < 0) { watchedVideos.push(id); addXP(5); }
+  if (watchedVideos.indexOf(id) < 0) { watchedVideos.push(id); addXP(25); }
   updateReactions();
   loadCommentCountForCurrent();
   renderRecommended(v.id);
@@ -1486,6 +1488,7 @@ function playVideo(id) {
       body: JSON.stringify({ id: _myIdW, watched: watchedVideos.length })
     }).catch(function(){});
   }
+  startXpTracking();
 }
 
 function renderRecommended(currentId) {
@@ -1523,7 +1526,7 @@ function toggleVote(type, event) {
     if (type === "like") { var idx = likedVideos.indexOf(id); if (idx >= 0) likedVideos.splice(idx, 1); }
   } else {
     votes[key] = type;
-    if (type === "like" && !wasLike) { if (likedVideos.indexOf(id) < 0) { likedVideos.push(id); addXP(10); } }
+    if (type === "like" && !wasLike) { if (likedVideos.indexOf(id) < 0) { likedVideos.push(id); addXP(20); } }
     if (type === "like") triggerLikeAnimation(); else triggerDislikeAnimation();
   }
   saveData(); updateReactions();
@@ -1966,7 +1969,7 @@ function closeUserProfile() {}
       }
       input.value = "";
       commentCount++;
-      addXP(15);
+      addXP(5);
 
       var _myIdC = getMyId();
       if (_myIdC) {
@@ -1984,10 +1987,34 @@ function closeUserProfile() {}
 })();
 
 function stopPlayer() {
+  stopXpTracking();
   var wrap = document.getElementById("playerWrap");
   if (hls) { try{hls.destroy();}catch(e){} hls = null; }
   if (ytPlayer && ytPlayer.destroy) { try{ytPlayer.destroy();}catch(e){} ytPlayer = null; }
   if (wrap) wrap.innerHTML = "";
+}
+
+function startXpTracking() {
+  stopXpTracking();
+  lastAwardedMinute = 0;
+  xpTimer = setInterval(function() {
+    var t = 0;
+    if (ytPlayer && ytPlayer.getCurrentTime) {
+      try { t = ytPlayer.getCurrentTime() || 0; } catch(e) {}
+    } else {
+      var v = document.getElementById("video");
+      if (v) t = v.currentTime || 0;
+    }
+    var minute = Math.floor(t / 60);
+    if (minute > lastAwardedMinute) {
+      lastAwardedMinute = minute;
+      addXP(1);
+    }
+  }, 5000);
+}
+
+function stopXpTracking() {
+  if (xpTimer) { clearInterval(xpTimer); xpTimer = null; }
 }
 
 (function initSnow(){

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#11101a">
 <title>НЕУКЗАПИСИ</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
@@ -11,7 +11,8 @@
 <style>
 :root{--bg:#11101a;--panel:#191624;--purple:#a855f7;--text:#f4f6ff;--muted:#aaa0bd;--line:#342843;--yellow:#ffc83d;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#392052 0%,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:110px;overflow-x:hidden;overflow-x:clip}
+html{overscroll-behavior-y:none}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#392052 0%,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:110px;overflow-x:hidden;overflow-x:clip;overscroll-behavior-y:none}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
 .app{max-width:650px;margin:auto;padding:17px 16px 25px;position:relative;z-index:2}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
@@ -231,7 +232,7 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .back svg{width:14px;height:14px}
 
 /* ПРОСМОТР */
-.watch-sticky{position:sticky;top:0;z-index:20;background:#11101a;padding-top:100px;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.watch-sticky{position:sticky;top:0;z-index:20;padding-top:100px;background:linear-gradient(180deg,rgba(17,16,26,0) 0px,rgba(17,16,26,.65) 85px,#11101a 100px);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .watch-player{position:relative;z-index:5;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:14px}
 .watch-player iframe,.watch-player video,.watch-player>div{width:100%!important;height:100%!important;display:block;border:0}
 .watch-title{font-size:19px;line-height:1.3;font-weight:800;margin:0 0 8px;overflow-wrap:anywhere}
@@ -755,7 +756,12 @@ const RANKS = [
 ];
 
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-if (tg) { try{tg.ready();}catch(e){} try{tg.expand();}catch(e){} }
+if (tg) {
+  try { tg.ready(); } catch(e) {}
+  try { tg.expand(); } catch(e) {}
+  try { if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes(); } catch(e) {}
+  try { if (typeof tg.requestFullscreen === "function") tg.requestFullscreen(); } catch(e) {}
+}
 
 function getMyId() { return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : null; }
 function isAdmin() { const id = getMyId(); return id && ADMIN_IDS.indexOf(id) >= 0; }

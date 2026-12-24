@@ -14,9 +14,8 @@
 html{overscroll-behavior-y:none}
 body{margin:0;background:radial-gradient(ellipse at 50% -15%,#392052 0%,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:110px;overflow-x:hidden;overflow-x:clip;overscroll-behavior-y:none}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{max-width:650px;margin:auto;padding:calc(8px + env(safe-area-inset-top, 0px)) 16px 25px;position:relative;z-index:2}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-body.watch-mode .top{display:none}
+.app{max-width:650px;margin:auto;padding:calc(max(56px, var(--tg-content-safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) + 8px) 16px 25px;position:relative;z-index:2}
+.top{display:none}
 .logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:#c56aff}
 .top-label{color:var(--muted);font-size:10px;letter-spacing:2px}
 .screen{display:none}.screen.active{display:block}

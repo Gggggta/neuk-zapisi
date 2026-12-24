@@ -610,6 +610,49 @@ body.watch-mode .watch-sticky{padding-top:36px}
   </div>
 </section>
 
+<section class="screen" id="userProfile">
+  <div class="prof-wrap">
+    <div class="prof-card" id="upCard">
+      <div class="prof-glow"></div>
+      <div class="prof-header">
+        <div class="prof-avatar-wrap">
+          <div class="rank-aura" id="upAura"></div>
+          <div class="prof-avatar" id="upAvatar">?</div>
+          <div class="prof-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/></svg></div>
+        </div>
+        <div class="prof-info">
+          <h2 class="prof-name" id="upName">Зритель</h2>
+          <div class="prof-nick" id="upNick">@neukweb</div>
+          <div class="prof-online"><span class="prof-dot"></span> В сети</div>
+        </div>
+      </div>
+      <div class="prof-level-row">
+        <div class="prof-level-label">Уровень</div>
+        <div class="prof-level-num" id="upLevel">1</div>
+      </div>
+      <div class="prof-rank-row">
+        <div class="prof-rank-icon" id="upRankIcon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <div class="prof-rank-body">
+          <div class="prof-rank-name" id="upRankName">Новичок</div>
+          <div class="prof-rank-bar"><div id="upXpBar"></div></div>
+          <div class="prof-rank-sub" id="upXpText">—</div>
+        </div>
+      </div>
+      <div class="prof-stats">
+        <div class="prof-stat"><strong id="upWatched">0</strong><span>Просмотрено</span></div>
+        <div class="prof-stat"><strong id="upXp">0</strong><span>Всего XP</span></div>
+        <div class="prof-stat"><strong id="upLikes">0</strong><span>Лайков</span></div>
+        <div class="prof-stat"><strong id="upComments">0</strong><span>Комментов</span></div>
+      </div>
+      <div class="prof-progress-section">
+        <div class="prof-progress-label">Прогресс до максимального ранга</div>
+        <div class="prof-progress-bar"><div class="prof-progress-fill" id="upProgressBar"></div></div>
+        <div class="prof-progress-ends"><span>1</span><span id="upProgressPct">0%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="screen" id="watch">
   <button class="back" onclick="showScreen(previousScreen || 'youtube')"><svg class="ico"><use href="#i-arrow-left"/></svg> Назад</button>
   <div class="watch-sticky">
@@ -735,44 +778,6 @@ body.watch-mode .watch-sticky{padding-top:36px}
   <div class="edit-actions">
     <button class="edit-btn-cancel" onclick="closeEditModal()">Отмена</button>
     <button class="edit-btn-save" onclick="saveProfileEdits()">Сохранить</button>
-  </div>
-</div>
-
-<!-- МОДАЛКА ПРОФИЛЯ АВТОРА -->
-<div class="user-modal-overlay" id="userOverlay" onclick="closeUserProfile()"></div>
-<div class="user-modal" id="userModal">
-  <div class="prof-card" id="userModalCard" style="position:relative">
-    <button class="user-close" onclick="closeUserProfile()">✕</button>
-    <div class="prof-glow"></div>
-    <div class="prof-header">
-      <div class="prof-avatar-wrap">
-        <div class="rank-aura" id="userAura"></div>
-        <div class="prof-avatar" id="userAvatar">?</div>
-        <div class="prof-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/></svg></div>
-      </div>
-      <div class="prof-info">
-        <h2 class="prof-name" id="userName">Зритель</h2>
-        <div class="prof-nick" id="userNick">@neukweb</div>
-        <div class="prof-online"><span class="prof-dot"></span> В сети</div>
-      </div>
-    </div>
-    <div class="prof-level-row">
-      <div class="prof-level-label">Уровень</div>
-      <div class="prof-level-num" id="userLevel">1</div>
-    </div>
-    <div class="prof-rank-row">
-      <div class="prof-rank-icon" id="userRankIcon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-      <div class="prof-rank-body">
-        <div class="prof-rank-name" id="userRankName">Новичок</div>
-        <div class="prof-rank-bar"><div id="userXpBar"></div></div>
-        <div class="prof-rank-sub" id="userXpText">—</div>
-      </div>
-    </div>
-    <div class="prof-progress-section">
-      <div class="prof-progress-label">Прогресс до максимального ранга</div>
-      <div class="prof-progress-bar"><div class="prof-progress-fill" id="userProgressBar"></div></div>
-      <div class="prof-progress-ends"><span>1</span><span id="userProgressPct">0%</span></div>
-    </div>
   </div>
 </div>
 
@@ -940,7 +945,17 @@ function saveData() {
     localStorage.setItem("neukComments", String(commentCount));
   } catch(e) {}
 }
-function addXP(a) { xp += a; saveData(); renderProfile(); }
+function addXP(a) {
+  xp += a; saveData(); renderProfile();
+  var myId = getMyId();
+  if (myId) {
+    fetch(SUPABASE_URL + "/rest/v1/profiles", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
+      body: JSON.stringify({ id: myId, xp: xp })
+    }).catch(function(){});
+  }
+}
 function escapeHTML(v) { return String(v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function formatDate(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return iso; return d.toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", year:"numeric" }); }
 
@@ -962,8 +977,8 @@ function showScreen(id) {
   document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active");});
   var target = document.getElementById(id); if (target) target.classList.add("active");
   updateNavActive(id);
-    document.body.classList.toggle("watch-mode", id === "watch");
-  if (id !== "watch") stopPlayer();
+  document.body.classList.toggle("watch-mode", id === "watch" || id === "userProfile");
+  if (id !== "watch" && id !== "userProfile") stopPlayer();
   if (id === "home") renderHome();
   if (id === "youtube") renderYouTube();
   if (id === "full") renderFull();
@@ -978,10 +993,9 @@ function updateNavActive(id) {
 if (tg && tg.BackButton) {
   tg.BackButton.onClick(function() {
     if (sheetOpen) { closeComments(); return; }
-    if (document.getElementById("userModal")?.classList.contains("open")) { closeUserProfile(); return; }
     var active = document.querySelector(".screen.active");
     var id = active ? active.id : "home";
-    if (id === "watch") showScreen(previousScreen || "home"); else showScreen("home");
+    if (id === "watch" || id === "userProfile") showScreen(previousScreen || "home"); else showScreen("home");
   });
 }
 
@@ -1007,7 +1021,7 @@ function hcard(v) {
   '</div>';
 }
 
-/* Карточка для вида "список" */
+  /* Карточка для вида "список" */
 function card(v) {
   var image = v.thumbnail ? '<img src="'+escapeHTML(v.thumbnail)+'" alt="Превью">' : "";
   var placeholderStyle = v.thumbnail ? "display:none" : "display:flex";
@@ -1300,7 +1314,16 @@ async function saveProfileEdits() {
           "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY,
           "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates"
         },
-        body: JSON.stringify({ id: myId, name: customNick || "", photo_url: customAvatar || "" })
+        body: JSON.stringify({
+          id: myId,
+          name: customNick || "",
+          nick: customNick || "",
+          photo_url: customAvatar || "",
+          xp: xp,
+          card_color: customCardColor,
+          card_pattern: customCardPattern,
+          card_anim: customCardAnim
+        })
       });
     } catch(e) {}
   }
@@ -1370,6 +1393,15 @@ function playVideo(id) {
   updateReactions();
   loadCommentCountForCurrent();
   renderRecommended(v.id);
+
+  var _myIdW = getMyId();
+  if (_myIdW) {
+    fetch(SUPABASE_URL + "/rest/v1/profiles", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
+      body: JSON.stringify({ id: _myIdW, watched: watchedVideos.length })
+    }).catch(function(){});
+  }
 }
 
 function renderRecommended(currentId) {
@@ -1411,6 +1443,15 @@ function toggleVote(type, event) {
     if (type === "like") triggerLikeAnimation(); else triggerDislikeAnimation();
   }
   saveData(); updateReactions();
+
+  var _myIdL = getMyId();
+  if (_myIdL) {
+    fetch(SUPABASE_URL + "/rest/v1/profiles", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
+      body: JSON.stringify({ id: _myIdL, likes: likedVideos.length })
+    }).catch(function(){});
+  }
 }
 
 function triggerLikeAnimation() {
@@ -1559,7 +1600,7 @@ function renderComments() {
 
   list.innerHTML = sorted.map(function(c) {
     var profile = c.telegram_id ? profilesCache[String(c.telegram_id)] : null;
-    var authorName = c.username || c.first_name || "Зритель";
+    var authorName = (profile && profile.name) ? profile.name : (c.username || c.first_name || "Зритель");
     var photo = (profile && profile.photo_url) ? profile.photo_url : (c.photo_url || "");
     var avatarHTML = photo
       ? '<img src="' + escapeHTML(photo) + '" alt="">'
@@ -1710,13 +1751,13 @@ function fillCommentInputAvatar() {
 
 /* ============ ПРОФИЛЬ АВТОРА ============ */
 async function openUserProfile(uid) {
-  if (!uid) { return; }
-  var modal = document.getElementById("userModal"), overlay = document.getElementById("userOverlay");
-  if (!modal || !overlay) return;
-  overlay.classList.add("open");
-  modal.classList.add("open");
+  if (!uid) return;
+  if (sheetOpen) closeComments();
+  var active = document.querySelector(".screen.active");
+  if (active && active.id !== "userProfile") previousScreen = active.id;
 
   var name = "Зритель", nick = "@neukweb", photo = "", xpUser = 0, watchedUser = 0, likesUser = 0, commentsUser = 0;
+  var cardColor = "black", cardPattern = "none", cardAnim = "none";
 
   try {
     var res = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + uid + "&select=*", {
@@ -1725,13 +1766,17 @@ async function openUserProfile(uid) {
     if (res.ok) {
       var arr = await res.json();
       if (arr && arr[0]) {
-        name = arr[0].name || name;
-        nick = arr[0].nick || nick;
-        photo = arr[0].photo_url || "";
-        xpUser = arr[0].xp || 0;
-        watchedUser = arr[0].watched || 0;
-        likesUser = arr[0].likes || 0;
-        commentsUser = arr[0].comments || 0;
+        var p = arr[0];
+        name = p.name || name;
+        nick = p.nick || nick;
+        photo = p.photo_url || "";
+        xpUser = p.xp || 0;
+        watchedUser = p.watched || 0;
+        likesUser = p.likes || 0;
+        commentsUser = p.comments || 0;
+        cardColor = p.card_color || "black";
+        cardPattern = p.card_pattern || "none";
+        cardAnim = p.card_anim || "none";
       }
     }
   } catch(e) {}
@@ -1742,28 +1787,62 @@ async function openUserProfile(uid) {
     if (!photo) photo = c.photo_url || "";
   }
 
-  document.getElementById("userName").textContent = name;
-  document.getElementById("userNick").textContent = nick;
-  document.getElementById("userAvatar").innerHTML = photo
-    ? '<img src="' + escapeHTML(photo) + '" alt="">'
-    : escapeHTML((name || "З").trim().charAt(0).toUpperCase());
+  document.getElementById("upName").textContent = name;
+  document.getElementById("upNick").textContent = nick;
+  var av = document.getElementById("upAvatar");
+  if (photo) av.innerHTML = '<img src="' + escapeHTML(photo) + '" alt="">';
+  else av.textContent = (name || "З").trim().charAt(0).toUpperCase();
 
   var r = getRank(xpUser);
-  document.getElementById("userLevel").textContent = Math.floor(xpUser / 100) + 1;
-  document.getElementById("userRankName").textContent = r.current.name;
-  document.getElementById("userAura").className = "rank-aura" + (r.current.aura ? " " + r.current.aura : "");
+  document.getElementById("upLevel").textContent = Math.floor(xpUser / 100) + 1;
+  document.getElementById("upRankName").textContent = r.current.name;
+  document.getElementById("upAura").className = "rank-aura" + (r.current.aura ? " " + r.current.aura : "");
+
+  var gradients = [
+    "linear-gradient(135deg,#64748b,#475569)",
+    "linear-gradient(135deg,#22c55e,#15803d)",
+    "linear-gradient(135deg,#3b82f6,#1d4ed8)",
+    "linear-gradient(135deg,#ff8a5c,#b91c1c)",
+    "linear-gradient(135deg,#ffc83d,#f59e0b)"
+  ];
+  document.getElementById("upRankIcon").style.background = gradients[Math.min(r.index, 4)];
+
+  var pct = 100, rem = 0;
+  if (r.next) { pct = ((xpUser - r.current.xp) / (r.next.xp - r.current.xp)) * 100; rem = r.next.xp - xpUser; }
+  document.getElementById("upXpBar").style.width = pct + "%";
   var maxXP = RANKS[RANKS.length - 1].xp;
   var totalPct = Math.min(100, Math.round((xpUser / maxXP) * 100));
-  document.getElementById("userProgressBar").style.width = totalPct + "%";
-  document.getElementById("userProgressPct").textContent = totalPct + "%";
-  document.getElementById("userXpText").textContent = xpUser + " XP · " + watchedUser + " просмотрено";
+  document.getElementById("upProgressBar").style.width = totalPct + "%";
+  document.getElementById("upProgressPct").textContent = totalPct + "%";
+  document.getElementById("upXpText").textContent = r.next ? (rem + " XP до ранга «" + r.next.name + "»") : "Максимальный ранг достигнут";
+  document.getElementById("upWatched").textContent = watchedUser;
+  document.getElementById("upXp").textContent = xpUser;
+  document.getElementById("upLikes").textContent = likesUser;
+  document.getElementById("upComments").textContent = commentsUser;
+
+  var card = document.getElementById("upCard");
+  card.className = "prof-card theme-" + cardColor + " pattern-" + cardPattern + (cardAnim !== "none" ? " anim-" + cardAnim : "");
+  var oldSnow = card.querySelector(".card-snow"); if (oldSnow) oldSnow.remove();
+  if (cardAnim === "snow") {
+    var snow = document.createElement("div"); snow.className = "card-snow";
+    var syms = ["❄","❅","❆","•","❄","✻"];
+    for (var i = 0; i < 18; i++) {
+      var s = document.createElement("span");
+      s.textContent = syms[Math.floor(Math.random() * syms.length)];
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.fontSize = (8 + Math.random() * 10) + "px";
+      s.style.animationDuration = (6 + Math.random() * 8) + "s";
+      s.style.animationDelay = (-Math.random() * 10) + "s";
+      s.style.setProperty("--sway", ((Math.random() - 0.5) * 80) + "px");
+      snow.appendChild(s);
+    }
+    card.appendChild(snow);
+  }
+
+  showScreen("userProfile");
 }
 
-function closeUserProfile() {
-  var modal = document.getElementById("userModal"), overlay = document.getElementById("userOverlay");
-  if (modal) modal.classList.remove("open");
-  if (overlay) overlay.classList.remove("open");
-}
+function closeUserProfile() {}
 
 (function initCommentForm(){
   var form = document.getElementById("commentForm"); if (!form) return;
@@ -1798,6 +1877,16 @@ function closeUserProfile() {
       input.value = "";
       commentCount++;
       addXP(15);
+
+      var _myIdC = getMyId();
+      if (_myIdC) {
+        fetch(SUPABASE_URL + "/rest/v1/profiles", {
+          method: "POST",
+          headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
+          body: JSON.stringify({ id: _myIdC, comments: commentCount })
+        }).catch(function(){});
+      }
+
       await loadComments(currentVideoId);
     } catch(e) { console.error(e); }
     finally { button.disabled = false; }
@@ -1826,8 +1915,36 @@ function stopPlayer() {
   }
 })();
 
+async function loadMyProfile() {
+  var myId = getMyId();
+  if (!myId) return;
+  try {
+    var res = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + myId + "&select=*", {
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+    });
+    if (!res.ok) return;
+    var arr = await res.json();
+    if (arr && arr[0]) {
+      var p = arr[0];
+      if (p.xp != null) xp = Math.max(xp, p.xp);
+      if (p.name) customNick = p.name;
+      if (p.photo_url) customAvatar = p.photo_url;
+      if (p.card_color) customCardColor = p.card_color;
+      if (p.card_pattern) customCardPattern = p.card_pattern;
+      if (p.card_anim) customCardAnim = p.card_anim;
+      saveData();
+      try { localStorage.setItem("neukCustomNick", customNick); } catch(e) {}
+      try { localStorage.setItem("neukCustomAvatar", customAvatar); } catch(e) {}
+      try { localStorage.setItem("neukCardColor", customCardColor); } catch(e) {}
+      try { localStorage.setItem("neukCardPattern", customCardPattern); } catch(e) {}
+      try { localStorage.setItem("neukCardAnim", customCardAnim); } catch(e) {}
+    }
+  } catch(e) {}
+}
+
 async function initApp() {
   try {
+    await loadMyProfile();
     renderHome(); renderYouTube(); renderProfile();
     if (isAdmin()) {
       var adminTile = document.getElementById("adminTile");

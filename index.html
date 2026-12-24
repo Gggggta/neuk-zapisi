@@ -794,7 +794,6 @@ const youtubeVideos = [
   { id:"yt-1", title:"Ирл Приколы Бывшая 200", date:"2026-12-21T18:00:00Z", youtubeId:"7BDAjyx44sg", duration:"", likes:0, dislikes:0, views:0 },
   { id:"yt-2", title:"Ирл Приколы с 4 девчонками", date:"2026-12-16T18:00:00Z", youtubeId:"Ia7Z23C4kNw", duration:"", likes:0, dislikes:0, views:0 },
   { id:"yt-3", title:"Ирл Пртколы Тарелочник", date:"2026-12-14T18:00:00Z", youtubeId:"g6mBhGJ8D8o", duration:"", likes:0, dislikes:0, views:0 },
-  { id:"yt-4", title:"Видео из Telegram-поста", date:"2026-12-23T18:00:00Z", telegramPost:"narezkiiiiii11/2", duration:"", likes:0, dislikes:0, views:0 }
 ].map(function(v) {
   if (!v.thumbnail && v.youtubeId) v.thumbnail = "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
   return v;
@@ -1109,9 +1108,27 @@ async function loadCommentCountsForVideos(videos) {
 
 function renderHome() {
   var trendEl = document.getElementById("homeTrending");
-  if (trendEl) trendEl.innerHTML = youtubeVideos.length ? youtubeVideos.map(hcard).join("") : '<div class="empty">Видео пока нет.</div>';
+  if (trendEl) {
+    if (!youtubeVideos.length) {
+      trendEl.innerHTML = '<div class="empty">Видео пока нет.</div>';
+    } else {
+      var trending = youtubeVideos.slice().sort(function(a, b) {
+        return getViews(b) - getViews(a);
+      }).slice(0, 5);
+      trendEl.innerHTML = trending.map(hcard).join("");
+    }
+  }
   var latestEl = document.getElementById("homeLatest");
-  if (latestEl) latestEl.innerHTML = youtubeVideos.length ? youtubeVideos.slice(0,2).map(card).join("") : '<div class="empty">Видео пока нет.</div>';
+  if (latestEl) {
+    if (!youtubeVideos.length) {
+      latestEl.innerHTML = '<div class="empty">Видео пока нет.</div>';
+    } else {
+      var latest = youtubeVideos.slice().sort(function(a, b) {
+        return new Date(b.date) - new Date(a.date);
+      }).slice(0, 2);
+      latestEl.innerHTML = latest.map(card).join("");
+    }
+  }
   if (isAdmin()) {
     var adminTile = document.getElementById("adminTile");
     if (adminTile) adminTile.style.display = "";

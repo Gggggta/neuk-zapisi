@@ -80,6 +80,8 @@ body{padding-bottom:calc(140px + env(safe-area-inset-bottom, 0px))}
   background:linear-gradient(90deg,#a855f7,#d946ef,#ffc83d);
   box-shadow:0 0 10px #a855f7,0 0 20px #d946ef;
 }
+  body.watch-mode .app{padding-top:calc(max(var(--tg-content-safe-area-inset-top, 0px), env(safe-area-inset-top, 0px)) + 8px)}
+body.watch-mode .watch-sticky{padding-top:44px}
 
 /* ГЛАВНАЯ */
 .home-hero{position:relative;border-radius:28px;overflow:hidden;margin-bottom:28px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px;box-shadow:0 20px 50px #00000070}

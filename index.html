@@ -1500,20 +1500,20 @@ async function saveProfileEdits() {
 
 function initYTPlayer(videoId) {
   var wrap = document.getElementById("playerWrap"); if (!wrap) return;
-  wrap.innerHTML = '<div id="ytPlayerHost" style="width:100%;height:100%"></div>';
   ytCurrentId = videoId;
-  function create() {
-    ytPlayer = new YT.Player("ytPlayerHost", {
-      videoId: videoId,
-      playerVars: { autoplay: 1, controls: 1, modestbranding: 1, rel: 0, showinfo: 0, iv_load_policy: 3, fs: 1, playsinline: 1, disablekb: 0, origin: "https://gggggta.github.io" },
-      events: {
-        onReady: function(e) { try { e.target.playVideo(); } catch(err) {} },
-        onError: function(e) { var noteEl = document.getElementById("playerNote"); if (noteEl) noteEl.textContent = "Видео недоступно или удалено."; }
-      }
-    });
-  }
-  if (window.YT && window.YT.Player) create();
-  else window.onYouTubeIframeAPIReady = create;
+  ytPlayer = null;
+
+  var origin = encodeURIComponent(window.location.origin || "https://gggggta.github.io");
+  var url = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) +
+            "?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&origin=" + origin;
+
+  wrap.innerHTML =
+    '<iframe src="' + url + '" ' +
+    'style="width:100%;height:100%;border:0;display:block" ' +
+    'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+    'allowfullscreen ' +
+    'referrerpolicy="strict-origin-when-cross-origin">' +
+    '</iframe>';
 }
 
 function initTelegramPost(postPath) {

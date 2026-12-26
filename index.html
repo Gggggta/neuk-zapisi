@@ -50,35 +50,32 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .home-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
 .brand .logo{font-size:23px;font-weight:900;letter-spacing:1.6px;color:#fff;line-height:1}
 .brand .logo span{color:var(--pink)}
-.brand-sub{font-size:8.5px;letter-spacing:4px;color:#9A9AA5;margin-top:7px;font-weight:700}
-.home-menu{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 14px;border-radius:999px;background:#16161A;border:1px solid var(--line);color:#fff;flex-shrink:0}
-.home-menu svg{width:18px;height:18px;color:#fff;display:block}
-.home-menu .dots{display:inline-flex;gap:3px}
-.home-menu .dots i{width:4px;height:4px;border-radius:50%;background:#fff;display:block}
 
 /* === ОНЛАЙН-БАННЕР === */
 .online-banner{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#141417;border:1px solid var(--line);border-radius:20px;margin-bottom:16px}
 .online-icon{width:42px;height:42px;border-radius:12px;background:rgba(255,46,147,.12);border:1px solid rgba(255,46,147,.25);display:grid;place-items:center;color:var(--pink);flex-shrink:0}
 .online-icon svg{width:22px;height:22px}
 .online-info{flex:1;min-width:0}
-.online-title{font-size:13px;font-weight:850;color:#fff;display:flex;align-items:center;gap:6px;margin-bottom:3px;letter-spacing:.3px}
+.online-title{font-size:13px;font-weight:850;color:#fff;display:flex;align-items:center;gap:6px;margin-bottom:0;letter-spacing:.3px}
 .online-title .live{color:var(--lime)}
+.online-title .offline{color:var(--muted)}
 .online-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:onlinePulse 1.5s ease-in-out infinite;flex-shrink:0}
+.online-dot.offline{background:#5E5E68;box-shadow:none;animation:none}
+.online-banner.offline .online-icon{color:var(--muted);background:rgba(255,255,255,.05);border-color:var(--line)}
+.online-banner.offline .online-title{color:var(--muted)}
 @keyframes onlinePulse{0%,100%{opacity:1}50%{opacity:.35}}
-.online-sub{font-size:11px;color:var(--muted)}
 .online-btn{background:var(--lime);border:0;border-radius:999px;color:#0A0A0A;padding:10px 16px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;flex-shrink:0}
 .online-btn svg{width:12px;height:12px}
 .online-btn:active{transform:scale(.96)}
 
 /* === HERO === */
-.hero-banner{position:relative;border-radius:26px;overflow:hidden;margin-bottom:26px;min-height:238px;padding:20px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.hero-banner{position:relative;border-radius:26px;overflow:hidden;margin-bottom:26px;min-height:250px;padding:20px 18px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55)}
 .hero-banner-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 82% 28%,rgba(255,46,147,.16) 0%,transparent 55%),linear-gradient(150deg,#1B1B20 0%,#0C0C10 75%)}
 .hero-banner-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.45) 100%)}
 .hero-banner-snow{display:none}
 .hero-crown{position:absolute;z-index:3;right:118px;top:14px;width:50px;height:38px;color:var(--pink);transform:rotate(-12deg);filter:drop-shadow(0 0 10px rgba(255,46,147,.35))}
-.hero-banner-char{position:absolute;right:-12px;bottom:-6px;height:215px;width:auto;max-width:62%;z-index:2;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
-.hero-banner-content{position:relative;z-index:4;max-width:64%}
-.hero-banner-kicker{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:#D6D6DE;padding:6px 11px;border-radius:9px;font-size:9.5px;font-weight:800;letter-spacing:1.4px;margin-bottom:12px}
+.hero-banner-char{position:absolute;right:-14px;bottom:-10px;height:100%;max-height:280px;width:auto;max-width:62%;object-fit:contain;object-position:bottom right;z-index:2;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+.hero-banner-content{position:relative;z-index:4;max-width:58%}
 .hero-banner-title{font-size:26px;font-weight:900;line-height:1.1;letter-spacing:-.4px;margin:0 0 10px;color:#fff}
 .hero-banner-title span{color:var(--pink)}
 .hero-banner-sub{font-size:12px;color:#A6A6B0;line-height:1.5;margin:0 0 14px}
@@ -212,6 +209,9 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .prof-stat strong{display:block;font-size:26px;font-weight:900;color:#fff;line-height:1;margin-bottom:5px}
 .prof-stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
 
+#profile.active,#userProfile.active{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 250px - env(safe-area-inset-bottom,0px))}
+#profile .prof-wrap,#userProfile .prof-wrap{width:100%;padding:0}
+
 /* Кастомизация карточки */
 .prof-card.theme-purple{background:linear-gradient(160deg,#1D1224 0%,#0B0710 100%)}
 .prof-card.theme-blue{background:linear-gradient(160deg,#0E1A24 0%,#060A10 100%)}
@@ -272,10 +272,10 @@ svg.ico{display:inline-block;vertical-align:middle;flex-shrink:0}
 .nav button{position:relative;flex:1;min-width:0;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:16px;background:transparent;color:#8B8B94;font-size:10.5px;font-weight:650}
 .nav button .ico{width:22px;height:22px;display:block}
 .nav button .ico svg{width:100%;height:100%;display:block}
-.nav button .ic-fill{display:none}
+.nav button .ico .ic-fill{display:none}
 .nav button.active{color:var(--pink)}
-.nav button.active .ic-fill{display:block}
-.nav button.active .ic-line{display:none}
+.nav button.active .ico .ic-fill{display:block}
+.nav button.active .ico .ic-line{display:none}
 .nav button.active::after{content:"";position:absolute;left:50%;bottom:1px;transform:translateX(-50%);width:24px;height:3px;border-radius:3px;background:var(--pink);box-shadow:0 0 10px rgba(255,46,147,.8)}
 .nav button:active{transform:scale(.96)}
 
@@ -409,14 +409,12 @@ body.watch-mode .watch-sticky{padding-top:36px}
 .badge-item .bi-img{position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center}
 .badge-item .bi-img img{width:100%;height:100%;object-fit:contain;pointer-events:none;transition:filter .2s ease,opacity .2s ease}
 .badge-item .bi-label{font-size:11px;font-weight:700;color:#C9D6CF;text-align:center;line-height:1.3}
-.badge-item .bi-label .lock{display:inline-block;margin-right:3px}
 .badge-item.selected{border-color:var(--pink);background:rgba(255,46,147,.12);box-shadow:0 0 14px rgba(255,46,147,.3)}
 .badge-item.selected .bi-label{color:var(--pink-2)}
 .badge-item.locked{cursor:not-allowed}
-.badge-item.locked .bi-img img{filter:grayscale(1) brightness(.55);opacity:.6}
-.badge-item.locked .bi-label{color:#5A5A64}
+.badge-item.locked .bi-img img{filter:grayscale(1) brightness(.75);opacity:.7}
+.badge-item.locked .bi-label{color:#7A7A86}
 .badge-item.locked:active{transform:none}
-.badge-item.locked .bi-img::after{content:"🔒";position:absolute;bottom:-2px;right:-2px;font-size:15px;filter:drop-shadow(0 2px 4px #000)}
 </style>
 </head>
 <body>
@@ -452,6 +450,7 @@ body.watch-mode .watch-sticky{padding-top:36px}
   <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><polygon points="22 7 16 12 22 17 22 7"/></symbol>
   <symbol id="i-call" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-catalog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></symbol>
 </svg>
 
 <div class="app">
@@ -464,19 +463,13 @@ body.watch-mode .watch-sticky{padding-top:36px}
   <div class="home-top">
     <div class="brand">
       <div class="logo">НЕУК<span>ЗАПИСИ</span></div>
-      <div class="brand-sub">STREAM ARCHIVE</div>
     </div>
-    <button class="home-menu" onclick="openHomeMenu()" aria-label="Меню">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-      <span class="dots"><i></i><i></i><i></i></span>
-    </button>
   </div>
 
-  <div class="online-banner">
+  <div class="online-banner" id="onlineBanner">
     <div class="online-icon"><svg class="ico"><use href="#i-broadcast"/></svg></div>
     <div class="online-info">
-      <div class="online-title"><span class="online-dot"></span>NEUKWEB <span class="live">В ЭФИРЕ</span></div>
-      <div class="online-sub">Сейчас смотрят: ~1.2K</div>
+      <div class="online-title" id="onlineTitle"><span class="online-dot" id="onlineDot"></span><span id="onlineText">NEUKWEB</span></div>
     </div>
     <a class="online-btn" href="https://kick.com/NeukWEB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Смотреть</a>
   </div>
@@ -485,9 +478,8 @@ body.watch-mode .watch-sticky{padding-top:36px}
     <div class="hero-banner-bg"></div>
     <div class="hero-banner-snow" id="heroSnow"></div>
     <svg class="hero-crown" viewBox="0 0 48 36"><use href="#i-crown-line"/></svg>
-    <img class="hero-banner-char" src="https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/2B0038DE-E488-4E05-8C77-9CC82389C77C.png" alt="">
+    <img class="hero-banner-char" src="https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/22D11D83-6357-497F-AD63-96E7CA843622.png" alt="NEUKWEB">
     <div class="hero-banner-content">
-      <div class="hero-banner-kicker">✦ АРХИВ NEUKWEB</div>
       <h1 class="hero-banner-title">Всё самое интересное — <span>в одном месте.</span></h1>
       <p class="hero-banner-sub">Возвращайся к любимым эфирам и пересматривай моменты.</p>
       <button class="hero-banner-btn" onclick="showScreen('catalog')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Открыть каталог</button>
@@ -525,25 +517,33 @@ body.watch-mode .watch-sticky{padding-top:36px}
 </section>
 
 <section class="screen" id="zoom">
-  <button class="back" onclick="showScreen('home')">← Назад</button>
+  <button class="back" onclick="goBack()">← Назад</button>
   <h1>Зум приколы</h1>
   <p class="subtitle">Приколы из Zoom-созвонов.</p>
   <div id="zoomList"></div>
 </section>
 
 <section class="screen" id="calls">
-  <button class="back" onclick="showScreen('home')">← Назад</button>
+  <button class="back" onclick="goBack()">← Назад</button>
   <h1>Созвоны</h1>
   <p class="subtitle">Записи созвонов.</p>
   <div id="callsList"></div>
 </section>
 
+<section class="screen" id="shows">
+  <button class="back" onclick="goBack()">← Назад</button>
+  <h1>Шоу наушники</h1>
+  <p class="subtitle">Шоу и подкасты.</p>
+  <div id="showsList"></div>
+</section>
+
 <section class="screen" id="catalog">
-  <button class="back" onclick="showScreen('home')">← Назад</button>
+  <button class="back" onclick="goBack()">← Назад</button>
   <h1>Каталог</h1>
   <p class="subtitle">Все видео в одном месте.</p>
   <div class="cat-grid" id="catalogCats"></div>
   <div class="section-head"><h2>Все видео</h2></div>
+  <input class="search" id="searchCatalog" placeholder="Поиск по видео..." oninput="renderCatalogList()">
   <div id="catalogList"></div>
 </section>
 
@@ -615,7 +615,7 @@ body.watch-mode .watch-sticky{padding-top:36px}
 </section>
 
 <section class="screen" id="watch">
-  <button class="back" onclick="showScreen(previousScreen || 'youtube')"><svg class="ico"><use href="#i-arrow-left"/></svg> Назад</button>
+  <button class="back" onclick="goBack()"><svg class="ico"><use href="#i-arrow-left"/></svg> Назад</button>
   <div class="watch-sticky">
     <div class="watch-character-wrap">
       <img class="watch-character" src="https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/84FE94E1-F107-4680-9CFD-6528FA0BE07A.png" alt="NEUKWEB">
@@ -662,16 +662,16 @@ body.watch-mode .watch-sticky{padding-top:36px}
 </div>
 
 <nav class="nav">
-  <button class="active" data-screen="home" onclick="showScreen('home')">
+  <button class="active" data-screen="home" onclick="goRoot('home')">
     <span class="ico">
       <svg class="ic-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
       <svg class="ic-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.4V21h7.2v-5.5h3.6V21H21V10.4L12 3z"/></svg>
     </span>Главная
   </button>
-  <button data-screen="catalog" onclick="showScreen('catalog')">
+  <button data-screen="catalog" onclick="goRoot('catalog')">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg></span>Каталог
   </button>
-  <button data-screen="profile" onclick="showScreen('profile')">
+  <button data-screen="profile" onclick="goRoot('profile')">
     <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Профиль
   </button>
 </nav>
@@ -765,6 +765,9 @@ const SUPABASE_URL="https://rhtuaabexrddhmzcvpij.supabase.co";
 const SUPABASE_KEY="sb_publishable_UJbQXfDbfpxi6wrYcrz1WQ_FvVjjwup";
 const ACCESS_TABLE=SUPABASE_URL+"/rest/v1/access_list";
 
+/* Поставь true, когда NEUKWEB в эфире */
+const NEUK_LIVE = false;
+
 const youtubeVideos=[
   {id:"yt-1",title:"Ирл Приколы Бывшая 200",date:"2026-12-21T18:00:00Z",youtubeId:"7BDAjyx44sg",duration:"",likes:0,dislikes:0,views:0},
   {id:"yt-2",title:"Ирл Приколы с 4 девчонками",date:"2026-12-16T18:00:00Z",youtubeId:"Ia7Z23C4kNw",duration:"",likes:0,dislikes:0,views:0},
@@ -788,16 +791,16 @@ const fullVideos=[
   {id:"full-7",title:"ВАСЯ БЕРЕМЕННА / СМОТРИТ ТЕЛЕФОН КАРИНЫ / ЧАТРУЛЕТКА",date:"2026-12-23T18:00:00Z",url:"https://d26yk4zpyhjeeq.cloudfront.net/v1/manifest/a837d8e4b9178bea1b3911d9b2fe01ff7553ef20/production-kick-vod-csb/3ac3ce9f-f1c1-45a6-9c16-f5320727d3f4/0.m3u8",thumbnail:"",duration:"",likes:0,dislikes:0,views:0},
 ];
 
-const zoomVideos=[];const callVideos=[];const clips=[];
+const zoomVideos=[];const callVideos=[];const showsVideos=[];const clips=[];
 
-const RANKS=[{name:"Ранг 1",xp:0},{name:"Ранг 2",xp:500},{name:"Ранг 3",xp:1000},{name:"Ранг 4",xp:1500},{name:"Ранг 5",xp:2000},{name:"Ранг 6",xp:2500},{name:"Ранг 7",xp:3000},{name:"Ранг 8",xp:3500},{name:"Ранг 9",xp:4000},{name:"Ранг 10",xp:4500}];
+const RANKS=Array.from({length:20},function(_,i){return {name:"Ранг "+(i+1),xp:i*100};});
 
 const BADGES=[
   {key:"bronze",url:"https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/rank_bronze.png",unlockXP:0,name:"Бронза"},
-  {key:"silver",url:"https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/rank_silver.png",unlockXP:1000,name:"Серебро"},
-  {key:"gold",url:"https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/rank_gold.png",unlockXP:2000,name:"Золото"},
-  {key:"diamond",url:"https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/rank_diamond.png",unlockXP:3000,name:"Алмаз"},
-  {key:"legend",url:"https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/rank_legend.png",unlockXP:4500,name:"Легендарный"}
+  {key:"silver",url:"https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/rank_silver.png",unlockXP:400,name:"Серебро"},
+  {key:"gold",url:"https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/rank_gold.png",unlockXP:900,name:"Золото"},
+  {key:"diamond",url:"https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/rank_diamond.png",unlockXP:1400,name:"Алмаз"},
+  {key:"legend",url:"https://rhtuaabexrddhmzcvpij.supabase.co/storage/v1/object/public/photos/rank_legend.png",unlockXP:1900,name:"Легендарный"}
 ];
 
 let selectedBadge="";
@@ -872,7 +875,7 @@ function renderAccessList(){
 
 let votes={},xp=0,watchedVideos=[],likedVideos=[],commentCount=0;
 let commentCounts={},hls=null,currentVideoId=null,currentVideoObj=null;
-let previousScreen="home",sheetOpen=false;
+let navStack=["home"],currentScreen="home",sheetOpen=false;
 let ytPlayer=null,ytCurrentId=null;
 let xpTimer=null,lastAwardedMinute=0;
 let commentsCache=[],reactionsCache=[],myReactions={};
@@ -927,12 +930,28 @@ function timeAgo(iso){
   return Math.floor(diff/31536000)+" г назад";
 }
 
-function openHomeMenu(){
-  showToast("Меню скоро появится");
+function renderLiveBanner(){
+  var banner=document.getElementById("onlineBanner");
+  var dot=document.getElementById("onlineDot");
+  var text=document.getElementById("onlineText");
+  if(!banner||!dot||!text)return;
+  if(NEUK_LIVE){
+    banner.classList.remove("offline");
+    dot.classList.remove("offline");
+    text.innerHTML='NEUKWEB <span class="live">В ЭФИРЕ</span>';
+  }else{
+    banner.classList.add("offline");
+    dot.classList.add("offline");
+    text.textContent='NEUKWEB НЕ В ЭФИРЕ';
+  }
 }
 
-function showScreen(id){
-  if(id==="admin"&&!isAdmin()){showScreen("home");return;}
+function showScreen(id,skipPush){
+  if(id==="admin"&&!isAdmin())id="home";
+  if(!skipPush&&id!==currentScreen){
+    navStack.push(id);
+  }
+  currentScreen=id;
   document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active");});
   var target=document.getElementById(id);if(target)target.classList.add("active");
   updateNavActive(id);
@@ -943,26 +962,38 @@ function showScreen(id){
   if(id==="full")renderFull();
   if(id==="zoom")renderZoom();
   if(id==="calls")renderCalls();
+  if(id==="shows")renderShows();
   if(id==="catalog")renderCatalog();
   if(id==="profile")renderProfile();
   if(id==="admin"){loadAccessList().then(renderAccessList);}
-  if(tg&&tg.BackButton){if(id==="home")tg.BackButton.hide();else tg.BackButton.show();}
+  if(tg&&tg.BackButton){
+    if(navStack.length>1||id!=="home")tg.BackButton.show();else tg.BackButton.hide();
+  }
   window.scrollTo(0,0);
+}
+function goBack(){
+  if(sheetOpen){closeComments();return;}
+  if(navStack.length>1){
+    navStack.pop();
+    var prev=navStack[navStack.length-1];
+    showScreen(prev,true);
+  }else{
+    navStack=["home"];
+    showScreen("home",true);
+  }
+}
+function goRoot(id){
+  navStack=[id];
+  showScreen(id,true);
 }
 function updateNavActive(id){
   document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("active",b.dataset.screen===id);});
 }
 if(tg&&tg.BackButton){
-  tg.BackButton.onClick(function(){
-    if(sheetOpen){closeComments();return;}
-    var active=document.querySelector(".screen.active");
-    var id=active?active.id:"home";
-    if(id!=="home"&&id!=="profile"&&id!=="admin"){showScreen(previousScreen||"home");}
-    else showScreen("home");
-  });
+  tg.BackButton.onClick(function(){goBack();});
 }
 
-function getRankNumber(x){return Math.min(10,Math.floor(x/500)+1);}
+function getRankNumber(x){return Math.min(20,Math.floor(x/100)+1);}
 function getBadgeByKey(key){for(var i=0;i<BADGES.length;i++)if(BADGES[i].key===key)return BADGES[i];return null;}
 function isBadgeUnlocked(key,x){var b=getBadgeByKey(key);if(!b)return false;return x>=b.unlockXP;}
 function badgeUnlockLevel(b){return Math.floor(b.unlockXP/100)+1;}
@@ -978,7 +1009,7 @@ function renderBadgePicker(){
     var unlocked=isBadgeUnlocked(b.key,xp);
     var selected=selectedBadge===b.key&&unlocked;
     var cls="badge-item"+(selected?" selected":"")+(unlocked?"":" locked");
-    var label=unlocked?b.name:'<span class="lock">🔒</span>'+b.name+' · с '+badgeUnlockLevel(b)+' уровня';
+    var label=unlocked?b.name:b.name+' · с '+badgeUnlockLevel(b)+' уровня';
     return '<button type="button" class="'+cls+'" onclick="pickBadge(\''+b.key+'\')">'+
       '<div class="bi-img"><img src="'+escapeHTML(b.url)+'" alt=""></div>'+
       '<div class="bi-label">'+label+'</div>'+
@@ -1010,6 +1041,7 @@ function findVideo(id){
   for(var j=0;j<fullVideos.length;j++)if(fullVideos[j].id===id)return fullVideos[j];
   for(var k=0;k<zoomVideos.length;k++)if(zoomVideos[k].id===id)return zoomVideos[k];
   for(var l=0;l<callVideos.length;l++)if(callVideos[l].id===id)return callVideos[l];
+  for(var m=0;m<showsVideos.length;m++)if(showsVideos[m].id===id)return showsVideos[m];
   return null;
 }
 
@@ -1085,8 +1117,8 @@ function renderListSection(containerId,list){
   el.innerHTML=html;
 }
 
-function setListView(mode){listViewMode=mode;try{localStorage.setItem("neukListView",mode);}catch(e){}var a=document.querySelector(".screen.active");if(a&&a.id==="youtube")renderYouTube();if(a&&a.id==="full")renderFull();if(a&&a.id==="zoom")renderZoom();if(a&&a.id==="calls")renderCalls();if(a&&a.id==="catalog")renderCatalog();}
-function setListSort(mode){listSort=mode;try{localStorage.setItem("neukListSort",mode);}catch(e){}var a=document.querySelector(".screen.active");if(a&&a.id==="youtube")renderYouTube();if(a&&a.id==="full")renderFull();if(a&&a.id==="zoom")renderZoom();if(a&&a.id==="calls")renderCalls();if(a&&a.id==="catalog")renderCatalog();}
+function setListView(mode){listViewMode=mode;try{localStorage.setItem("neukListView",mode);}catch(e){}var a=document.querySelector(".screen.active");if(a&&a.id==="youtube")renderYouTube();if(a&&a.id==="full")renderFull();if(a&&a.id==="zoom")renderZoom();if(a&&a.id==="calls")renderCalls();if(a&&a.id==="catalog")renderCatalog();if(a&&a.id==="shows")renderShows();}
+function setListSort(mode){listSort=mode;try{localStorage.setItem("neukListSort",mode);}catch(e){}var a=document.querySelector(".screen.active");if(a&&a.id==="youtube")renderYouTube();if(a&&a.id==="full")renderFull();if(a&&a.id==="zoom")renderZoom();if(a&&a.id==="calls")renderCalls();if(a&&a.id==="catalog")renderCatalog();if(a&&a.id==="shows")renderShows();}
 
 async function loadCommentCountsForVideos(videos){
   var ids=videos.map(function(v){return v.id;});if(!ids.length)return;
@@ -1101,6 +1133,7 @@ async function loadCommentCountsForVideos(videos){
 }
 
 function renderHome(){
+  renderLiveBanner();
   renderLastStream();
   renderCategories("homeCategories");
   renderBestClips();
@@ -1141,10 +1174,10 @@ function renderCategories(containerId){
   var el=document.getElementById(containerId);if(!el)return;
   var yt=youtubeVideos||[];
   var cats=[
-    {key:"youtube",title:"ИРЛ ПРАНКИ",icon:"camera",img:(yt[0]&&yt[0].thumbnail)||""},
+    {key:"youtube",title:"ИРЛ ПРИКОЛЫ",icon:"camera",img:(yt[0]&&yt[0].thumbnail)||""},
     {key:"full",title:"ЗАПИСИ",icon:"video",img:(yt[1]&&yt[1].thumbnail)||""},
-    {key:"calls",title:"ПРИКОЛЫ И ЗВОНКИ",icon:"smile",img:(yt[2]&&yt[2].thumbnail)||""},
-    {key:"catalog",title:"ДРУГИЕ КАТЕГОРИИ",icon:"catalog",img:"",crown:true}
+    {key:"calls",title:"СОЗВОНЫ",icon:"smile",img:(yt[2]&&yt[2].thumbnail)||""},
+    {key:"shows",title:"ШОУ НАУШНИКИ",icon:"headphones",img:"",crown:true}
   ];
   el.innerHTML=cats.map(function(c){
     return '<button class="cat-card" onclick="showScreen(\''+c.key+'\')">'+
@@ -1172,9 +1205,14 @@ function renderBestClips(){
 
 function renderCatalog(){
   renderCategories("catalogCats");
-  var el=document.getElementById("catalogList");if(!el)return;
-  var all=youtubeVideos.concat(fullVideos,zoomVideos,callVideos);
-  renderListSection("catalogList",all);
+  renderCatalogList();
+}
+function renderCatalogList(){
+  var s=document.getElementById("searchCatalog");
+  var q=s?s.value.toLowerCase():"";
+  var all=youtubeVideos.concat(fullVideos,zoomVideos,callVideos,showsVideos);
+  var list=all.filter(function(v){return v.title.toLowerCase().indexOf(q)>=0;});
+  renderListSection("catalogList",list);
 }
 
 function renderZoom(){
@@ -1184,6 +1222,11 @@ function renderZoom(){
 function renderCalls(){
   var el=document.getElementById("callsList");if(!el)return;
   renderListSection("callsList",callVideos);
+}
+function renderShows(){
+  var el=document.getElementById("showsList");if(!el)return;
+  if(!showsVideos.length){el.innerHTML='<div class="empty">Шоу наушники скоро появятся.</div>';return;}
+  renderListSection("showsList",showsVideos);
 }
 
 function renderYouTube(){
@@ -1228,7 +1271,7 @@ function renderProfile(){
   var rankIcon=document.getElementById("rankIcon");
   if(rankIcon){
     var gradients=["linear-gradient(135deg,#64748b,#475569)","linear-gradient(135deg,#a16207,#713f12)","linear-gradient(135deg,#94a3b8,#64748b)","linear-gradient(135deg,#eab308,#a16207)","linear-gradient(135deg,#fbbf24,#d97706)","linear-gradient(135deg,#FF2E93,#FF7A45)","linear-gradient(135deg,#3b82f6,#1d4ed8)","linear-gradient(135deg,#60a5fa,#2563eb)","linear-gradient(135deg,#ff8a5c,#b91c1c)","linear-gradient(135deg,#ffc83d,#f59e0b)"];
-    rankIcon.style.background=gradients[Math.min(r.index,9)];
+    rankIcon.style.background=gradients[r.index%gradients.length];
   }
   var user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user:null;
   var nameEl=document.getElementById("profileName");
@@ -1292,17 +1335,17 @@ function handleAvatarUpload(event){
   reader.onload=function(e){var dataUrl=e.target.result;var preview=document.getElementById("editAvatarPreview");if(preview)preview.innerHTML='<img src="'+dataUrl+'" alt="">';window._pendingAvatar=dataUrl;};
   reader.readAsDataURL(file);
 }
-async function saveProfileEdits(){
+function saveProfileEdits(){
   var nickInput=document.getElementById("editNick");
   if(nickInput){customNick=nickInput.value.trim();try{localStorage.setItem("neukCustomNick",customNick);}catch(e){}}
   if(window._pendingAvatar){customAvatar=window._pendingAvatar;try{localStorage.setItem("neukCustomAvatar",customAvatar);}catch(e){}window._pendingAvatar=null;}
+  closeEditModal();
+  renderProfile();
+  try{fillCommentInputAvatar();}catch(e){}
   var myId=getMyId();
   if(myId){
-    try{
-      await fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates"},body:JSON.stringify({id:myId,name:customNick||"",nick:customNick||"",photo_url:customAvatar||"",xp:xp,card_color:customCardColor,card_pattern:customCardPattern,card_anim:customCardAnim,badge:selectedBadge||""})});
-    }catch(e){}
+    fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates"},body:JSON.stringify({id:myId,name:customNick||"",nick:customNick||"",photo_url:customAvatar||"",xp:xp,card_color:customCardColor,card_pattern:customCardPattern,card_anim:customCardAnim,badge:selectedBadge||""})}).catch(function(){});
   }
-  closeEditModal();renderProfile();
 }
 
 function initYTPlayer(videoId){
@@ -1327,8 +1370,6 @@ function playVideo(id){
   var v=findVideo(id);if(!v)return;
   var isFull=fullVideos.indexOf(v)>=0;
   if(isFull&&!hasFullAccess()){showScreen("full");return;}
-  var active=document.querySelector(".screen.active");
-  if(active&&active.id!=="watch")previousScreen=active.id;
   stopPlayer();currentVideoId=String(v.id);currentVideoObj=v;
   document.getElementById("watchTitle").textContent=v.title;
   var dateEl=document.getElementById("watchDate");
@@ -1625,8 +1666,6 @@ function fillCommentInputAvatar(){
 async function openUserProfile(uid){
   if(!uid)return;
   if(sheetOpen)closeComments();
-  var active=document.querySelector(".screen.active");
-  if(active&&active.id!=="userProfile")previousScreen=active.id;
   var name="Зритель",nick="@neukweb",photo="",xpUser=0,watchedUser=0,likesUser=0,commentsUser=0;
   var cardColor="black",cardPattern="none",cardAnim="none",userBadge="";
   try{
@@ -1652,7 +1691,7 @@ async function openUserProfile(uid){
   var r=getRank(xpUser);
   document.getElementById("upRankName").textContent=r.current.name;
   var gradients=["linear-gradient(135deg,#64748b,#475569)","linear-gradient(135deg,#a16207,#713f12)","linear-gradient(135deg,#94a3b8,#64748b)","linear-gradient(135deg,#eab308,#a16207)","linear-gradient(135deg,#fbbf24,#d97706)","linear-gradient(135deg,#FF2E93,#FF7A45)","linear-gradient(135deg,#3b82f6,#1d4ed8)","linear-gradient(135deg,#60a5fa,#2563eb)","linear-gradient(135deg,#ff8a5c,#b91c1c)","linear-gradient(135deg,#ffc83d,#f59e0b)"];
-  document.getElementById("upRankIcon").style.background=gradients[Math.min(r.index,9)];
+  document.getElementById("upRankIcon").style.background=gradients[r.index%gradients.length];
   var pct=100,rem=0;
   if(r.next){pct=((xpUser-r.current.xp)/(r.next.xp-r.current.xp))*100;rem=r.next.xp-xpUser;}
   document.getElementById("upXpBar").style.width=pct+"%";
@@ -1783,10 +1822,11 @@ async function initApp(){
   try{
     await loadMyProfile();
     renderHome();renderProfile();
+    if(tg&&tg.BackButton)tg.BackButton.hide();
     if(isAdmin()){var adminTile=document.getElementById("adminTile");if(adminTile)adminTile.style.display="";}
     await loadAccessList();
     if(isAdmin())renderAccessList();
-    await loadCommentCountsForVideos(youtubeVideos.concat(fullVideos,zoomVideos,callVideos));
+    await loadCommentCountsForVideos(youtubeVideos.concat(fullVideos,zoomVideos,callVideos,showsVideos));
     renderHome();
   }catch(e){console.error("Init:",e);}
 }
